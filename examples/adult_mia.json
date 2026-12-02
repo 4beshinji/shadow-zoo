@@ -1,0 +1,78 @@
+{
+  "schema_version": "shadow-zoo-mia-v1",
+  "task": "release_mia_row",
+  "dataset": {
+    "adapter": "adult",
+    "params": {
+      "archive": "adult.zip"
+    }
+  },
+  "generator": {
+    "adapter": "tabular_controls",
+    "outputs": [
+      "identity",
+      "numeric_rounding",
+      "category_permutation",
+      "independent_marginals",
+      "row_bootstrap",
+      "numeric_gaussian_copula",
+      "background_null"
+    ],
+    "params": {
+      "families": [
+        "identity",
+        "numeric_rounding",
+        "category_permutation",
+        "independent_marginals",
+        "row_bootstrap",
+        "numeric_gaussian_copula",
+        "background_null"
+      ],
+      "rounding": {
+        "age": 5,
+        "hours_per_week": 5
+      },
+      "multipliers": {
+        "capital_gain": 0.5
+      }
+    }
+  },
+  "attack": {
+    "adapter": "tabular_mia",
+    "outputs": [
+      "full_distance",
+      "numeric_distance",
+      "full_density",
+      "numeric_logratio",
+      "gen_lra_onehot_k1",
+      "gen_lra_onehot_k10",
+      "domias_numeric_covariance"
+    ],
+    "params": {
+      "methods": [
+        "full_distance",
+        "numeric_distance",
+        "full_density",
+        "numeric_logratio",
+        "gen_lra_onehot_k1",
+        "gen_lra_onehot_k10",
+        "domias_numeric_covariance"
+      ]
+    }
+  },
+  "member_count": 128,
+  "background_count": 256,
+  "fold_counts": {
+    "fit": 4,
+    "calibration": 6,
+    "evaluation": 12
+  },
+  "partition_seed": 26100731000,
+  "processing_seed": 26100732000,
+  "target_fpr": 0.01,
+  "baseline": "full_distance",
+  "rare": {
+    "column": "income",
+    "equals": ">50K"
+  }
+}

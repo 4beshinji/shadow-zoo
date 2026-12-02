@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadow-competition-zoo"
+version = "0.2.0"
+description = "Tabular privacy experiments; v0.2 requires explicit v2 audited bank bindings"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "numpy==2.4.6",
+  "pandas==2.3.3",
+  "scipy==1.17.1",
+  "scikit-learn==1.9.0",
+  "threadpoolctl==3.6.0",
+]
+
+[project.optional-dependencies]
+clinical = ["lifelines==0.30.3"]
+forest = ["arfpy==0.1.1"]
+
+[project.scripts]
+shadow-zoo = "shadow_zoo.__main__:main"
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "ruff==0.16.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

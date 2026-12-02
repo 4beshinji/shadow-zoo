@@ -1,0 +1,98 @@
+{
+  "schema_version": "shadow-zoo-mia-v1",
+  "task": "release_mia_row",
+  "dataset": {
+    "adapter": "synthetic",
+    "params": {
+      "seed": 26101201,
+      "train_rows": 256,
+      "test_rows": 128,
+      "schema": {
+        "columns": [
+          "amount",
+          "age",
+          "region"
+        ],
+        "numeric": [
+          "amount",
+          "age"
+        ],
+        "categorical": [
+          "region"
+        ]
+      }
+    }
+  },
+  "generator": {
+    "adapter": "tabular_controls",
+    "outputs": [
+      "identity",
+      "numeric_rounding",
+      "category_permutation",
+      "independent_marginals",
+      "row_bootstrap",
+      "numeric_gaussian_copula",
+      "background_null"
+    ],
+    "params": {
+      "families": [
+        "identity",
+        "numeric_rounding",
+        "category_permutation",
+        "independent_marginals",
+        "row_bootstrap",
+        "numeric_gaussian_copula",
+        "background_null"
+      ],
+      "rounding": {
+        "age": 5
+      },
+      "multipliers": {}
+    }
+  },
+  "attack": {
+    "adapter": "tabular_mia",
+    "outputs": [
+      "full_distance",
+      "numeric_distance",
+      "full_density",
+      "numeric_logratio",
+      "gen_lra_onehot_k1",
+      "gen_lra_onehot_k10",
+      "domias_numeric_covariance"
+    ],
+    "params": {
+      "methods": [
+        "full_distance",
+        "numeric_distance",
+        "full_density",
+        "numeric_logratio",
+        "gen_lra_onehot_k1",
+        "gen_lra_onehot_k10",
+        "domias_numeric_covariance"
+      ]
+    }
+  },
+  "member_count": 16,
+  "background_count": 32,
+  "fold_counts": {
+    "fit": 2,
+    "calibration": 2,
+    "evaluation": 2
+  },
+  "partition_seed": 26101202,
+  "processing_seed": 26101203,
+  "target_fpr": 0.01,
+  "baseline": "full_distance",
+  "rare": {
+    "column": "region",
+    "equals": "a"
+  },
+  "execution": {
+    "backend": "process",
+    "max_workers": 3,
+    "memory_reserve_gib": 8,
+    "rss_safety_factor": 1.5,
+    "isolation": "bubblewrap"
+  }
+}

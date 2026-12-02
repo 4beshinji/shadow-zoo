@@ -1,0 +1,1354 @@
+{
+  "schema_version": "shadow-zoo-literature-v1",
+  "cards": {
+    "domias-paper-pmlr206": {
+      "card_id": "domias-paper-pmlr206",
+      "work_id": "domias-paper",
+      "title": "Membership Inference Attacks against Synthetic Data through Overfitting Detection",
+      "authors": [
+        "Boris van Breugel",
+        "Hao Sun",
+        "Zhaozhi Qian",
+        "Mihaela van der Schaar"
+      ],
+      "year": 2023,
+      "url": "https://proceedings.mlr.press/v206/breugel23a/breugel23a.pdf",
+      "source_type": "paper",
+      "revision": "PMLR206:3493-3514",
+      "revision_status": "fixed",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "Sections2-3",
+        "Section3.2 Equation2"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Not a code reference",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound"
+      },
+      "next_condition": "Archive PMLR paper bytes and exact DOMIAS author pin with loader/BNAF/KDE helpers and rights; compare full pipeline separately",
+      "supersedes": [],
+      "relationship": {
+        "kind": "initial",
+        "reason": null
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "domias",
+          "catalog_ids": [
+            "literature.domias",
+            "literature.comparison.gaussian_logratio",
+            "literature.comparison.covariance_logratio"
+          ],
+          "comparison_classification": "estimator_adaptation",
+          "reviewed_symbols": [
+            {
+              "path": "tabular.py",
+              "sha256": "6e3afcb2caca867d6efa90a979d426d031b5785b3e22b06b555b96283beab33a",
+              "symbols": [
+                "gaussian_log_density",
+                "predict_bank"
+              ]
+            }
+          ],
+          "profiles": [
+            {
+              "profile_id": "domias-release-density",
+              "game": "release_mia",
+              "visible_inputs": [
+                "synthetic_release",
+                "query_record",
+                "independent_reference"
+              ],
+              "background_visibility": "Independent same-population reference visible; no model outputs required",
+              "generator_capabilities": [],
+              "shadow_label_permissions": [],
+              "target_model_outputs": false,
+              "output_target": "record membership score",
+              "source_card_ids": [
+                "domias-paper-pmlr206"
+              ],
+              "note": "Density-ratio KDE adaptation is not BNAF/loader/experiment pipeline reproduction"
+            }
+          ],
+          "implementation_card_ids": [
+            "domias-code-main-view",
+            "domias-code-requested-pin"
+          ],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-19",
+              "source_url": "https://proceedings.mlr.press/v206/breugel23a/breugel23a.pdf",
+              "status": "web_view_only",
+              "evidence_ref": "v01w01-work/web-view-evidence.json"
+            }
+          ],
+          "next_condition": "Archive PMLR paper bytes and exact DOMIAS author pin with loader/BNAF/KDE helpers and rights; compare full pipeline separately",
+          "limitations": [
+            "Original bytes/full author commit and setting-specific source comparison remain unresolved; catalog entry does not authorize execution",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "domias-code-main-view": {
+      "card_id": "domias-code-main-view",
+      "work_id": "domias-code",
+      "title": "DOMIAS author evaluator",
+      "authors": [
+        "vanderschaarlab/DOMIAS contributors"
+      ],
+      "year": 2023,
+      "url": "https://raw.githubusercontent.com/vanderschaarlab/DOMIAS/main/src/domias/evaluator.py",
+      "source_type": "original_implementation",
+      "revision": "main",
+      "revision_status": "mutable",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "src/domias/evaluator.py:evaluate_performance"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Full author commit not acquired",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound"
+      },
+      "next_condition": "Acquire exact version bytes, rights and independent source comparison before any method connection",
+      "supersedes": [],
+      "relationship": {
+        "kind": "initial",
+        "reason": null
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "domias",
+          "catalog_ids": [
+            "literature.domias"
+          ],
+          "comparison_classification": "unknown",
+          "reviewed_symbols": [],
+          "profiles": [],
+          "implementation_card_ids": [],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-19",
+              "source_url": "https://raw.githubusercontent.com/vanderschaarlab/DOMIAS/main/src/domias/evaluator.py",
+              "status": "web_view_only",
+              "evidence_ref": "v01w01-work/web-view-evidence.json"
+            }
+          ],
+          "next_condition": "Acquire exact version bytes, rights and independent source comparison before any method connection",
+          "limitations": [
+            "Original bytes/full author commit and setting-specific source comparison remain unresolved; catalog entry does not authorize execution",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "domias-code-requested-pin": {
+      "card_id": "domias-code-requested-pin",
+      "work_id": "domias-code",
+      "title": "DOMIAS requested original evaluator pin",
+      "authors": [
+        "vanderschaarlab/DOMIAS contributors"
+      ],
+      "year": 2023,
+      "url": "https://raw.githubusercontent.com/vanderschaarlab/DOMIAS/9527dab320f9d41372e1f67e0d5c2b80becfdd61/src/domias/evaluator.py",
+      "source_type": "original_implementation",
+      "revision": null,
+      "revision_status": "unknown",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "src/domias/evaluator.py:evaluate_performance"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Full author commit not acquired",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound",
+        "revision": "Source revision not resolved"
+      },
+      "next_condition": "Acquire exact9527dab320f9d41372e1f67e0d5c2b80becfdd61 and all required helper bytes; current main is not a replacement",
+      "supersedes": [
+        "domias-code-main-view"
+      ],
+      "relationship": {
+        "kind": "metadata_update",
+        "reason": "Keep failed exact-pin acquisition distinct from a successful mutable-main web view"
+      },
+      "annotations": {
+        "desired_commit": "9527dab320f9d41372e1f67e0d5c2b80becfdd61",
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "domias",
+          "catalog_ids": [
+            "literature.domias"
+          ],
+          "comparison_classification": "unknown",
+          "reviewed_symbols": [],
+          "profiles": [],
+          "implementation_card_ids": [],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-19",
+              "source_url": "https://raw.githubusercontent.com/vanderschaarlab/DOMIAS/9527dab320f9d41372e1f67e0d5c2b80becfdd61/src/domias/evaluator.py",
+              "status": "fetch_failed",
+              "evidence_ref": "v01w01-work/web-view-evidence.json"
+            }
+          ],
+          "next_condition": "Acquire exact9527dab320f9d41372e1f67e0d5c2b80becfdd61 and all required helper bytes; current main is not a replacement",
+          "limitations": [
+            "Original bytes/full author commit and setting-specific source comparison remain unresolved; catalog entry does not authorize execution",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "gen-lra-paper-v1": {
+      "card_id": "gen-lra-paper-v1",
+      "work_id": "gen-lra-paper",
+      "title": "Privacy Auditing Synthetic Data Release through Local Likelihood Attacks",
+      "authors": [
+        "Joshua Ward",
+        "Chi-Hua Wang",
+        "Guang Cheng"
+      ],
+      "year": 2025,
+      "url": "https://arxiv.org/html/2508.21146v1",
+      "source_type": "paper",
+      "revision": "arXiv2508.21146v1",
+      "revision_status": "fixed",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "Section2",
+        "AppendixB Algorithm1"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Not a code reference",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound"
+      },
+      "next_condition": "Archive v1 bytes and identify/acquire original author code locator, complete commit and preprocessing/score helpers",
+      "supersedes": [],
+      "relationship": {
+        "kind": "initial",
+        "reason": null
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "gen_lra",
+          "catalog_ids": [
+            "literature.gen_lra.v1",
+            "literature.comparison.local_influence"
+          ],
+          "comparison_classification": "unknown",
+          "reviewed_symbols": [
+            {
+              "path": "tabular.py",
+              "sha256": "6e3afcb2caca867d6efa90a979d426d031b5785b3e22b06b555b96283beab33a",
+              "symbols": [
+                "local_influence"
+              ]
+            },
+            {
+              "path": "methods/mia/local_influence/kde.py",
+              "sha256": "8d3d69a86148aa8e35118769baed28684632882468991a28193e085547c488cc",
+              "symbols": [
+                "local_influence"
+              ]
+            }
+          ],
+          "profiles": [
+            {
+              "profile_id": "gen-lra-v1-surrogate",
+              "game": "release_mia",
+              "visible_inputs": [
+                "synthetic_release",
+                "query_record",
+                "independent_reference"
+              ],
+              "background_visibility": "Independent reference visible; fit a surrogate locally, not the target generator",
+              "generator_capabilities": [
+                "fit_reference_surrogate"
+              ],
+              "shadow_label_permissions": [],
+              "target_model_outputs": false,
+              "output_target": "record membership local likelihood score",
+              "source_card_ids": [
+                "gen-lra-paper-v1"
+              ],
+              "note": "No-box target generator access; source formula/local implementation comparison remains distinct from author-pipeline conformance"
+            }
+          ],
+          "implementation_card_ids": [],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-19",
+              "source_url": "https://arxiv.org/html/2508.21146v1",
+              "status": "web_view_only",
+              "evidence_ref": "v01w01-work/web-view-evidence.json"
+            }
+          ],
+          "next_condition": "Archive v1 bytes and identify/acquire original author code locator, complete commit and preprocessing/score helpers",
+          "limitations": [
+            "Original author code locator/commit/bytes remain missing, not supplied by a different KDE algorithm",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "gen-lra-paper-v2": {
+      "card_id": "gen-lra-paper-v2",
+      "work_id": "gen-lra-paper",
+      "title": "Privacy Auditing Synthetic Data Release through Local Likelihood Attacks",
+      "authors": [
+        "Joshua Ward",
+        "Chi-Hua Wang",
+        "Guang Cheng"
+      ],
+      "year": 2026,
+      "url": "https://arxiv.org/html/2508.21146v2",
+      "source_type": "paper",
+      "revision": "arXiv2508.21146v2",
+      "revision_status": "fixed",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "Section2.2",
+        "Section4.4 Equation6",
+        "AppendixA.2 Equation18",
+        "AppendixC.1"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Not a code reference",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound"
+      },
+      "next_condition": "Archive v2 bytes; obtain original author implementation and bind fixed-bandwidth/encoding/tie assumptions per setting",
+      "supersedes": [
+        "gen-lra-paper-v1"
+      ],
+      "relationship": {
+        "kind": "new_version",
+        "reason": "Keep v1 Algorithm1 and v2 closed-form treatment separate; no original code or archive hash inferred"
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "gen_lra",
+          "catalog_ids": [
+            "literature.gen_lra.v2",
+            "literature.comparison.local_influence"
+          ],
+          "comparison_classification": "estimator_adaptation",
+          "reviewed_symbols": [
+            {
+              "path": "tabular.py",
+              "sha256": "6e3afcb2caca867d6efa90a979d426d031b5785b3e22b06b555b96283beab33a",
+              "symbols": [
+                "local_influence"
+              ]
+            },
+            {
+              "path": "methods/mia/local_influence/kde.py",
+              "sha256": "8d3d69a86148aa8e35118769baed28684632882468991a28193e085547c488cc",
+              "symbols": [
+                "local_influence"
+              ]
+            }
+          ],
+          "profiles": [
+            {
+              "profile_id": "gen-lra-v2-surrogate",
+              "game": "release_mia",
+              "visible_inputs": [
+                "synthetic_release",
+                "query_record",
+                "independent_reference"
+              ],
+              "background_visibility": "Independent reference visible; fit a surrogate locally, not the target generator",
+              "generator_capabilities": [
+                "fit_reference_surrogate"
+              ],
+              "shadow_label_permissions": [],
+              "target_model_outputs": false,
+              "output_target": "record membership local likelihood score",
+              "source_card_ids": [
+                "gen-lra-paper-v2"
+              ],
+              "note": "No-box target generator access; source formula/local implementation comparison remains distinct from author-pipeline conformance"
+            }
+          ],
+          "implementation_card_ids": [],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-19",
+              "source_url": "https://arxiv.org/html/2508.21146v2",
+              "status": "web_view_only",
+              "evidence_ref": "v01w01-work/web-view-evidence.json"
+            }
+          ],
+          "next_condition": "Archive v2 bytes; obtain original author implementation and bind fixed-bandwidth/encoding/tie assumptions per setting",
+          "limitations": [
+            "Original author code locator/commit/bytes remain missing, not supplied by a different KDE algorithm",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "anonymeter-paper-unversioned-history": {
+      "card_id": "anonymeter-paper-unversioned-history",
+      "work_id": "anonymeter-paper",
+      "title": "A Unified Framework for Quantifying Privacy Risk in Synthetic Data",
+      "authors": [
+        "Matteo Giomi",
+        "Franziska Boenisch",
+        "Christoph Wehmeyer",
+        "Borbála Tasnádi"
+      ],
+      "year": 2023,
+      "url": "https://arxiv.org/pdf/2211.10459",
+      "source_type": "paper",
+      "revision": null,
+      "revision_status": "unknown",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "Sections4-5"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Not a code reference",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound",
+        "revision": "Source revision not resolved"
+      },
+      "next_condition": "Acquire exact version bytes, rights and independent source comparison before any method connection",
+      "supersedes": [],
+      "relationship": {
+        "kind": "initial",
+        "reason": null
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "anonymeter",
+          "catalog_ids": [
+            "literature.anonymeter"
+          ],
+          "comparison_classification": "unknown",
+          "reviewed_symbols": [],
+          "profiles": [],
+          "implementation_card_ids": [],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-18",
+              "source_url": "https://arxiv.org/pdf/2211.10459",
+              "status": "historical_view_only",
+              "evidence_ref": "docs/pwscup2026/reviews/zoo_independent_20261018/V.md"
+            }
+          ],
+          "next_condition": "Acquire exact version bytes, rights and independent source comparison before any method connection",
+          "limitations": [
+            "Original bytes/full author commit and setting-specific source comparison remain unresolved; catalog entry does not authorize execution",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "anonymeter-paper-v1": {
+      "card_id": "anonymeter-paper-v1",
+      "work_id": "anonymeter-paper",
+      "title": "A Unified Framework for Quantifying Privacy Risk in Synthetic Data",
+      "authors": [
+        "Matteo Giomi",
+        "Franziska Boenisch",
+        "Christoph Wehmeyer",
+        "Borbála Tasnádi"
+      ],
+      "year": 2022,
+      "url": "https://arxiv.org/html/2211.10459v1",
+      "source_type": "paper",
+      "revision": "arXiv2211.10459v1",
+      "revision_status": "fixed",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "Section4.1",
+        "Section4.2 Equations1-3",
+        "Sections5.1-5.3",
+        "AppendixB"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Not a code reference",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound"
+      },
+      "next_condition": "Archive exact paper version plus same full author commit for evaluators/neighbors/stats, rights and control-size correction; do not merge main and tag",
+      "supersedes": [
+        "anonymeter-paper-unversioned-history"
+      ],
+      "relationship": {
+        "kind": "metadata_update",
+        "reason": "Explicit v1 web locator now viewed; historical unversioned view/hash-unknown state retained"
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "anonymeter",
+          "catalog_ids": [
+            "literature.anonymeter.singling_out",
+            "literature.anonymeter.linkability",
+            "literature.anonymeter.inference"
+          ],
+          "comparison_classification": "project_original",
+          "reviewed_symbols": [
+            {
+              "path": "methods/mia/distance_matching/subspace.py",
+              "sha256": "0410c0564a4865f2a5b7898a66cb54d3977fa7155d8c98fc4eb5c718afd9aa9c",
+              "symbols": [
+                "subspace_linkage"
+              ]
+            }
+          ],
+          "profiles": [
+            {
+              "profile_id": "anonymeter-singling_out",
+              "game": "singling_out",
+              "visible_inputs": [
+                "synthetic_release",
+                "target_auxiliary",
+                "independent_control"
+              ],
+              "background_visibility": "Attack auxiliary data and independent control; control outcomes belong to trusted evaluation",
+              "generator_capabilities": [],
+              "shadow_label_permissions": [],
+              "target_model_outputs": false,
+              "output_target": "train/control/baseline success and normalized risk",
+              "source_card_ids": [
+                "anonymeter-paper-v1"
+              ],
+              "note": "Original singling_out game is distinct from Cup three-block Jaccard membership signal"
+            },
+            {
+              "profile_id": "anonymeter-linkability",
+              "game": "linkability",
+              "visible_inputs": [
+                "synthetic_release",
+                "target_auxiliary",
+                "independent_control"
+              ],
+              "background_visibility": "Attack auxiliary data and independent control; control outcomes belong to trusted evaluation",
+              "generator_capabilities": [],
+              "shadow_label_permissions": [],
+              "target_model_outputs": false,
+              "output_target": "train/control/baseline success and normalized risk",
+              "source_card_ids": [
+                "anonymeter-paper-v1"
+              ],
+              "note": "Original linkability game is distinct from Cup three-block Jaccard membership signal"
+            },
+            {
+              "profile_id": "anonymeter-attribute_inference",
+              "game": "attribute_inference",
+              "visible_inputs": [
+                "synthetic_release",
+                "target_auxiliary",
+                "independent_control"
+              ],
+              "background_visibility": "Attack auxiliary data and independent control; control outcomes belong to trusted evaluation",
+              "generator_capabilities": [],
+              "shadow_label_permissions": [],
+              "target_model_outputs": false,
+              "output_target": "train/control/baseline success and normalized risk",
+              "source_card_ids": [
+                "anonymeter-paper-v1"
+              ],
+              "note": "Original attribute_inference game is distinct from Cup three-block Jaccard membership signal"
+            }
+          ],
+          "implementation_card_ids": [
+            "anonymeter-code-inference",
+            "anonymeter-code-linkability",
+            "anonymeter-code-singling_out"
+          ],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-19",
+              "source_url": "https://arxiv.org/html/2211.10459v1",
+              "status": "web_view_only",
+              "evidence_ref": "v01w01-work/web-view-evidence.json"
+            }
+          ],
+          "next_condition": "Archive exact paper version plus same full author commit for evaluators/neighbors/stats, rights and control-size correction; do not merge main and tag",
+          "limitations": [
+            "Original bytes/full author commit and setting-specific source comparison remain unresolved; catalog entry does not authorize execution",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "anonymeter-code-inference": {
+      "card_id": "anonymeter-code-inference",
+      "work_id": "anonymeter-code-inference",
+      "title": "Anonymeter inference evaluator",
+      "authors": [
+        "statice/anonymeter contributors"
+      ],
+      "year": null,
+      "url": "https://raw.githubusercontent.com/statice/anonymeter/v1.0.0/src/anonymeter/evaluators/inference_evaluator.py",
+      "source_type": "original_implementation",
+      "revision": "v1.0.0",
+      "revision_status": "mutable",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "src/anonymeter/evaluators/inference_evaluator.py:evaluate_inference_guesses"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Full author commit not acquired",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound",
+        "year": "Publication year not established"
+      },
+      "next_condition": "Acquire one full author commit with all evaluator/neighbors/stats files and license; separate historical main/tag views",
+      "supersedes": [],
+      "relationship": {
+        "kind": "initial",
+        "reason": null
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "anonymeter",
+          "catalog_ids": [
+            "literature.anonymeter.inference"
+          ],
+          "comparison_classification": "unknown",
+          "reviewed_symbols": [],
+          "profiles": [],
+          "implementation_card_ids": [],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-18",
+              "source_url": "https://raw.githubusercontent.com/statice/anonymeter/v1.0.0/src/anonymeter/evaluators/inference_evaluator.py",
+              "status": "historical_view_only",
+              "evidence_ref": "docs/pwscup2026/reviews/zoo_independent_20261018/V.md"
+            }
+          ],
+          "next_condition": "Acquire one full author commit with all evaluator/neighbors/stats files and license; separate historical main/tag views",
+          "limitations": [
+            "Original bytes/full author commit and setting-specific source comparison remain unresolved; catalog entry does not authorize execution",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "anonymeter-code-linkability": {
+      "card_id": "anonymeter-code-linkability",
+      "work_id": "anonymeter-code-linkability",
+      "title": "Anonymeter linkability evaluator",
+      "authors": [
+        "statice/anonymeter contributors"
+      ],
+      "year": null,
+      "url": "https://raw.githubusercontent.com/statice/anonymeter/main/src/anonymeter/evaluators/linkability_evaluator.py",
+      "source_type": "original_implementation",
+      "revision": "main",
+      "revision_status": "mutable",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "src/anonymeter/evaluators/linkability_evaluator.py:LinkabilityIndexes.find_links"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Full author commit not acquired",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound",
+        "year": "Publication year not established"
+      },
+      "next_condition": "Acquire one full author commit with all evaluator/neighbors/stats files and license; separate historical main/tag views",
+      "supersedes": [],
+      "relationship": {
+        "kind": "initial",
+        "reason": null
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "anonymeter",
+          "catalog_ids": [
+            "literature.anonymeter.linkability"
+          ],
+          "comparison_classification": "unknown",
+          "reviewed_symbols": [],
+          "profiles": [],
+          "implementation_card_ids": [],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-19",
+              "source_url": "https://raw.githubusercontent.com/statice/anonymeter/main/src/anonymeter/evaluators/linkability_evaluator.py",
+              "status": "web_view_only",
+              "evidence_ref": "v01w01-work/web-view-evidence.json"
+            }
+          ],
+          "next_condition": "Acquire one full author commit with all evaluator/neighbors/stats files and license; separate historical main/tag views",
+          "limitations": [
+            "Original bytes/full author commit and setting-specific source comparison remain unresolved; catalog entry does not authorize execution",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "anonymeter-code-singling_out": {
+      "card_id": "anonymeter-code-singling_out",
+      "work_id": "anonymeter-code-singling_out",
+      "title": "Anonymeter singling_out evaluator",
+      "authors": [
+        "statice/anonymeter contributors"
+      ],
+      "year": null,
+      "url": "https://raw.githubusercontent.com/statice/anonymeter/main/src/anonymeter/evaluators/singling_out_evaluator.py",
+      "source_type": "original_implementation",
+      "revision": "main",
+      "revision_status": "mutable",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "src/anonymeter/evaluators/singling_out_evaluator.py:SinglingOutEvaluator"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Full author commit not acquired",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound",
+        "year": "Publication year not established"
+      },
+      "next_condition": "Acquire one full author commit with all evaluator/neighbors/stats files and license; separate historical main/tag views",
+      "supersedes": [],
+      "relationship": {
+        "kind": "initial",
+        "reason": null
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "anonymeter",
+          "catalog_ids": [
+            "literature.anonymeter.singling_out"
+          ],
+          "comparison_classification": "unknown",
+          "reviewed_symbols": [],
+          "profiles": [],
+          "implementation_card_ids": [],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-18",
+              "source_url": "https://raw.githubusercontent.com/statice/anonymeter/main/src/anonymeter/evaluators/singling_out_evaluator.py",
+              "status": "historical_view_only",
+              "evidence_ref": "docs/pwscup2026/reviews/zoo_independent_20261018/V.md"
+            }
+          ],
+          "next_condition": "Acquire one full author commit with all evaluator/neighbors/stats files and license; separate historical main/tag views",
+          "limitations": [
+            "Original bytes/full author commit and setting-specific source comparison remain unresolved; catalog entry does not authorize execution",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "tapas-paper-v1": {
+      "card_id": "tapas-paper-v1",
+      "work_id": "tapas-paper",
+      "title": "TAPAS: a Toolbox for Adversarial Privacy Auditing of Synthetic Data",
+      "authors": [
+        "Florimond Houssiau",
+        "James Jordon",
+        "Samuel N. Cohen",
+        "Owen Daniel",
+        "Andrew Elliott",
+        "James Geddes",
+        "Callum Mole",
+        "Camila Rangel-Smith",
+        "Lukasz Szpruch"
+      ],
+      "year": 2022,
+      "url": "https://arxiv.org/html/2211.06550v1",
+      "source_type": "paper",
+      "revision": "arXiv2211.06550v1",
+      "revision_status": "fixed",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "Sections3.1-3.4"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Not a code reference",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound"
+      },
+      "next_condition": "Archive paper and full author commit/set-classifier/knowledge/report bytes; preserve dataset-level target and synthetic-label roles",
+      "supersedes": [],
+      "relationship": {
+        "kind": "initial",
+        "reason": null
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "tapas",
+          "catalog_ids": [
+            "literature.tapas.targeted_set_classifier"
+          ],
+          "comparison_classification": "estimator_adaptation",
+          "reviewed_symbols": [
+            {
+              "path": "learning.py",
+              "sha256": "f979ab71f88e13dccbec857439e446f55df554e931a699a7e2d3ff32917423d2",
+              "symbols": [
+                "fit_logistic",
+                "predict_logistic",
+                "visible_features"
+              ]
+            }
+          ],
+          "profiles": [
+            {
+              "profile_id": "tapas-no_box",
+              "game": "release_mia",
+              "visible_inputs": [
+                "synthetic_release",
+                "target_record",
+                "auxiliary_population"
+              ],
+              "background_visibility": "Declare auxiliary-population or exact-neighbor knowledge separately",
+              "generator_capabilities": [],
+              "shadow_label_permissions": [],
+              "target_model_outputs": false,
+              "output_target": "targeted dataset-level membership bit",
+              "source_card_ids": [
+                "tapas-paper-v1"
+              ],
+              "note": "no_box knowledge profile only; no set-classifier or original pipeline execution is connected"
+            },
+            {
+              "profile_id": "tapas-black_box",
+              "game": "release_mia",
+              "visible_inputs": [
+                "synthetic_release",
+                "target_record",
+                "auxiliary_population"
+              ],
+              "background_visibility": "Declare auxiliary-population or exact-neighbor knowledge separately",
+              "generator_capabilities": [
+                "fit_known_generator_on_arbitrary_datasets"
+              ],
+              "shadow_label_permissions": [
+                "synthetic_membership_bits"
+              ],
+              "target_model_outputs": false,
+              "output_target": "targeted dataset-level membership bit",
+              "source_card_ids": [
+                "tapas-paper-v1"
+              ],
+              "note": "black_box knowledge profile only; no set-classifier or original pipeline execution is connected"
+            },
+            {
+              "profile_id": "tapas-uncertain_box",
+              "game": "release_mia",
+              "visible_inputs": [
+                "synthetic_release",
+                "target_record",
+                "auxiliary_population"
+              ],
+              "background_visibility": "Declare auxiliary-population or exact-neighbor knowledge separately",
+              "generator_capabilities": [
+                "fit_generator_under_declared_prior"
+              ],
+              "shadow_label_permissions": [
+                "synthetic_membership_bits"
+              ],
+              "target_model_outputs": false,
+              "output_target": "targeted dataset-level membership bit",
+              "source_card_ids": [
+                "tapas-paper-v1"
+              ],
+              "note": "uncertain_box knowledge profile only; no set-classifier or original pipeline execution is connected"
+            },
+            {
+              "profile_id": "tapas-white_box",
+              "game": "release_mia",
+              "visible_inputs": [
+                "synthetic_release",
+                "target_record",
+                "auxiliary_population",
+                "trained_generator_parameters"
+              ],
+              "background_visibility": "Declare auxiliary-population or exact-neighbor knowledge separately",
+              "generator_capabilities": [
+                "fit_known_generator_on_arbitrary_datasets"
+              ],
+              "shadow_label_permissions": [
+                "synthetic_membership_bits"
+              ],
+              "target_model_outputs": false,
+              "output_target": "targeted dataset-level membership bit",
+              "source_card_ids": [
+                "tapas-paper-v1"
+              ],
+              "note": "white_box knowledge profile only; no set-classifier or original pipeline execution is connected"
+            }
+          ],
+          "implementation_card_ids": [
+            "tapas-code-attacker_knowledge",
+            "tapas-code-set_classifiers"
+          ],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-19",
+              "source_url": "https://arxiv.org/html/2211.06550v1",
+              "status": "web_view_only",
+              "evidence_ref": "v01w01-work/web-view-evidence.json"
+            }
+          ],
+          "next_condition": "Archive paper and full author commit/set-classifier/knowledge/report bytes; preserve dataset-level target and synthetic-label roles",
+          "limitations": [
+            "Current Zoo row-score logistic representation is not the original targeted dataset-level set-feature pipeline",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "tapas-code-attacker_knowledge": {
+      "card_id": "tapas-code-attacker_knowledge",
+      "work_id": "tapas-code-attacker_knowledge",
+      "title": "TAPAS author threat_models/attacker_knowledge.py",
+      "authors": [
+        "alan-turing-institute/tapas contributors"
+      ],
+      "year": null,
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/tapas/main/tapas/threat_models/attacker_knowledge.py",
+      "source_type": "original_implementation",
+      "revision": "main",
+      "revision_status": "mutable",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "tapas/threat_models/attacker_knowledge.py:BlackBoxKnowledge/NoBoxKnowledge/UncertainBoxKnowledge/LabelInferenceThreatModel"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Full author commit not acquired",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound",
+        "year": "Publication year not established"
+      },
+      "next_condition": "Acquire exact version bytes, rights and independent source comparison before any method connection",
+      "supersedes": [],
+      "relationship": {
+        "kind": "initial",
+        "reason": null
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "tapas",
+          "catalog_ids": [
+            "literature.tapas.targeted_set_classifier"
+          ],
+          "comparison_classification": "unknown",
+          "reviewed_symbols": [],
+          "profiles": [],
+          "implementation_card_ids": [],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-19",
+              "source_url": "https://raw.githubusercontent.com/alan-turing-institute/tapas/main/tapas/threat_models/attacker_knowledge.py",
+              "status": "web_view_only",
+              "evidence_ref": "v01w01-work/web-view-evidence.json"
+            }
+          ],
+          "next_condition": "Acquire exact version bytes, rights and independent source comparison before any method connection",
+          "limitations": [
+            "Original bytes/full author commit and setting-specific source comparison remain unresolved; catalog entry does not authorize execution",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "tapas-code-set_classifiers": {
+      "card_id": "tapas-code-set_classifiers",
+      "work_id": "tapas-code-set_classifiers",
+      "title": "TAPAS author attacks/set_classifiers.py",
+      "authors": [
+        "alan-turing-institute/tapas contributors"
+      ],
+      "year": null,
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/tapas/main/tapas/attacks/set_classifiers.py",
+      "source_type": "original_implementation",
+      "revision": "main",
+      "revision_status": "mutable",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "tapas/attacks/set_classifiers.py:FeatureBasedSetClassifier/RandomTargetedQueryFeature"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Full author commit not acquired",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound",
+        "year": "Publication year not established"
+      },
+      "next_condition": "Acquire exact version bytes, rights and independent source comparison before any method connection",
+      "supersedes": [],
+      "relationship": {
+        "kind": "initial",
+        "reason": null
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "tapas",
+          "catalog_ids": [
+            "literature.tapas.targeted_set_classifier"
+          ],
+          "comparison_classification": "unknown",
+          "reviewed_symbols": [],
+          "profiles": [],
+          "implementation_card_ids": [],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-18",
+              "source_url": "https://raw.githubusercontent.com/alan-turing-institute/tapas/main/tapas/attacks/set_classifiers.py",
+              "status": "historical_view_only",
+              "evidence_ref": "docs/pwscup2026/reviews/zoo_independent_20261018/V.md"
+            }
+          ],
+          "next_condition": "Acquire exact version bytes, rights and independent source comparison before any method connection",
+          "limitations": [
+            "Original bytes/full author commit and setting-specific source comparison remain unresolved; catalog entry does not authorize execution",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "lira-paper-v2": {
+      "card_id": "lira-paper-v2",
+      "work_id": "lira-paper",
+      "title": "Membership Inference Attacks From First Principles",
+      "authors": [
+        "Nicholas Carlini",
+        "Steve Chien",
+        "Milad Nasr",
+        "Shuang Song",
+        "Andreas Terzis",
+        "Florian Tramèr"
+      ],
+      "year": 2022,
+      "url": "https://arxiv.org/html/2112.03570v2",
+      "source_type": "paper",
+      "revision": "arXiv2112.03570v2",
+      "revision_status": "fixed",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "SectionsIII-IV",
+        "SectionVI.B"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Not a code reference",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound"
+      },
+      "next_condition": "Acquire paper and full author code commit/train/scoring dependencies; model outputs and shadow-training permission must be explicit",
+      "supersedes": [],
+      "relationship": {
+        "kind": "initial",
+        "reason": null
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "lira",
+          "catalog_ids": [
+            "literature.lira.online",
+            "literature.lira.offline"
+          ],
+          "comparison_classification": "unknown",
+          "reviewed_symbols": [],
+          "profiles": [
+            {
+              "profile_id": "lira-online",
+              "game": "model_mia",
+              "visible_inputs": [
+                "query_record",
+                "query_class_label",
+                "target_model_confidences"
+              ],
+              "background_visibility": "Classifier shadow data and per-query model confidence observations",
+              "generator_capabilities": [
+                "train_shadow_classifier"
+              ],
+              "shadow_label_permissions": [
+                "model_membership_bits"
+              ],
+              "target_model_outputs": true,
+              "output_target": "classifier training membership likelihood-ratio score",
+              "source_card_ids": [
+                "lira-paper-v2"
+              ],
+              "note": "online profile; fixed synthetic tables without target-model confidences are incomparable"
+            },
+            {
+              "profile_id": "lira-offline",
+              "game": "model_mia",
+              "visible_inputs": [
+                "query_record",
+                "query_class_label",
+                "target_model_confidences"
+              ],
+              "background_visibility": "Classifier shadow data and per-query model confidence observations",
+              "generator_capabilities": [
+                "train_shadow_classifier"
+              ],
+              "shadow_label_permissions": [
+                "known_shadow_exclusion"
+              ],
+              "target_model_outputs": true,
+              "output_target": "classifier training membership likelihood-ratio score",
+              "source_card_ids": [
+                "lira-paper-v2"
+              ],
+              "note": "offline profile; fixed synthetic tables without target-model confidences are incomparable"
+            }
+          ],
+          "implementation_card_ids": [
+            "lira-code-master-readme"
+          ],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-19",
+              "source_url": "https://arxiv.org/html/2112.03570v2",
+              "status": "web_view_only",
+              "evidence_ref": "v01w01-work/web-view-evidence.json"
+            }
+          ],
+          "next_condition": "Acquire paper and full author code commit/train/scoring dependencies; model outputs and shadow-training permission must be explicit",
+          "limitations": [
+            "Original bytes/full author commit and setting-specific source comparison remain unresolved; catalog entry does not authorize execution",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    },
+    "lira-code-master-readme": {
+      "card_id": "lira-code-master-readme",
+      "work_id": "lira-code",
+      "title": "LiRA author implementation README",
+      "authors": [
+        "tensorflow/privacy contributors"
+      ],
+      "year": null,
+      "url": "https://raw.githubusercontent.com/tensorflow/privacy/master/research/mi_lira_2021/README.md",
+      "source_type": "original_implementation",
+      "revision": "master",
+      "revision_status": "mutable",
+      "commit": null,
+      "published_at": null,
+      "retrieved_at": null,
+      "sections": [
+        "research/mi_lira_2021/README.md"
+      ],
+      "content_sha256": null,
+      "terms": null,
+      "acquisition_status": "not_acquired",
+      "import_origin": null,
+      "unknown_reasons": {
+        "commit": "Full author commit not acquired",
+        "published_at": "A publication date does not establish an archived timezone-qualified publication timestamp",
+        "retrieved_at": "Web view is recorded separately; original artifact bytes were not archived for this card",
+        "content_sha256": "Original artifact bytes not retained; no digest is inferred from a web view or another artifact",
+        "terms": "Exact revision storage/reuse terms require explicit review; no data or execution rights are inferred",
+        "reference_id": "No acquired G03 primary-reference artifact is bound",
+        "year": "Publication year not established"
+      },
+      "next_condition": "Acquire full author commit including train/scoring files; README view is not code/pipeline verification",
+      "supersedes": [],
+      "relationship": {
+        "kind": "initial",
+        "reason": null
+      },
+      "annotations": {
+        "literature_catalog": {
+          "schema_version": "shadow-zoo-literature-catalog-v1",
+          "family_id": "lira",
+          "catalog_ids": [
+            "literature.lira.online",
+            "literature.lira.offline"
+          ],
+          "comparison_classification": "unknown",
+          "reviewed_symbols": [],
+          "profiles": [],
+          "implementation_card_ids": [],
+          "evidence_status": "catalog_record_only",
+          "viewing_history": [
+            {
+              "viewed_on": "2026-10-19",
+              "source_url": "https://raw.githubusercontent.com/tensorflow/privacy/master/research/mi_lira_2021/README.md",
+              "status": "web_view_only",
+              "evidence_ref": "v01w01-work/web-view-evidence.json"
+            }
+          ],
+          "next_condition": "Acquire full author commit including train/scoring files; README view is not code/pipeline verification",
+          "limitations": [
+            "Original bytes/full author commit and setting-specific source comparison remain unresolved; catalog entry does not authorize execution",
+            "No performance or DP inference from this metadata comparison"
+          ]
+        }
+      },
+      "reference_id": null
+    }
+  }
+}

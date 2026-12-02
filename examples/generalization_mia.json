@@ -1,0 +1,615 @@
+{
+  "schema_version": "shadow-zoo-generalization-v1",
+  "protocol": "family_unknown_transfer",
+  "worlds": [
+    {
+      "id": "fit-0",
+      "role": "fit",
+      "population": "population-0",
+      "transfer_axis": "development",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 1000,
+          "train_rows": 120,
+          "test_rows": 120,
+          "schema": {
+            "columns": [
+              "age",
+              "hours_per_week",
+              "sex",
+              "income"
+            ],
+            "numeric": [
+              "age",
+              "hours_per_week"
+            ],
+            "categorical": [
+              "sex",
+              "income"
+            ]
+          },
+          "location": 40,
+          "scale": 12,
+          "correlation": 0.5,
+          "rare_probability": 0.15,
+          "category_levels": {
+            "sex": [
+              "Male",
+              "Female"
+            ],
+            "income": [
+              "<=50K",
+              ">50K"
+            ]
+          }
+        }
+      },
+      "family": "bootstrap",
+      "seed": 2000
+    },
+    {
+      "id": "fit-1",
+      "role": "fit",
+      "population": "population-1",
+      "transfer_axis": "development",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 1001,
+          "train_rows": 120,
+          "test_rows": 120,
+          "schema": {
+            "columns": [
+              "age",
+              "hours_per_week",
+              "sex",
+              "income"
+            ],
+            "numeric": [
+              "age",
+              "hours_per_week"
+            ],
+            "categorical": [
+              "sex",
+              "income"
+            ]
+          },
+          "location": 40,
+          "scale": 12,
+          "correlation": 0.5,
+          "rare_probability": 0.15,
+          "category_levels": {
+            "sex": [
+              "Male",
+              "Female"
+            ],
+            "income": [
+              "<=50K",
+              ">50K"
+            ]
+          }
+        }
+      },
+      "family": "bootstrap",
+      "seed": 2001
+    },
+    {
+      "id": "fit-2",
+      "role": "fit",
+      "population": "population-2",
+      "transfer_axis": "development",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 1002,
+          "train_rows": 120,
+          "test_rows": 120,
+          "schema": {
+            "columns": [
+              "age",
+              "hours_per_week",
+              "sex",
+              "income"
+            ],
+            "numeric": [
+              "age",
+              "hours_per_week"
+            ],
+            "categorical": [
+              "sex",
+              "income"
+            ]
+          },
+          "location": 40,
+          "scale": 12,
+          "correlation": 0.5,
+          "rare_probability": 0.15,
+          "category_levels": {
+            "sex": [
+              "Male",
+              "Female"
+            ],
+            "income": [
+              "<=50K",
+              ">50K"
+            ]
+          }
+        }
+      },
+      "family": "bootstrap",
+      "seed": 2002
+    },
+    {
+      "id": "selection-3",
+      "role": "selection",
+      "population": "population-3",
+      "transfer_axis": "development",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 1003,
+          "train_rows": 120,
+          "test_rows": 120,
+          "schema": {
+            "columns": [
+              "age",
+              "hours_per_week",
+              "sex",
+              "income"
+            ],
+            "numeric": [
+              "age",
+              "hours_per_week"
+            ],
+            "categorical": [
+              "sex",
+              "income"
+            ]
+          },
+          "location": 40,
+          "scale": 12,
+          "correlation": 0.5,
+          "rare_probability": 0.15,
+          "category_levels": {
+            "sex": [
+              "Male",
+              "Female"
+            ],
+            "income": [
+              "<=50K",
+              ">50K"
+            ]
+          }
+        }
+      },
+      "family": "bootstrap",
+      "seed": 2003
+    },
+    {
+      "id": "selection-4",
+      "role": "selection",
+      "population": "population-4",
+      "transfer_axis": "development",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 1004,
+          "train_rows": 120,
+          "test_rows": 120,
+          "schema": {
+            "columns": [
+              "age",
+              "hours_per_week",
+              "sex",
+              "income"
+            ],
+            "numeric": [
+              "age",
+              "hours_per_week"
+            ],
+            "categorical": [
+              "sex",
+              "income"
+            ]
+          },
+          "location": 40,
+          "scale": 12,
+          "correlation": 0.5,
+          "rare_probability": 0.15,
+          "category_levels": {
+            "sex": [
+              "Male",
+              "Female"
+            ],
+            "income": [
+              "<=50K",
+              ">50K"
+            ]
+          }
+        }
+      },
+      "family": "bootstrap",
+      "seed": 2004
+    },
+    {
+      "id": "selection-5",
+      "role": "selection",
+      "population": "population-5",
+      "transfer_axis": "development",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 1005,
+          "train_rows": 120,
+          "test_rows": 120,
+          "schema": {
+            "columns": [
+              "age",
+              "hours_per_week",
+              "sex",
+              "income"
+            ],
+            "numeric": [
+              "age",
+              "hours_per_week"
+            ],
+            "categorical": [
+              "sex",
+              "income"
+            ]
+          },
+          "location": 40,
+          "scale": 12,
+          "correlation": 0.5,
+          "rare_probability": 0.15,
+          "category_levels": {
+            "sex": [
+              "Male",
+              "Female"
+            ],
+            "income": [
+              "<=50K",
+              ">50K"
+            ]
+          }
+        }
+      },
+      "family": "bootstrap",
+      "seed": 2005
+    },
+    {
+      "id": "calibration-6",
+      "role": "calibration",
+      "population": "population-6",
+      "transfer_axis": "development",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 1006,
+          "train_rows": 120,
+          "test_rows": 120,
+          "schema": {
+            "columns": [
+              "age",
+              "hours_per_week",
+              "sex",
+              "income"
+            ],
+            "numeric": [
+              "age",
+              "hours_per_week"
+            ],
+            "categorical": [
+              "sex",
+              "income"
+            ]
+          },
+          "location": 40,
+          "scale": 12,
+          "correlation": 0.5,
+          "rare_probability": 0.15,
+          "category_levels": {
+            "sex": [
+              "Male",
+              "Female"
+            ],
+            "income": [
+              "<=50K",
+              ">50K"
+            ]
+          }
+        }
+      },
+      "family": "bootstrap",
+      "seed": 2006
+    },
+    {
+      "id": "calibration-7",
+      "role": "calibration",
+      "population": "population-7",
+      "transfer_axis": "development",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 1007,
+          "train_rows": 120,
+          "test_rows": 120,
+          "schema": {
+            "columns": [
+              "age",
+              "hours_per_week",
+              "sex",
+              "income"
+            ],
+            "numeric": [
+              "age",
+              "hours_per_week"
+            ],
+            "categorical": [
+              "sex",
+              "income"
+            ]
+          },
+          "location": 40,
+          "scale": 12,
+          "correlation": 0.5,
+          "rare_probability": 0.15,
+          "category_levels": {
+            "sex": [
+              "Male",
+              "Female"
+            ],
+            "income": [
+              "<=50K",
+              ">50K"
+            ]
+          }
+        }
+      },
+      "family": "bootstrap",
+      "seed": 2007
+    },
+    {
+      "id": "calibration-8",
+      "role": "calibration",
+      "population": "population-8",
+      "transfer_axis": "development",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 1008,
+          "train_rows": 120,
+          "test_rows": 120,
+          "schema": {
+            "columns": [
+              "age",
+              "hours_per_week",
+              "sex",
+              "income"
+            ],
+            "numeric": [
+              "age",
+              "hours_per_week"
+            ],
+            "categorical": [
+              "sex",
+              "income"
+            ]
+          },
+          "location": 40,
+          "scale": 12,
+          "correlation": 0.5,
+          "rare_probability": 0.15,
+          "category_levels": {
+            "sex": [
+              "Male",
+              "Female"
+            ],
+            "income": [
+              "<=50K",
+              ">50K"
+            ]
+          }
+        }
+      },
+      "family": "bootstrap",
+      "seed": 2008
+    },
+    {
+      "id": "confirmation-9",
+      "role": "confirmation",
+      "population": "population-9",
+      "transfer_axis": "new_draw",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 1009,
+          "train_rows": 120,
+          "test_rows": 120,
+          "schema": {
+            "columns": [
+              "age",
+              "hours_per_week",
+              "sex",
+              "income"
+            ],
+            "numeric": [
+              "age",
+              "hours_per_week"
+            ],
+            "categorical": [
+              "sex",
+              "income"
+            ]
+          },
+          "location": 40,
+          "scale": 12,
+          "correlation": 0.5,
+          "rare_probability": 0.15,
+          "category_levels": {
+            "sex": [
+              "Male",
+              "Female"
+            ],
+            "income": [
+              "<=50K",
+              ">50K"
+            ]
+          }
+        }
+      },
+      "family": "bootstrap",
+      "seed": 2009
+    },
+    {
+      "id": "confirmation-10",
+      "role": "confirmation",
+      "population": "population-10",
+      "transfer_axis": "new_draw",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 1010,
+          "train_rows": 120,
+          "test_rows": 120,
+          "schema": {
+            "columns": [
+              "age",
+              "hours_per_week",
+              "sex",
+              "income"
+            ],
+            "numeric": [
+              "age",
+              "hours_per_week"
+            ],
+            "categorical": [
+              "sex",
+              "income"
+            ]
+          },
+          "location": 40,
+          "scale": 12,
+          "correlation": 0.5,
+          "rare_probability": 0.15,
+          "category_levels": {
+            "sex": [
+              "Male",
+              "Female"
+            ],
+            "income": [
+              "<=50K",
+              ">50K"
+            ]
+          }
+        }
+      },
+      "family": "bootstrap",
+      "seed": 2010
+    },
+    {
+      "id": "confirmation-11",
+      "role": "confirmation",
+      "population": "population-11",
+      "transfer_axis": "new_draw",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 1011,
+          "train_rows": 120,
+          "test_rows": 120,
+          "schema": {
+            "columns": [
+              "age",
+              "hours_per_week",
+              "sex",
+              "income"
+            ],
+            "numeric": [
+              "age",
+              "hours_per_week"
+            ],
+            "categorical": [
+              "sex",
+              "income"
+            ]
+          },
+          "location": 40,
+          "scale": 12,
+          "correlation": 0.5,
+          "rare_probability": 0.15,
+          "category_levels": {
+            "sex": [
+              "Male",
+              "Female"
+            ],
+            "income": [
+              "<=50K",
+              ">50K"
+            ]
+          }
+        }
+      },
+      "family": "bootstrap",
+      "seed": 2011
+    }
+  ],
+  "generators": {
+    "bootstrap": {
+      "adapter": "empirical_controls",
+      "params": {
+        "mechanism": "bootstrap",
+        "rounding": {}
+      }
+    }
+  },
+  "features": [
+    "full_distance",
+    "numeric_distance",
+    "numeric_logratio"
+  ],
+  "direct": "full_distance",
+  "learner": {
+    "adapter": "score_logistic",
+    "params": {
+      "regularization": 1.0
+    }
+  },
+  "selector": {
+    "adapter": "visible_selector",
+    "params": {
+      "regularization": 1.0
+    }
+  },
+  "training_permission": {
+    "fit": [
+      "membership"
+    ],
+    "selection": [
+      "membership"
+    ],
+    "calibration": [
+      "nonmembership"
+    ],
+    "confirmation": []
+  },
+  "member_count": 32,
+  "background_count": 32,
+  "release_count": 64,
+  "target_fpr": 0.1,
+  "rare": {
+    "column": "income",
+    "equals": ">50K"
+  },
+  "seed": 261013,
+  "statistics": {
+    "independent_unit": "population",
+    "confidence": 0.95,
+    "bootstrap_draws": 1000,
+    "minimum_clusters": 3,
+    "minimum_calibration_nonmembers": 90,
+    "minimum_rare_support": 5,
+    "maximum_interval_width": 0.5
+  }
+}

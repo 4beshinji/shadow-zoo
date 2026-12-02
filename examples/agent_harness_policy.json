@@ -1,0 +1,460 @@
+{
+  "schema": "shadow-zoo-agent-harness-policy-v1",
+  "schema_version": 1,
+  "decision_work_id": "U02-W01",
+  "harness_contract": "agent-harness-v1",
+  "status": "not_deployed",
+  "claim_scope": "contract_only",
+  "secure_ready": false,
+  "same_uid_demo_scope": "trusted_process_only",
+  "actors": [
+    "agent",
+    "method_worker",
+    "dataset_owner",
+    "evaluation_owner",
+    "review_signer",
+    "operator"
+  ],
+  "resource_access": {
+    "candidate_source": {
+      "owner": "agent",
+      "access": {
+        "agent": "rw",
+        "method_worker": "n",
+        "dataset_owner": "n",
+        "evaluation_owner": "r",
+        "review_signer": "r",
+        "operator": "n"
+      }
+    },
+    "reviewed_source_snapshot": {
+      "owner": "review_signer",
+      "access": {
+        "agent": "r",
+        "method_worker": "r",
+        "dataset_owner": "n",
+        "evaluation_owner": "r",
+        "review_signer": "rw",
+        "operator": "n"
+      }
+    },
+    "dependency_snapshot": {
+      "owner": "review_signer",
+      "access": {
+        "agent": "r",
+        "method_worker": "r",
+        "dataset_owner": "n",
+        "evaluation_owner": "r",
+        "review_signer": "rw",
+        "operator": "n"
+      }
+    },
+    "development_results": {
+      "owner": "evaluation_owner",
+      "access": {
+        "agent": "r",
+        "method_worker": "n",
+        "dataset_owner": "n",
+        "evaluation_owner": "rw",
+        "review_signer": "r",
+        "operator": "n"
+      }
+    },
+    "permitted_fit_inputs_labels": {
+      "owner": "dataset_owner",
+      "access": {
+        "agent": "r",
+        "method_worker": "r",
+        "dataset_owner": "rw",
+        "evaluation_owner": "r",
+        "review_signer": "r",
+        "operator": "n"
+      }
+    },
+    "calibration_visible_inputs": {
+      "owner": "dataset_owner",
+      "access": {
+        "agent": "n",
+        "method_worker": "r",
+        "dataset_owner": "rw",
+        "evaluation_owner": "r",
+        "review_signer": "n",
+        "operator": "n"
+      }
+    },
+    "calibration_truth": {
+      "owner": "evaluation_owner",
+      "access": {
+        "agent": "n",
+        "method_worker": "n",
+        "dataset_owner": "r",
+        "evaluation_owner": "rw",
+        "review_signer": "n",
+        "operator": "n"
+      }
+    },
+    "confirmation_visible_inputs": {
+      "owner": "dataset_owner",
+      "access": {
+        "agent": "n",
+        "method_worker": "r",
+        "dataset_owner": "rw",
+        "evaluation_owner": "r",
+        "review_signer": "n",
+        "operator": "n"
+      }
+    },
+    "confirmation_truth": {
+      "owner": "dataset_owner",
+      "access": {
+        "agent": "n",
+        "method_worker": "n",
+        "dataset_owner": "rw",
+        "evaluation_owner": "open_after_seals",
+        "review_signer": "n",
+        "operator": "n"
+      }
+    },
+    "metric_code": {
+      "owner": "evaluation_owner",
+      "access": {
+        "agent": "r",
+        "method_worker": "n",
+        "dataset_owner": "n",
+        "evaluation_owner": "rw",
+        "review_signer": "r",
+        "operator": "n"
+      }
+    },
+    "public_log": {
+      "owner": "evaluation_owner",
+      "access": {
+        "agent": "r",
+        "method_worker": "n",
+        "dataset_owner": "n",
+        "evaluation_owner": "rw",
+        "review_signer": "r",
+        "operator": "r"
+      }
+    },
+    "private_log": {
+      "owner": "evaluation_owner",
+      "access": {
+        "agent": "n",
+        "method_worker": "n",
+        "dataset_owner": "n",
+        "evaluation_owner": "rw",
+        "review_signer": "n",
+        "operator": "n"
+      }
+    },
+    "private_cache": {
+      "owner": "evaluation_owner",
+      "access": {
+        "agent": "n",
+        "method_worker": "n",
+        "dataset_owner": "n",
+        "evaluation_owner": "rw",
+        "review_signer": "n",
+        "operator": "n"
+      }
+    },
+    "public_anchor_receipt": {
+      "owner": "evaluation_owner",
+      "access": {
+        "agent": "r",
+        "method_worker": "n",
+        "dataset_owner": "r",
+        "evaluation_owner": "append",
+        "review_signer": "r",
+        "operator": "r"
+      }
+    },
+    "review_signing_key": {
+      "owner": "review_signer",
+      "access": {
+        "agent": "n",
+        "method_worker": "n",
+        "dataset_owner": "n",
+        "evaluation_owner": "n",
+        "review_signer": "rw",
+        "operator": "n"
+      }
+    },
+    "service_auth_key": {
+      "owner": "evaluation_owner",
+      "access": {
+        "agent": "n",
+        "method_worker": "n",
+        "dataset_owner": "n",
+        "evaluation_owner": "rw",
+        "review_signer": "n",
+        "operator": "n"
+      }
+    },
+    "agent_job_credential": {
+      "owner": "evaluation_owner",
+      "access": {
+        "agent": "use",
+        "method_worker": "n",
+        "dataset_owner": "n",
+        "evaluation_owner": "issue_revoke",
+        "review_signer": "n",
+        "operator": "n"
+      }
+    },
+    "review_trust_root": {
+      "owner": "evaluation_owner",
+      "access": {
+        "agent": "r",
+        "method_worker": "n",
+        "dataset_owner": "n",
+        "evaluation_owner": "rw",
+        "review_signer": "r",
+        "operator": "n"
+      }
+    },
+    "confirmation_custody_history": {
+      "owner": "dataset_owner",
+      "access": {
+        "agent": "n",
+        "method_worker": "n",
+        "dataset_owner": "append",
+        "evaluation_owner": "r",
+        "review_signer": "n",
+        "operator": "n"
+      }
+    },
+    "worker_output": {
+      "owner": "evaluation_owner",
+      "access": {
+        "agent": "n",
+        "method_worker": "rw",
+        "dataset_owner": "n",
+        "evaluation_owner": "r",
+        "review_signer": "n",
+        "operator": "n"
+      }
+    }
+  },
+  "deployment": {
+    "record_id": "owner-agent-evaluator-deployment-record",
+    "record_ref": null,
+    "selection": null,
+    "allowed_selections": [
+      "separate_os_principals",
+      "separate_hosts"
+    ],
+    "principals": {
+      "agent": null,
+      "method_worker": null,
+      "dataset_owner": null,
+      "evaluation_owner": null,
+      "review_signer": null,
+      "operator": null
+    },
+    "administration_authority_ref": null,
+    "acl_mount_map_ref": null,
+    "secret_store_ref": null,
+    "backend": {
+      "executable": null,
+      "version": null,
+      "sha256": null
+    },
+    "dependency_roots_ref": null,
+    "ipc": {
+      "endpoint_ref": null,
+      "transport_auth_ref": null,
+      "revocation_ref": null
+    },
+    "custody_history_ref": null,
+    "public_trust_root_ref": null,
+    "source_metric_review_ref": null
+  },
+  "channels": {
+    "filesystem": "owner_acl_and_allowlisted_readonly_snapshot",
+    "environment": "clear_allowlist_no_secret_inheritance",
+    "network": "per_actor_rules_no_inherited_endpoint_exception",
+    "pid": "agent_cannot_inspect_evaluator_process",
+    "log": "owner_private_and_sanitized_public_separated",
+    "api": "authenticated_capability_scoped_dispatch_only"
+  },
+  "actor_channels": {
+    "agent": {
+      "filesystem": "resource_access_table",
+      "environment": "client_only_no_owner_secrets",
+      "network": "authenticated_job_endpoint_only",
+      "pid": "own_client_process_only",
+      "log": "sanitized_public_read_only",
+      "api": "job_submit_fetch_cancel_only"
+    },
+    "method_worker": {
+      "filesystem": "job_snapshot_visible_input_output_only",
+      "environment": "clearenv_fixed_allowlist_no_credentials",
+      "network": "deny_all",
+      "pid": "isolated_job_namespace_only",
+      "log": "size_checked_untrusted_output_only",
+      "api": "no_owner_service_api"
+    },
+    "dataset_owner": {
+      "filesystem": "resource_access_table",
+      "environment": "own_custody_secrets_only",
+      "network": "authorized_custody_service_only",
+      "pid": "own_custody_process_only",
+      "log": "own_private_custody_and_sanitized_public",
+      "api": "reserve_input_authorize_custody_only"
+    },
+    "evaluation_owner": {
+      "filesystem": "resource_access_table",
+      "environment": "own_service_secrets_only",
+      "network": "owner_approved_job_custody_review_endpoints_only",
+      "pid": "own_service_and_launched_job_only",
+      "log": "own_private_and_sanitized_public",
+      "api": "fixed_metric_dispatch_seal_open_return_only"
+    },
+    "review_signer": {
+      "filesystem": "resource_access_table",
+      "environment": "own_signing_store_only",
+      "network": "authorized_review_endpoint_only",
+      "pid": "own_review_process_only",
+      "log": "own_review_records_and_sanitized_public",
+      "api": "review_sign_revoke_rotate_only"
+    },
+    "operator": {
+      "filesystem": "resource_access_table_normal_operations",
+      "environment": "sanitized_service_control_no_keys",
+      "network": "authorized_health_control_endpoint_only",
+      "pid": "health_start_stop_no_memory_or_fd_inspection",
+      "log": "sanitized_public_health_only",
+      "api": "health_start_stop_only_no_score_or_open"
+    }
+  },
+  "request_contract": {
+    "codec_status": "specification_only_U02-W02",
+    "authenticated_envelope": [
+      "protocol_version",
+      "request_id",
+      "run_id",
+      "actor_id",
+      "action",
+      "job_capability_ref",
+      "nonce",
+      "expires_at",
+      "body"
+    ],
+    "actions": [
+      "submit_sealed_job",
+      "fetch_permitted_result",
+      "cancel_job"
+    ],
+    "submit_body": [
+      "hypothesis_ref",
+      "source_snapshot_ref",
+      "setting_ref",
+      "environment_ref",
+      "visible_payload_ref",
+      "input_authorization_ref",
+      "selection_seal_ref",
+      "review_receipt_ref",
+      "metric_definition_ref",
+      "output_contract_ref"
+    ],
+    "fetch_body": [
+      "job_id",
+      "permitted_result_ref"
+    ],
+    "cancel_body": [
+      "job_id"
+    ],
+    "response_fields": [
+      "protocol_version",
+      "request_id",
+      "run_id",
+      "job_id",
+      "status",
+      "permitted_artifact_refs",
+      "public_error_code"
+    ],
+    "authentication": "owner_issued_short_lived_action_run_actor_digest_bound_capability",
+    "caller_path_mounts": false,
+    "caller_trust_roots": false,
+    "caller_metric_code": false,
+    "caller_truth_fields": false
+  },
+  "key_management": {
+    "private_key_export": false,
+    "repository_secrets": false,
+    "custody": "independent_owner_controlled_store",
+    "revocation": "deny_new_dispatch_and_opening_record_signed_reason",
+    "rotation": "new_key_id_version_and_effective_time_reauthorize_new_jobs",
+    "historical_receipts": "preserve_bytes_and_check_trust_at_signing_time_with_revocation_policy",
+    "source_author_may_manage_own_trust_root": false
+  },
+  "opening_order": [
+    "owner_reserve",
+    "source_setting_all_arm_selection_bind",
+    "all_prediction_seals",
+    "calibration_threshold_seal",
+    "confirmation_truth_open",
+    "permitted_return_history"
+  ],
+  "post_open_adaptation": "descendants_inherit_returned_information_and_need_new_confirmation_batch",
+  "pre_validation": {
+    "status": "pending_owner_inputs",
+    "required_deployment_fields": [
+      "record_ref",
+      "selection",
+      "principals",
+      "administration_authority_ref",
+      "acl_mount_map_ref",
+      "secret_store_ref",
+      "backend",
+      "dependency_roots_ref",
+      "ipc",
+      "custody_history_ref",
+      "public_trust_root_ref",
+      "source_metric_review_ref"
+    ],
+    "result_receipts_may_be_pending": true
+  },
+  "post_validation_acceptance": {
+    "status": "not_run",
+    "required_provider_work_ids": [
+      "U02-W03",
+      "T03-W01",
+      "T02-W01"
+    ],
+    "required_routes": [
+      "filesystem",
+      "environment",
+      "network",
+      "pid",
+      "log",
+      "api",
+      "truth_early_read",
+      "scorer_mutation",
+      "key_read",
+      "cache_read",
+      "timeout",
+      "output_validation",
+      "worker_permissions"
+    ],
+    "receipt_refs": [],
+    "required_result": "all_required_routes_pass_bound_to_exact_deployment_source_backend",
+    "pending_skip_fail_secure_ready": false
+  },
+  "stop_policy": {
+    "missing_owner_inputs": "deny_deployment_validation_start",
+    "missing_backend_or_required_acceptance": "deny_secure_dispatch",
+    "auth_digest_role_schema_stage_mismatch": "reject_before_worker_or_truth_open",
+    "unexpected_worker_output": "quarantine_do_not_score_or_publish",
+    "early_canary_access": "security_claim_refuted_stop_and_preserve_evidence",
+    "trusted_fallback": false
+  },
+  "compatibility": {
+    "existing_runtime_modified": false,
+    "entry": "future_explicit_opt_in_separate_entry",
+    "frozen_artifacts": "preserve_bytes_resume_only_original_source_environment",
+    "old_receipts": "no_resign_rescore_or_isolation_promotion"
+  }
+}

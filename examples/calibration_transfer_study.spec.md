@@ -1,0 +1,10 @@
+# 校正移送研究仕様の所在
+
+これは研究計画の所在を示す人向け文書です。実行用configではありません。
+
+正本のworkspace識別子: `manifests/pwscup2026/zoo_study_protocols/calibration_transfer_study.spec.json`
+
+正本bytesのSHA-256: `400a485e7f59d03ecc07e02f30827a6ddbae0f33aa828fc857742b2ab1cd48f5`
+
+機械可読の完全な研究台帳はworkspace側で管理します。同梱の実行可能configやpackageの独立利用に、
+このworkspace台帳は不要です。実行例には対応schemaを持つ既存JSON configを使ってください。

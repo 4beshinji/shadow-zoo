@@ -1,0 +1,8 @@
+# 条件付き校正v2の研究仕様の所在
+
+これは研究計画の人向け所在案内です。実行可能な設定ファイルではありません。
+完全な機械研究台帳のworkspace識別子は
+`manifests/pwscup2026/zoo_study_protocols/calibration_protocol_v2.spec.json`、
+SHA-256は `46cf21083d5e2a9c17b6b0feae14a21a7b183ee7d900446c9a7aa5d15709bbc7` です。
+
+台帳は配布projectの外に保持します。package内の実行可能な設定はこの台帳を必要とせず、package単独で利用できます。

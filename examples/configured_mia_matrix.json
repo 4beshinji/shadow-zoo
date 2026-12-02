@@ -1,0 +1,1238 @@
+{
+  "schema_version": "shadow-zoo-matrix-v1",
+  "base": {
+    "schema_version": "shadow-zoo-mia-v1",
+    "task": "release_mia_row",
+    "dataset": {
+      "adapter": "synthetic",
+      "params": {
+        "seed": 26101201,
+        "train_rows": 256,
+        "test_rows": 128,
+        "schema": {
+          "columns": [
+            "amount",
+            "age",
+            "region"
+          ],
+          "numeric": [
+            "amount",
+            "age"
+          ],
+          "categorical": [
+            "region"
+          ]
+        }
+      }
+    },
+    "generator": {
+      "adapter": "configured_processing",
+      "outputs": [
+        "release"
+      ],
+      "params": {
+        "methods": [
+          {
+            "id": "release",
+            "method": "tabular.generator.row_bootstrap",
+            "parameters": {}
+          }
+        ],
+        "static_audit": {
+          "schema_version": "method-connection-audit-v1",
+          "methods": {
+            "setting:a89f0a6c97c61d96da082ac123cb59176296b41890b52ef9e7172335e9700012": {
+              "contract_sha256": "a89f0a6c97c61d96da082ac123cb59176296b41890b52ef9e7172335e9700012",
+              "reviews": [
+                "example"
+              ]
+            }
+          },
+          "reviews": {
+            "example": {
+              "verdict": "documented_adaptation",
+              "static_comparison_completed": true,
+              "implementation_symbols": [
+                "methods.configured._generate",
+                "methods.configured.predict_mia_bank",
+                "tabular.local_influence",
+                "experiment_matrix.run"
+              ],
+              "primary_references": [
+                {
+                  "locator": "https://arxiv.org/html/2508.21146v2",
+                  "revision": "arXiv:2508.21146v2",
+                  "sha256": "765fd46072d4d03680ea2ea86690304b77a3cd753d1ee09dd037f7ac303dbbec",
+                  "inspected_scope": "Algorithm1, KDE and locality definition, Section4.6. No author implementation located in the consulted paper; fixed-bandwidth algebra independently checked."
+                },
+                {
+                  "locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "revision": "ed70602c6df11d99a5580388c2e9afaa84e2dbb9",
+                  "sha256": "66c4afced2e55fbaeb2d74a7ce737b39b8daff6d71c90e1ea281d73fd350adb1",
+                  "inspected_scope": "First-party original generic bank: background ddof=0 scales, sorted category dictionaries and unknown bin; shared generator RNG, unconditional copula, native MIA scales and existing singular fallback."
+                }
+              ],
+              "comparisons": [
+                {
+                  "reference_locator": "https://arxiv.org/html/2508.21146v2",
+                  "implementation_locator": "tabular.local_influence; methods.configured",
+                  "finding": "Add-one fixed-bandwidth local influence with an explicit k=1 or3 and h=.75 on background-fitted mixed one-hot inputs; release canonical ties and stable distance sorting retained. This is an estimator adaptation, not the complete original training pipeline."
+                },
+                {
+                  "reference_locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "implementation_locator": "methods.configured._generate",
+                  "finding": "Empirical row bootstrap with all randomness from the explicit episode seed. Each method gets an independent RNG rather than consuming a shared complete bank stream."
+                },
+                {
+                  "reference_locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "implementation_locator": "methods.configured.prepare_generator; methods.configured.generate_context",
+                  "finding": "AIA runtime correction 2026-10-16: runner.prepare supplies AttributeTask to both callbacks, but the first-party generator consumes only complete member/background and seed. prepare_generator now ignores the attack-only AttributeTask, matching generate_context; attack settings still bind and enforce their hidden-target task. No generation formula, parameter, output scale, RNG or fallback changed."
+                },
+                {
+                  "reference_locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "implementation_locator": "__main__._main; experiment_matrix.run",
+                  "finding": "2026-10-16 source-bound review renewal: the CLI adds a separate bayes-search parser/dispatch branch. Existing matrix parser arguments and run_matrix invocation are unchanged. No method formula, parameters, preprocessing, fit/predict roles, scale, ties, RNG or fallback changed. The new search implementation is not invoked by this matrix example."
+                },
+                {
+                  "reference_locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "implementation_locator": "release_audit._inspect",
+                  "finding": "2026-10-16 reviewed source renewal: new explicit search-v1 validation branch checks the search contract and all nested runner configurations. The matrix branch and all estimator/generator calculations are unchanged."
+                },
+                {
+                  "reference_locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "implementation_locator": "release_audit._inspect",
+                  "finding": "2026-10-16 reviewed source renewal: new explicit search-v1 validation branch checks the search contract and all nested runner configurations. The matrix branch and all estimator/generator calculations are unchanged."
+                },
+                {
+                  "reference_locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "implementation_locator": "bayesian_search.run;cross_evaluation;worker.main;__main__._main;release_audit._inspect",
+                  "finding": "Source-bound renewal 2026-10-16: Bayesian selection stage returns after the existing selection seal and before confirmation evaluation. Cross evaluation adds external fixed/BO tasks and global selection/prediction barriers. New worker operation routes trusted cross tasks; the ordinary visible-input compute path is unchanged. CLI and public-schema inspection add explicit cross dispatch/validation. All method numerical code, parameters, fit/predict roles, scales, ties and fallbacks are unchanged."
+                }
+              ],
+              "differences": [
+                "First-party mixed-table estimator adaptation with native absolute scores, explicit fixed bandwidth and arbitrary reviewed k. Not an end-to-end Gen-LRA reproduction.",
+                "Bootstrap has no DP guarantee. Matrix seeds and source-role assignments are explicit run axes; the four cells do not represent four independent datasets."
+              ],
+              "runtime_sources": [
+                {
+                  "path": "__init__.py",
+                  "sha256": "c6a6637e34bbe6bf0e3f69f7716a28062508e040099df7454544c95306638a9e"
+                },
+                {
+                  "path": "__main__.py",
+                  "sha256": "c16ebdf1e5a802e484143799988f4f0d86ba93384721b32749c811a7d1f3e182"
+                },
+                {
+                  "path": "artifacts.py",
+                  "sha256": "834e11b41b805533e59fe7f5c1ef3a6bfc4dc6bf54a96c706643cfcc8195cb2b"
+                },
+                {
+                  "path": "attribute.py",
+                  "sha256": "8179e8b126b45f4748b754e3e79d68a793c348cb44da82b868dab7b75370bf81"
+                },
+                {
+                  "path": "attribute_evaluation.py",
+                  "sha256": "a854cd3cab6745a28690b48ecea42ec702a3614bb607ec088a7a0458c15b8003"
+                },
+                {
+                  "path": "contextual.py",
+                  "sha256": "7de740dd2b5262ad71bd18217fc931df071882cdd2da3873adace6f7f1fe74e4"
+                },
+                {
+                  "path": "contracts.py",
+                  "sha256": "93f36b1d0854bf8dd4e8bd56ad2cd9c439d37623fb95a19564ce4ed73c2baa75"
+                },
+                {
+                  "path": "csv_reading.py",
+                  "sha256": "f5aec1765e478a7fcf6cd81546c9fea9fed2862c0d5e8f87009c0b0ca2ac0556"
+                },
+                {
+                  "path": "datasets.py",
+                  "sha256": "c14292a722e0b6e74fe81afcb0c7fd7f9c31802269053f8c9b370b9f055e82dc"
+                },
+                {
+                  "path": "execution.py",
+                  "sha256": "11fab28183af4d2dc4a8ec2bf5a286d6f07098b1ad131ab3bfc32e8862f63ab6"
+                },
+                {
+                  "path": "experiment_matrix.py",
+                  "sha256": "fcfa8763b721b3fe22e1cd8ae83f825be6a03864d79c5b0a81025a10510d3ecf"
+                },
+                {
+                  "path": "generalization.py",
+                  "sha256": "60111f703eb4bb0127f6ad94e031a1670012f2b3c0357896b3717135ba6e7cc9"
+                },
+                {
+                  "path": "groups.py",
+                  "sha256": "b73cbdd2849fd1767e6b9ae5cb629cbc5c8bd85fff923f97de2df1fa06726d65"
+                },
+                {
+                  "path": "input_contracts.py",
+                  "sha256": "251a3887d58fa7ba16c9d5922836b631bfdbb29933c551878d90a78baf111f8f"
+                },
+                {
+                  "path": "isolation.py",
+                  "sha256": "ad3b87230686e9ce921b428f41ffad31d77da81fabe94e068cbd59f07eeda4ee"
+                },
+                {
+                  "path": "learning.py",
+                  "sha256": "0599611299739b5e7b30b80ac25463c7bc40b7eff80037dce9e2d0a868438b69"
+                },
+                {
+                  "path": "method_audit.py",
+                  "sha256": "4b2ceba9dd819d8f7e8b74baf01b111d3e981d0cf54f15957f1b8b5fd0e643ae"
+                },
+                {
+                  "path": "methods/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/answer_objective/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/answer_objective/actions.py",
+                  "sha256": "d455fb363e8a54950c12f6b1baa0093611e9ee06818ef0dcb0156a41b2d9a612"
+                },
+                {
+                  "path": "methods/aia/answer_objective/boundary.py",
+                  "sha256": "59ba74d86a10930cdccbfe4cc57845c1077af63dd0033493c7066355c21f15ad"
+                },
+                {
+                  "path": "methods/aia/answer_objective/calibration.py",
+                  "sha256": "cbc564a8ba9ed12214631307991107cdf281e71c5bc5e67ac0de498465ed93bf"
+                },
+                {
+                  "path": "methods/aia/answer_objective/finalize.py",
+                  "sha256": "df04105315049efc5e79917372bb09e5b23e45638879fe6175c2d5a8c022a3a5"
+                },
+                {
+                  "path": "methods/aia/answer_objective/group.py",
+                  "sha256": "5e8131026ec7c6432551fe8ee2ac21332f35f5d4ca12abe3e6316426975bbcb4"
+                },
+                {
+                  "path": "methods/aia/answer_objective/optimize.py",
+                  "sha256": "8d429786e22baf9c247603895fbdef97b648d77b1eb9552e6fe304d3e37f344d"
+                },
+                {
+                  "path": "methods/aia/answer_objective/population.py",
+                  "sha256": "9d2e049317f2b5e39dcc6e4e74e694da4dbfdd0a03016a26883ebde862d71c77"
+                },
+                {
+                  "path": "methods/aia/conditional_window/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/conditional_window/candidates.py",
+                  "sha256": "0259c0784b7cefc2b221e3f42829b17706862794008f0e8401330168b968d788"
+                },
+                {
+                  "path": "methods/aia/conditional_window/consistency.py",
+                  "sha256": "ae094b341896d339af06a0169438038f23bad9b65dfe60b0cd1a696e55d45271"
+                },
+                {
+                  "path": "methods/aia/conditional_window/distribution.py",
+                  "sha256": "58625beb1a156adca5f2941d3afbd3455519d79529aa7d26ea526d2d8e531073"
+                },
+                {
+                  "path": "methods/aia/conditional_window/multirelease.py",
+                  "sha256": "b54a24910ed9ffe3e80c6ee30596839297a12c9bed7c96a0d20cd742419da2b3"
+                },
+                {
+                  "path": "methods/aia/conditional_window/native.py",
+                  "sha256": "f631bb5e3267086ff2e4f5990c04ccc466c2ebdc857332be22e7330a631fbbe2"
+                },
+                {
+                  "path": "methods/aia/conditional_window/support.py",
+                  "sha256": "4f0f1ecb016630bbfcb1f3ac936b7805019145246c09cae0b9eaf3d1d5b7fe60"
+                },
+                {
+                  "path": "methods/aia/event_survival/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/event_survival/experts.py",
+                  "sha256": "5c0f41c658ac5cd5de3a11009af6fc929fd85dd7813c27839e2f5bace0f7a42e"
+                },
+                {
+                  "path": "methods/aia/event_survival/legacy.py",
+                  "sha256": "3a18e500df1c98d0c05ca8a33219f0bb32d16de8707c824a3dfafca0c9239e7e"
+                },
+                {
+                  "path": "methods/aia/event_survival/registered.py",
+                  "sha256": "7cc43660927c02fbeaa67ef5cab279d9885edb845d870207a9d584d491efd023"
+                },
+                {
+                  "path": "methods/aia/event_survival/training.py",
+                  "sha256": "9b4920e96e33def55a11c9d5e8625db2be0c86c947c2f5e44984cde15d0a402d"
+                },
+                {
+                  "path": "methods/aia/learned_reconstruction/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/learned_reconstruction/grid.py",
+                  "sha256": "f294965ecb873f6836618dc52620fe75de007315d3b56e7a4b006196b5392fdb"
+                },
+                {
+                  "path": "methods/aia/learned_reconstruction/linear.py",
+                  "sha256": "95cd38fbe1fd2e01daf3d41b5e18e542b9b8545d45665166815cc74a1f5205ef"
+                },
+                {
+                  "path": "methods/aia/learned_reconstruction/rare.py",
+                  "sha256": "e1a566c4bff4d2fc8c16684c814c423b34b4e297bfef0b4618dc0a66023950a9"
+                },
+                {
+                  "path": "methods/aia/learned_reconstruction/rare_training.py",
+                  "sha256": "63755c152cb1b3b1fe6f81cdd7c2575213dbf7fc5f0c29af3ff215f349d14ee5"
+                },
+                {
+                  "path": "methods/aia/learned_reconstruction/ridge.py",
+                  "sha256": "966f5a2f72277947ba06c3201f195fb4b8aeea514ba6c14c9a92d33a509cbbb1"
+                },
+                {
+                  "path": "methods/aia/nearest/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/nearest/blocked.py",
+                  "sha256": "2ccd642a58953269baf917305d9290f15bb7bd67716100fba2fff5dbfb1ed836"
+                },
+                {
+                  "path": "methods/aia/nearest/reference.py",
+                  "sha256": "7e2b4794a0d607cede67a4fb47b024f861209356b78ec04a737360882b3b1bb8"
+                },
+                {
+                  "path": "methods/api.py",
+                  "sha256": "d3da2680448d3fad1883b1ca2329fea2c827817e6000ccd506a366100c605c4d"
+                },
+                {
+                  "path": "methods/backends.py",
+                  "sha256": "e095ba869e8cd485f8bfe514b1efc504d0434036cdee09d4e068eb90a35011c1"
+                },
+                {
+                  "path": "methods/common/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/common/aia_contracts.py",
+                  "sha256": "bf820f8efca226f4669a84caa15b0a990126795d677a7ce61607c2311c9079ab"
+                },
+                {
+                  "path": "methods/common/detector_geometry.py",
+                  "sha256": "b79a6631acefca4b780409d30a52c80e4650ddbe60b8816371f6f2404b54dd4f"
+                },
+                {
+                  "path": "methods/common/observations.py",
+                  "sha256": "0c66f50f7de46be20903520bbc6eeeacbd5cea170031fa7cd844da27ff2ac42d"
+                },
+                {
+                  "path": "methods/common/research_kernels.py",
+                  "sha256": "a72204335532bad9531c2aff41d166dda9887f3c33880361024db79a8b78270d"
+                },
+                {
+                  "path": "methods/common/shadow_features.py",
+                  "sha256": "7f8957bc35b5c7d2059063fd561f157241d898b604c03724674ad54c11817dea"
+                },
+                {
+                  "path": "methods/common/tabular.py",
+                  "sha256": "8ca0fdf023b40ee093b6d3a152fda4afbc9c49added6f2ecb05d9167f7b3e66a"
+                },
+                {
+                  "path": "methods/common/training_validation.py",
+                  "sha256": "5d889df1553b6c0cde03fe629e4184785f89474cc20c5144b9241bf679bdec70"
+                },
+                {
+                  "path": "methods/composition/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/composition/aia_baselines.py",
+                  "sha256": "14ed167ebe440e9a8c231345a715b77acb8102e1b195fdb0d952c3bb5de88fea"
+                },
+                {
+                  "path": "methods/composition/candidate_catalog.py",
+                  "sha256": "18b14db3cf087405d986ca7928f8460e5a247d1f739b278294c018494ef3d565"
+                },
+                {
+                  "path": "methods/composition/divergent_attacks.py",
+                  "sha256": "f615ac1d95efb287805ba2ed63fd716bf1d815dbb23554c7011c36dca24cc3b2"
+                },
+                {
+                  "path": "methods/composition/divergent_registry.py",
+                  "sha256": "8850500b1dd0feb5e1ea4762a0daacd4907c8aafddd3fc5699d59fa4a5b361c8"
+                },
+                {
+                  "path": "methods/composition/event_mixture.py",
+                  "sha256": "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+                },
+                {
+                  "path": "methods/composition/generator_dispatch.py",
+                  "sha256": "742e850eedb7b1cfb5b774b906aac84f3acfd4e17186cbb43a44a280fef4dbd1"
+                },
+                {
+                  "path": "methods/composition/official_pool.py",
+                  "sha256": "6e33c4c42455044ccc772aa4eb903a87c8fada329666d126e0549e8866191db5"
+                },
+                {
+                  "path": "methods/composition/research_attacks.py",
+                  "sha256": "2a4af5e4d4226bcee801800caf63b5196bf2699ac48dd47122354088045b81da"
+                },
+                {
+                  "path": "methods/composition/shadow_generators.py",
+                  "sha256": "8b58d72bc1a8c67ae8631f4d0900ca196d718304de56d586aa03e54d616bff75"
+                },
+                {
+                  "path": "methods/composition/tournament_learning.py",
+                  "sha256": "aae894e0dd0388c740b157023dbbac94e36018e126801f55c9568df78d113622"
+                },
+                {
+                  "path": "methods/configured.py",
+                  "sha256": "f4b58b6ccb3fda70ab5220d70a460a05c5b6e8999682ba306984472154becae8"
+                },
+                {
+                  "path": "methods/configured_clinical.py",
+                  "sha256": "2d88b4224740e50f844d0993ac7fb9134459163237734921dfd211989ec3a1ea"
+                },
+                {
+                  "path": "methods/generators/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/copula/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/copula/lifecycle.py",
+                  "sha256": "60cf65e81e1a85a2934238e05482f1c9b768f9d5026fb2f6752f33901b676bd1"
+                },
+                {
+                  "path": "methods/generators/exchange_mixture/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/exchange_mixture/conditional.py",
+                  "sha256": "715622d1fe939ddccb13d77d6bc819b721a47980286d953737c3d6a2485ea8b2"
+                },
+                {
+                  "path": "methods/generators/exchange_mixture/legacy.py",
+                  "sha256": "efdd15a267fbdd939a1547a84eb714098e3daff5bcb87e4e60cdb6a36b2e0359"
+                },
+                {
+                  "path": "methods/generators/exchange_mixture/mixup.py",
+                  "sha256": "16e5ea564d6d17c97c6e421e2da2aeeffc6cf9a80b4f6d4f3e94d6ee52b349e4"
+                },
+                {
+                  "path": "methods/generators/forest/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/forest/arf.py",
+                  "sha256": "0d00eef2c2af35e657e0a457107490f98344ff9dfd54c313d0ec99641cd10980"
+                },
+                {
+                  "path": "methods/generators/forest/submission.py",
+                  "sha256": "e2bb3747cb33eb041365c90901403fdcdeb9a5e68e9f7e2a6d5dac7fca7e3575"
+                },
+                {
+                  "path": "methods/generators/graphical/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/graphical/synthesis.py",
+                  "sha256": "9c24799a8b8eb8e76a14ba55ee77bf80a517fa78e4500fae88845a9106e5d9cb"
+                },
+                {
+                  "path": "methods/generators/noise_rounding/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/noise_rounding/processing.py",
+                  "sha256": "c7adb87a3ba330491814972e8840073a6d90346aaac4563915cd7b7f79ac8cdc"
+                },
+                {
+                  "path": "methods/generators/rare_survival/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/rare_survival/covariance.py",
+                  "sha256": "b749ecbd69c35b905fe293f9220bff18523385227890204dad1cd628b4a9d0f7"
+                },
+                {
+                  "path": "methods/generators/rare_survival/processing.py",
+                  "sha256": "5abb01761be024a08374822ee7b0fece4d09911b481a2b12ee865c609b2a52e7"
+                },
+                {
+                  "path": "methods/generators/rare_survival/risk_time.py",
+                  "sha256": "88f724fcedc17d4e7285406d644fb475671a73a758ebc04ce660af503588ab70"
+                },
+                {
+                  "path": "methods/generators/structure_transport/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/structure_transport/cox_nullspace.py",
+                  "sha256": "bed3b712d9e3d3eca229378fa25b3cba955873ea3da1ac30fe25598925025778"
+                },
+                {
+                  "path": "methods/generators/structure_transport/divergent.py",
+                  "sha256": "35d4f60d67d21384f3ae6fffc15f78ab7c0c88e92942a169c80576c3cdaa7684"
+                },
+                {
+                  "path": "methods/generators/structure_transport/marginals.py",
+                  "sha256": "74d0b583ead4353a30fb6fa6c7b119c61bc985428503127eae72bd94eab3245f"
+                },
+                {
+                  "path": "methods/generators/structure_transport/prefecture.py",
+                  "sha256": "b86133c6c3beaefb75d76bd23c3c3d791170cb1865a02cfc8b0c1b1d805b7871"
+                },
+                {
+                  "path": "methods/generators/structure_transport/recalibration.py",
+                  "sha256": "0228460f74805a555a65b32f47b7a8beb46b3c9cdcfab373e61ff04483228174"
+                },
+                {
+                  "path": "methods/generators/structure_transport/seeded.py",
+                  "sha256": "0ca5a08f142202fd451326910d96dec8c24ca7149f8c6170efbcd8c33f4348f4"
+                },
+                {
+                  "path": "methods/mia/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/mia/density_ratio/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/mia/density_ratio/candidates.py",
+                  "sha256": "814d3dfcd7fc2992af64429d9280a96733a3ed66f87222ce5a978b159bd3ee48"
+                },
+                {
+                  "path": "methods/mia/density_ratio/covariance.py",
+                  "sha256": "8b5a99d5cc2bb80bef8c5b2e581c75d3ae5fba9209ffd03fe537294f107bdc50"
+                },
+                {
+                  "path": "methods/mia/density_ratio/gaussian.py",
+                  "sha256": "2dd4b1d5223aa895722a600c24486da081fdb52a6c6cbcf259326c309228e5d2"
+                },
+                {
+                  "path": "methods/mia/distance_matching/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/mia/distance_matching/panel.py",
+                  "sha256": "ca3162e15e985548c590c359f79a6af78cbc73a9bbfe96956249e00d0f929c5f"
+                },
+                {
+                  "path": "methods/mia/distance_matching/subspace.py",
+                  "sha256": "0410c0564a4865f2a5b7898a66cb54d3977fa7155d8c98fc4eb5c718afd9aa9c"
+                },
+                {
+                  "path": "methods/mia/local_influence/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/mia/local_influence/kde.py",
+                  "sha256": "8d3d69a86148aa8e35118769baed28684632882468991a28193e085547c488cc"
+                },
+                {
+                  "path": "methods/mia/multirelease/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/mia/multirelease/incidence.py",
+                  "sha256": "ba66c0be279a4235eefcffba28aef2c5951796c48b49c0a343491799eded65f4"
+                },
+                {
+                  "path": "methods/mia/multirelease/release_graph.py",
+                  "sha256": "fdd43b69b6aabb7c869e56018cd1c4dd8546f575822aca63c053ab981746ebf9"
+                },
+                {
+                  "path": "methods/mia/processing_residual/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/mia/processing_residual/panel.py",
+                  "sha256": "f7e2fb8f989e757848a513f68042ef3e6e0a42914847f0f16855714c0548b43f"
+                },
+                {
+                  "path": "methods/mia/processing_residual/prefecture.py",
+                  "sha256": "d418906fb0e591d9bcb0d00a4c87f4f8353c3fddb9d9b0f96bd6667469f7d993"
+                },
+                {
+                  "path": "methods/mia/processing_residual/traces.py",
+                  "sha256": "4c22ceff856a6b41b546bb31110a966ef44bbf0c39f182ea594b22b36e406b96"
+                },
+                {
+                  "path": "preprocessing.py",
+                  "sha256": "926a21a2958632db129c062b64ffeb67b86d89c035e823a4c9ee95b23aa95af7"
+                },
+                {
+                  "path": "registry.py",
+                  "sha256": "ceec9f951dd956761f3be1d29ef2bf13d18104e19ec8c163f21a832299843925"
+                },
+                {
+                  "path": "release_audit.py",
+                  "sha256": "ab5dcd809e99a31b1f6c95b9f938188545757142037db0d1eec137082cd78ad9"
+                },
+                {
+                  "path": "release_study.py",
+                  "sha256": "0e379cf27955ff96b11938e5d5c15f63d3b862cf4026aa7f332462a7a07f7c90"
+                },
+                {
+                  "path": "runner.py",
+                  "sha256": "f945a0f678f50d0f26453a0a700c4e5526c4da54f834afe36f6ca8e902e207b5"
+                },
+                {
+                  "path": "tabular.py",
+                  "sha256": "6e3afcb2caca867d6efa90a979d426d031b5785b3e22b06b555b96283beab33a"
+                },
+                {
+                  "path": "worker.py",
+                  "sha256": "4f5686a1d8bf062bd3f7abeaf056d4e7e0c473bf5e408bd30e60a92edd5fd2cf"
+                },
+                {
+                  "path": "cross_evaluation.py",
+                  "sha256": "862b2ad1bbbef59437e28ce1a320f28d810ab4d2a6be7766c01f923e9c5fbd9e"
+                }
+              ],
+              "dynamic_required": false,
+              "dynamic_status": "not_required_after_static_comparison_and_focused_regressions"
+            }
+          }
+        }
+      }
+    },
+    "attack": {
+      "adapter": "configured_mia",
+      "outputs": [
+        "local"
+      ],
+      "params": {
+        "methods": [
+          {
+            "id": "local",
+            "method": "tabular.mia.local_influence",
+            "parameters": {
+              "columns": [
+                "amount",
+                "age",
+                "region"
+              ],
+              "neighbors": 1,
+              "bandwidth": 0.75
+            }
+          }
+        ],
+        "static_audit": {
+          "schema_version": "method-connection-audit-v1",
+          "methods": {
+            "setting:9eb726eec49266dbb985674b2a5de0862d29a992546dcb1037cb0a0c39435e14": {
+              "contract_sha256": "9eb726eec49266dbb985674b2a5de0862d29a992546dcb1037cb0a0c39435e14",
+              "reviews": [
+                "example"
+              ]
+            },
+            "setting:b7ece3a11f15431cb1e8d52fced40c06ba8244997a1ee7c1e3093335f77a2eb6": {
+              "contract_sha256": "b7ece3a11f15431cb1e8d52fced40c06ba8244997a1ee7c1e3093335f77a2eb6",
+              "reviews": [
+                "example"
+              ]
+            }
+          },
+          "reviews": {
+            "example": {
+              "verdict": "documented_adaptation",
+              "static_comparison_completed": true,
+              "implementation_symbols": [
+                "methods.configured._generate",
+                "methods.configured.predict_mia_bank",
+                "tabular.local_influence",
+                "experiment_matrix.run"
+              ],
+              "primary_references": [
+                {
+                  "locator": "https://arxiv.org/html/2508.21146v2",
+                  "revision": "arXiv:2508.21146v2",
+                  "sha256": "765fd46072d4d03680ea2ea86690304b77a3cd753d1ee09dd037f7ac303dbbec",
+                  "inspected_scope": "Algorithm1, KDE and locality definition, Section4.6. No author implementation located in the consulted paper; fixed-bandwidth algebra independently checked."
+                },
+                {
+                  "locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "revision": "ed70602c6df11d99a5580388c2e9afaa84e2dbb9",
+                  "sha256": "66c4afced2e55fbaeb2d74a7ce737b39b8daff6d71c90e1ea281d73fd350adb1",
+                  "inspected_scope": "First-party original generic bank: background ddof=0 scales, sorted category dictionaries and unknown bin; shared generator RNG, unconditional copula, native MIA scales and existing singular fallback."
+                }
+              ],
+              "comparisons": [
+                {
+                  "reference_locator": "https://arxiv.org/html/2508.21146v2",
+                  "implementation_locator": "tabular.local_influence; methods.configured",
+                  "finding": "Add-one fixed-bandwidth local influence with an explicit k=1 or3 and h=.75 on background-fitted mixed one-hot inputs; release canonical ties and stable distance sorting retained. This is an estimator adaptation, not the complete original training pipeline."
+                },
+                {
+                  "reference_locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "implementation_locator": "methods.configured._generate",
+                  "finding": "Empirical row bootstrap with all randomness from the explicit episode seed. Each method gets an independent RNG rather than consuming a shared complete bank stream."
+                },
+                {
+                  "reference_locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "implementation_locator": "methods.configured.prepare_generator; methods.configured.generate_context",
+                  "finding": "AIA runtime correction 2026-10-16: runner.prepare supplies AttributeTask to both callbacks, but the first-party generator consumes only complete member/background and seed. prepare_generator now ignores the attack-only AttributeTask, matching generate_context; attack settings still bind and enforce their hidden-target task. No generation formula, parameter, output scale, RNG or fallback changed."
+                },
+                {
+                  "reference_locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "implementation_locator": "__main__._main; experiment_matrix.run",
+                  "finding": "2026-10-16 source-bound review renewal: the CLI adds a separate bayes-search parser/dispatch branch. Existing matrix parser arguments and run_matrix invocation are unchanged. No method formula, parameters, preprocessing, fit/predict roles, scale, ties, RNG or fallback changed. The new search implementation is not invoked by this matrix example."
+                },
+                {
+                  "reference_locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "implementation_locator": "release_audit._inspect",
+                  "finding": "2026-10-16 reviewed source renewal: new explicit search-v1 validation branch checks the search contract and all nested runner configurations. The matrix branch and all estimator/generator calculations are unchanged."
+                },
+                {
+                  "reference_locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "implementation_locator": "release_audit._inspect",
+                  "finding": "2026-10-16 reviewed source renewal: new explicit search-v1 validation branch checks the search contract and all nested runner configurations. The matrix branch and all estimator/generator calculations are unchanged."
+                },
+                {
+                  "reference_locator": "git:ed70602c6df11d99a5580388c2e9afaa84e2dbb9:pwscup/shadow-zoo/src/shadow_zoo/tabular.py",
+                  "implementation_locator": "bayesian_search.run;cross_evaluation;worker.main;__main__._main;release_audit._inspect",
+                  "finding": "Source-bound renewal 2026-10-16: Bayesian selection stage returns after the existing selection seal and before confirmation evaluation. Cross evaluation adds external fixed/BO tasks and global selection/prediction barriers. New worker operation routes trusted cross tasks; the ordinary visible-input compute path is unchanged. CLI and public-schema inspection add explicit cross dispatch/validation. All method numerical code, parameters, fit/predict roles, scales, ties and fallbacks are unchanged."
+                }
+              ],
+              "differences": [
+                "First-party mixed-table estimator adaptation with native absolute scores, explicit fixed bandwidth and arbitrary reviewed k. Not an end-to-end Gen-LRA reproduction.",
+                "Bootstrap has no DP guarantee. Matrix seeds and source-role assignments are explicit run axes; the four cells do not represent four independent datasets."
+              ],
+              "runtime_sources": [
+                {
+                  "path": "__init__.py",
+                  "sha256": "c6a6637e34bbe6bf0e3f69f7716a28062508e040099df7454544c95306638a9e"
+                },
+                {
+                  "path": "__main__.py",
+                  "sha256": "c16ebdf1e5a802e484143799988f4f0d86ba93384721b32749c811a7d1f3e182"
+                },
+                {
+                  "path": "artifacts.py",
+                  "sha256": "834e11b41b805533e59fe7f5c1ef3a6bfc4dc6bf54a96c706643cfcc8195cb2b"
+                },
+                {
+                  "path": "attribute.py",
+                  "sha256": "8179e8b126b45f4748b754e3e79d68a793c348cb44da82b868dab7b75370bf81"
+                },
+                {
+                  "path": "attribute_evaluation.py",
+                  "sha256": "a854cd3cab6745a28690b48ecea42ec702a3614bb607ec088a7a0458c15b8003"
+                },
+                {
+                  "path": "contextual.py",
+                  "sha256": "7de740dd2b5262ad71bd18217fc931df071882cdd2da3873adace6f7f1fe74e4"
+                },
+                {
+                  "path": "contracts.py",
+                  "sha256": "93f36b1d0854bf8dd4e8bd56ad2cd9c439d37623fb95a19564ce4ed73c2baa75"
+                },
+                {
+                  "path": "csv_reading.py",
+                  "sha256": "f5aec1765e478a7fcf6cd81546c9fea9fed2862c0d5e8f87009c0b0ca2ac0556"
+                },
+                {
+                  "path": "datasets.py",
+                  "sha256": "c14292a722e0b6e74fe81afcb0c7fd7f9c31802269053f8c9b370b9f055e82dc"
+                },
+                {
+                  "path": "execution.py",
+                  "sha256": "11fab28183af4d2dc4a8ec2bf5a286d6f07098b1ad131ab3bfc32e8862f63ab6"
+                },
+                {
+                  "path": "experiment_matrix.py",
+                  "sha256": "fcfa8763b721b3fe22e1cd8ae83f825be6a03864d79c5b0a81025a10510d3ecf"
+                },
+                {
+                  "path": "generalization.py",
+                  "sha256": "60111f703eb4bb0127f6ad94e031a1670012f2b3c0357896b3717135ba6e7cc9"
+                },
+                {
+                  "path": "groups.py",
+                  "sha256": "b73cbdd2849fd1767e6b9ae5cb629cbc5c8bd85fff923f97de2df1fa06726d65"
+                },
+                {
+                  "path": "input_contracts.py",
+                  "sha256": "251a3887d58fa7ba16c9d5922836b631bfdbb29933c551878d90a78baf111f8f"
+                },
+                {
+                  "path": "isolation.py",
+                  "sha256": "ad3b87230686e9ce921b428f41ffad31d77da81fabe94e068cbd59f07eeda4ee"
+                },
+                {
+                  "path": "learning.py",
+                  "sha256": "0599611299739b5e7b30b80ac25463c7bc40b7eff80037dce9e2d0a868438b69"
+                },
+                {
+                  "path": "method_audit.py",
+                  "sha256": "4b2ceba9dd819d8f7e8b74baf01b111d3e981d0cf54f15957f1b8b5fd0e643ae"
+                },
+                {
+                  "path": "methods/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/answer_objective/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/answer_objective/actions.py",
+                  "sha256": "d455fb363e8a54950c12f6b1baa0093611e9ee06818ef0dcb0156a41b2d9a612"
+                },
+                {
+                  "path": "methods/aia/answer_objective/boundary.py",
+                  "sha256": "59ba74d86a10930cdccbfe4cc57845c1077af63dd0033493c7066355c21f15ad"
+                },
+                {
+                  "path": "methods/aia/answer_objective/calibration.py",
+                  "sha256": "cbc564a8ba9ed12214631307991107cdf281e71c5bc5e67ac0de498465ed93bf"
+                },
+                {
+                  "path": "methods/aia/answer_objective/finalize.py",
+                  "sha256": "df04105315049efc5e79917372bb09e5b23e45638879fe6175c2d5a8c022a3a5"
+                },
+                {
+                  "path": "methods/aia/answer_objective/group.py",
+                  "sha256": "5e8131026ec7c6432551fe8ee2ac21332f35f5d4ca12abe3e6316426975bbcb4"
+                },
+                {
+                  "path": "methods/aia/answer_objective/optimize.py",
+                  "sha256": "8d429786e22baf9c247603895fbdef97b648d77b1eb9552e6fe304d3e37f344d"
+                },
+                {
+                  "path": "methods/aia/answer_objective/population.py",
+                  "sha256": "9d2e049317f2b5e39dcc6e4e74e694da4dbfdd0a03016a26883ebde862d71c77"
+                },
+                {
+                  "path": "methods/aia/conditional_window/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/conditional_window/candidates.py",
+                  "sha256": "0259c0784b7cefc2b221e3f42829b17706862794008f0e8401330168b968d788"
+                },
+                {
+                  "path": "methods/aia/conditional_window/consistency.py",
+                  "sha256": "ae094b341896d339af06a0169438038f23bad9b65dfe60b0cd1a696e55d45271"
+                },
+                {
+                  "path": "methods/aia/conditional_window/distribution.py",
+                  "sha256": "58625beb1a156adca5f2941d3afbd3455519d79529aa7d26ea526d2d8e531073"
+                },
+                {
+                  "path": "methods/aia/conditional_window/multirelease.py",
+                  "sha256": "b54a24910ed9ffe3e80c6ee30596839297a12c9bed7c96a0d20cd742419da2b3"
+                },
+                {
+                  "path": "methods/aia/conditional_window/native.py",
+                  "sha256": "f631bb5e3267086ff2e4f5990c04ccc466c2ebdc857332be22e7330a631fbbe2"
+                },
+                {
+                  "path": "methods/aia/conditional_window/support.py",
+                  "sha256": "4f0f1ecb016630bbfcb1f3ac936b7805019145246c09cae0b9eaf3d1d5b7fe60"
+                },
+                {
+                  "path": "methods/aia/event_survival/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/event_survival/experts.py",
+                  "sha256": "5c0f41c658ac5cd5de3a11009af6fc929fd85dd7813c27839e2f5bace0f7a42e"
+                },
+                {
+                  "path": "methods/aia/event_survival/legacy.py",
+                  "sha256": "3a18e500df1c98d0c05ca8a33219f0bb32d16de8707c824a3dfafca0c9239e7e"
+                },
+                {
+                  "path": "methods/aia/event_survival/registered.py",
+                  "sha256": "7cc43660927c02fbeaa67ef5cab279d9885edb845d870207a9d584d491efd023"
+                },
+                {
+                  "path": "methods/aia/event_survival/training.py",
+                  "sha256": "9b4920e96e33def55a11c9d5e8625db2be0c86c947c2f5e44984cde15d0a402d"
+                },
+                {
+                  "path": "methods/aia/learned_reconstruction/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/learned_reconstruction/grid.py",
+                  "sha256": "f294965ecb873f6836618dc52620fe75de007315d3b56e7a4b006196b5392fdb"
+                },
+                {
+                  "path": "methods/aia/learned_reconstruction/linear.py",
+                  "sha256": "95cd38fbe1fd2e01daf3d41b5e18e542b9b8545d45665166815cc74a1f5205ef"
+                },
+                {
+                  "path": "methods/aia/learned_reconstruction/rare.py",
+                  "sha256": "e1a566c4bff4d2fc8c16684c814c423b34b4e297bfef0b4618dc0a66023950a9"
+                },
+                {
+                  "path": "methods/aia/learned_reconstruction/rare_training.py",
+                  "sha256": "63755c152cb1b3b1fe6f81cdd7c2575213dbf7fc5f0c29af3ff215f349d14ee5"
+                },
+                {
+                  "path": "methods/aia/learned_reconstruction/ridge.py",
+                  "sha256": "966f5a2f72277947ba06c3201f195fb4b8aeea514ba6c14c9a92d33a509cbbb1"
+                },
+                {
+                  "path": "methods/aia/nearest/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/aia/nearest/blocked.py",
+                  "sha256": "2ccd642a58953269baf917305d9290f15bb7bd67716100fba2fff5dbfb1ed836"
+                },
+                {
+                  "path": "methods/aia/nearest/reference.py",
+                  "sha256": "7e2b4794a0d607cede67a4fb47b024f861209356b78ec04a737360882b3b1bb8"
+                },
+                {
+                  "path": "methods/api.py",
+                  "sha256": "d3da2680448d3fad1883b1ca2329fea2c827817e6000ccd506a366100c605c4d"
+                },
+                {
+                  "path": "methods/backends.py",
+                  "sha256": "e095ba869e8cd485f8bfe514b1efc504d0434036cdee09d4e068eb90a35011c1"
+                },
+                {
+                  "path": "methods/common/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/common/aia_contracts.py",
+                  "sha256": "bf820f8efca226f4669a84caa15b0a990126795d677a7ce61607c2311c9079ab"
+                },
+                {
+                  "path": "methods/common/detector_geometry.py",
+                  "sha256": "b79a6631acefca4b780409d30a52c80e4650ddbe60b8816371f6f2404b54dd4f"
+                },
+                {
+                  "path": "methods/common/observations.py",
+                  "sha256": "0c66f50f7de46be20903520bbc6eeeacbd5cea170031fa7cd844da27ff2ac42d"
+                },
+                {
+                  "path": "methods/common/research_kernels.py",
+                  "sha256": "a72204335532bad9531c2aff41d166dda9887f3c33880361024db79a8b78270d"
+                },
+                {
+                  "path": "methods/common/shadow_features.py",
+                  "sha256": "7f8957bc35b5c7d2059063fd561f157241d898b604c03724674ad54c11817dea"
+                },
+                {
+                  "path": "methods/common/tabular.py",
+                  "sha256": "8ca0fdf023b40ee093b6d3a152fda4afbc9c49added6f2ecb05d9167f7b3e66a"
+                },
+                {
+                  "path": "methods/common/training_validation.py",
+                  "sha256": "5d889df1553b6c0cde03fe629e4184785f89474cc20c5144b9241bf679bdec70"
+                },
+                {
+                  "path": "methods/composition/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/composition/aia_baselines.py",
+                  "sha256": "14ed167ebe440e9a8c231345a715b77acb8102e1b195fdb0d952c3bb5de88fea"
+                },
+                {
+                  "path": "methods/composition/candidate_catalog.py",
+                  "sha256": "18b14db3cf087405d986ca7928f8460e5a247d1f739b278294c018494ef3d565"
+                },
+                {
+                  "path": "methods/composition/divergent_attacks.py",
+                  "sha256": "f615ac1d95efb287805ba2ed63fd716bf1d815dbb23554c7011c36dca24cc3b2"
+                },
+                {
+                  "path": "methods/composition/divergent_registry.py",
+                  "sha256": "8850500b1dd0feb5e1ea4762a0daacd4907c8aafddd3fc5699d59fa4a5b361c8"
+                },
+                {
+                  "path": "methods/composition/event_mixture.py",
+                  "sha256": "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+                },
+                {
+                  "path": "methods/composition/generator_dispatch.py",
+                  "sha256": "742e850eedb7b1cfb5b774b906aac84f3acfd4e17186cbb43a44a280fef4dbd1"
+                },
+                {
+                  "path": "methods/composition/official_pool.py",
+                  "sha256": "6e33c4c42455044ccc772aa4eb903a87c8fada329666d126e0549e8866191db5"
+                },
+                {
+                  "path": "methods/composition/research_attacks.py",
+                  "sha256": "2a4af5e4d4226bcee801800caf63b5196bf2699ac48dd47122354088045b81da"
+                },
+                {
+                  "path": "methods/composition/shadow_generators.py",
+                  "sha256": "8b58d72bc1a8c67ae8631f4d0900ca196d718304de56d586aa03e54d616bff75"
+                },
+                {
+                  "path": "methods/composition/tournament_learning.py",
+                  "sha256": "aae894e0dd0388c740b157023dbbac94e36018e126801f55c9568df78d113622"
+                },
+                {
+                  "path": "methods/configured.py",
+                  "sha256": "f4b58b6ccb3fda70ab5220d70a460a05c5b6e8999682ba306984472154becae8"
+                },
+                {
+                  "path": "methods/configured_clinical.py",
+                  "sha256": "2d88b4224740e50f844d0993ac7fb9134459163237734921dfd211989ec3a1ea"
+                },
+                {
+                  "path": "methods/generators/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/copula/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/copula/lifecycle.py",
+                  "sha256": "60cf65e81e1a85a2934238e05482f1c9b768f9d5026fb2f6752f33901b676bd1"
+                },
+                {
+                  "path": "methods/generators/exchange_mixture/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/exchange_mixture/conditional.py",
+                  "sha256": "715622d1fe939ddccb13d77d6bc819b721a47980286d953737c3d6a2485ea8b2"
+                },
+                {
+                  "path": "methods/generators/exchange_mixture/legacy.py",
+                  "sha256": "efdd15a267fbdd939a1547a84eb714098e3daff5bcb87e4e60cdb6a36b2e0359"
+                },
+                {
+                  "path": "methods/generators/exchange_mixture/mixup.py",
+                  "sha256": "16e5ea564d6d17c97c6e421e2da2aeeffc6cf9a80b4f6d4f3e94d6ee52b349e4"
+                },
+                {
+                  "path": "methods/generators/forest/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/forest/arf.py",
+                  "sha256": "0d00eef2c2af35e657e0a457107490f98344ff9dfd54c313d0ec99641cd10980"
+                },
+                {
+                  "path": "methods/generators/forest/submission.py",
+                  "sha256": "e2bb3747cb33eb041365c90901403fdcdeb9a5e68e9f7e2a6d5dac7fca7e3575"
+                },
+                {
+                  "path": "methods/generators/graphical/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/graphical/synthesis.py",
+                  "sha256": "9c24799a8b8eb8e76a14ba55ee77bf80a517fa78e4500fae88845a9106e5d9cb"
+                },
+                {
+                  "path": "methods/generators/noise_rounding/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/noise_rounding/processing.py",
+                  "sha256": "c7adb87a3ba330491814972e8840073a6d90346aaac4563915cd7b7f79ac8cdc"
+                },
+                {
+                  "path": "methods/generators/rare_survival/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/rare_survival/covariance.py",
+                  "sha256": "b749ecbd69c35b905fe293f9220bff18523385227890204dad1cd628b4a9d0f7"
+                },
+                {
+                  "path": "methods/generators/rare_survival/processing.py",
+                  "sha256": "5abb01761be024a08374822ee7b0fece4d09911b481a2b12ee865c609b2a52e7"
+                },
+                {
+                  "path": "methods/generators/rare_survival/risk_time.py",
+                  "sha256": "88f724fcedc17d4e7285406d644fb475671a73a758ebc04ce660af503588ab70"
+                },
+                {
+                  "path": "methods/generators/structure_transport/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/generators/structure_transport/cox_nullspace.py",
+                  "sha256": "bed3b712d9e3d3eca229378fa25b3cba955873ea3da1ac30fe25598925025778"
+                },
+                {
+                  "path": "methods/generators/structure_transport/divergent.py",
+                  "sha256": "35d4f60d67d21384f3ae6fffc15f78ab7c0c88e92942a169c80576c3cdaa7684"
+                },
+                {
+                  "path": "methods/generators/structure_transport/marginals.py",
+                  "sha256": "74d0b583ead4353a30fb6fa6c7b119c61bc985428503127eae72bd94eab3245f"
+                },
+                {
+                  "path": "methods/generators/structure_transport/prefecture.py",
+                  "sha256": "b86133c6c3beaefb75d76bd23c3c3d791170cb1865a02cfc8b0c1b1d805b7871"
+                },
+                {
+                  "path": "methods/generators/structure_transport/recalibration.py",
+                  "sha256": "0228460f74805a555a65b32f47b7a8beb46b3c9cdcfab373e61ff04483228174"
+                },
+                {
+                  "path": "methods/generators/structure_transport/seeded.py",
+                  "sha256": "0ca5a08f142202fd451326910d96dec8c24ca7149f8c6170efbcd8c33f4348f4"
+                },
+                {
+                  "path": "methods/mia/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/mia/density_ratio/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/mia/density_ratio/candidates.py",
+                  "sha256": "814d3dfcd7fc2992af64429d9280a96733a3ed66f87222ce5a978b159bd3ee48"
+                },
+                {
+                  "path": "methods/mia/density_ratio/covariance.py",
+                  "sha256": "8b5a99d5cc2bb80bef8c5b2e581c75d3ae5fba9209ffd03fe537294f107bdc50"
+                },
+                {
+                  "path": "methods/mia/density_ratio/gaussian.py",
+                  "sha256": "2dd4b1d5223aa895722a600c24486da081fdb52a6c6cbcf259326c309228e5d2"
+                },
+                {
+                  "path": "methods/mia/distance_matching/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/mia/distance_matching/panel.py",
+                  "sha256": "ca3162e15e985548c590c359f79a6af78cbc73a9bbfe96956249e00d0f929c5f"
+                },
+                {
+                  "path": "methods/mia/distance_matching/subspace.py",
+                  "sha256": "0410c0564a4865f2a5b7898a66cb54d3977fa7155d8c98fc4eb5c718afd9aa9c"
+                },
+                {
+                  "path": "methods/mia/local_influence/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/mia/local_influence/kde.py",
+                  "sha256": "8d3d69a86148aa8e35118769baed28684632882468991a28193e085547c488cc"
+                },
+                {
+                  "path": "methods/mia/multirelease/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/mia/multirelease/incidence.py",
+                  "sha256": "ba66c0be279a4235eefcffba28aef2c5951796c48b49c0a343491799eded65f4"
+                },
+                {
+                  "path": "methods/mia/multirelease/release_graph.py",
+                  "sha256": "fdd43b69b6aabb7c869e56018cd1c4dd8546f575822aca63c053ab981746ebf9"
+                },
+                {
+                  "path": "methods/mia/processing_residual/__init__.py",
+                  "sha256": "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+                },
+                {
+                  "path": "methods/mia/processing_residual/panel.py",
+                  "sha256": "f7e2fb8f989e757848a513f68042ef3e6e0a42914847f0f16855714c0548b43f"
+                },
+                {
+                  "path": "methods/mia/processing_residual/prefecture.py",
+                  "sha256": "d418906fb0e591d9bcb0d00a4c87f4f8353c3fddb9d9b0f96bd6667469f7d993"
+                },
+                {
+                  "path": "methods/mia/processing_residual/traces.py",
+                  "sha256": "4c22ceff856a6b41b546bb31110a966ef44bbf0c39f182ea594b22b36e406b96"
+                },
+                {
+                  "path": "preprocessing.py",
+                  "sha256": "926a21a2958632db129c062b64ffeb67b86d89c035e823a4c9ee95b23aa95af7"
+                },
+                {
+                  "path": "registry.py",
+                  "sha256": "ceec9f951dd956761f3be1d29ef2bf13d18104e19ec8c163f21a832299843925"
+                },
+                {
+                  "path": "release_audit.py",
+                  "sha256": "ab5dcd809e99a31b1f6c95b9f938188545757142037db0d1eec137082cd78ad9"
+                },
+                {
+                  "path": "release_study.py",
+                  "sha256": "0e379cf27955ff96b11938e5d5c15f63d3b862cf4026aa7f332462a7a07f7c90"
+                },
+                {
+                  "path": "runner.py",
+                  "sha256": "f945a0f678f50d0f26453a0a700c4e5526c4da54f834afe36f6ca8e902e207b5"
+                },
+                {
+                  "path": "tabular.py",
+                  "sha256": "6e3afcb2caca867d6efa90a979d426d031b5785b3e22b06b555b96283beab33a"
+                },
+                {
+                  "path": "worker.py",
+                  "sha256": "4f5686a1d8bf062bd3f7abeaf056d4e7e0c473bf5e408bd30e60a92edd5fd2cf"
+                },
+                {
+                  "path": "cross_evaluation.py",
+                  "sha256": "862b2ad1bbbef59437e28ce1a320f28d810ab4d2a6be7766c01f923e9c5fbd9e"
+                }
+              ],
+              "dynamic_required": false,
+              "dynamic_status": "not_required_after_static_comparison_and_focused_regressions"
+            }
+          }
+        }
+      }
+    },
+    "member_count": 16,
+    "background_count": 32,
+    "fold_counts": {
+      "fit": 1,
+      "calibration": 1,
+      "evaluation": 1
+    },
+    "target_fpr": 0.1,
+    "baseline": "local",
+    "rare": null
+  },
+  "parameters": [
+    {
+      "path": [
+        "attack",
+        "params",
+        "methods",
+        0,
+        "parameters",
+        "neighbors"
+      ],
+      "values": [
+        1,
+        3
+      ]
+    }
+  ],
+  "partition_seeds": [
+    26101601
+  ],
+  "processing_seeds": [
+    26101611,
+    26101612
+  ]
+}

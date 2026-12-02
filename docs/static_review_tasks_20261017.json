@@ -1,0 +1,5159 @@
+{
+  "schema_version": "zoo-static-review-tasks-v1",
+  "created": "2026-10-17",
+  "subject": "Independent Shadow Competition Zoo",
+  "scope": "Zooの静的調査、コードレビュー、理論検討、発散的研究計画の候補作成",
+  "task_count": 300,
+  "category_count": 30,
+  "source_root": "pwscup/shadow-zoo",
+  "source_state": "working_tree_including_existing_uncommitted_changes",
+  "common_prompt": "対象は独立した表データのプライバシー研究基盤 Shadow Competition Zoo です。方式・評価game・API・研究課題はZooのものとして検討してください。\n\n今回は調査、静的コードレビュー、理論検討、計画案の作成です。学習や実験の実行、実装変更、外部公開は行いません。\n\n資料に記載された実装・結果と、あなたの推論・仮説・将来案を区別してください。欠陥があると決めつけず、問題が見つからない場合も根拠を示してください。\n\nコード指摘にはファイル、symbol、行、発火条件、誤動作の経路、影響を示してください。未同梱の依存や参照先を読んだことにせず、確定できない事項は必要な追加資料とともに示してください。\n\n一次資料調査は原論文、著者の原実装、公式仕様を実際に確認し、題名、著者、年、版やcommit、URL、該当箇所を示してください。アクセスできない資料の内容を創作しないでください。\n\n原著全体の再現、推定器adaptation、プロジェクト独自機構を区別してください。背景予測、個人の包含効果、所属推論、加工検出、形式的なプライバシー保証は別の主張です。\n\n研究catalogは追加可能です。既存方式の性能を新機構の着手条件にせず、未評価案には不足情報と次の実行条件を示してください。実装failureと一設定の性能結果を区別してください。\n\n共有query、同じsourceの再分割、seed反復を独立人口として数えないでください。開発・選択・校正・確認の役割と攻撃者の可視入力を明記してください。\n\n将来のAgent harness、専用skill、コード自動改善、外部知識からの仮説生成は設計案として扱い、実装状態は同梱のコードとドキュメントから判断してください。\n\n回答は日本語。主要結論、根拠付き分析、競合説明や反例、未解決点、次の具体的検証仕様の順で書いてください。発散タスクでは異なる機構の案を展開し、仮説、入力権限、予測、反証条件、原著監査の着手点を示してください。\n",
+  "sources": {
+    "README.md": {
+      "sha256": "bc35ee5d6f55ca2c7c68ecdfeba827d51b4330cd0ccf16a3f146df00e95c4fe4",
+      "bytes": 6779
+    },
+    "docs/generalization.md": {
+      "sha256": "85c54991f32bd7ea25c870aa5564170ab350576c1a88fb4706c01967d1e23683",
+      "bytes": 5561
+    },
+    "docs/cross_evaluation.md": {
+      "sha256": "c85e1e360ddaacd96635c24b0225ac4c3bdf6b4d39df7a8c60573847a0400772",
+      "bytes": 4883
+    },
+    "src/shadow_zoo/generalization.py": {
+      "sha256": "60111f703eb4bb0127f6ad94e031a1670012f2b3c0357896b3717135ba6e7cc9",
+      "bytes": 35753
+    },
+    "src/shadow_zoo/runner.py": {
+      "sha256": "ef02bd3c53758378fbd4bc71942c2c4c27bb55c1fccd7f41d2e440ad478352bb",
+      "bytes": 37177
+    },
+    "src/shadow_zoo/bayesian_search.py": {
+      "sha256": "a3907b18906746fdca3543c346bad0ecfb54e016c17ebeb5aa31f6f1037135d4",
+      "bytes": 14572
+    },
+    "tests/test_bayesian_search.py": {
+      "sha256": "324ac275d8ef05bd394cd18cb48f37dd4503d235d333b3a5974836317cf5ada8",
+      "bytes": 8424
+    },
+    "docs/bayesian_search.md": {
+      "sha256": "99d7977d9991635a88d7dc5a34df0c185f67243d584a644a3ae4901c90641a67",
+      "bytes": 5287
+    },
+    "examples/bayesian_mia.json": {
+      "sha256": "c62b8f22adc844705b7ec87b341d2ee38e7c7cb1551e178c6f34e76389abb766",
+      "bytes": 211516
+    },
+    "src/shadow_zoo/cross_evaluation.py": {
+      "sha256": "862b2ad1bbbef59437e28ce1a320f28d810ab4d2a6be7766c01f923e9c5fbd9e",
+      "bytes": 17813
+    },
+    "tests/test_cross_evaluation.py": {
+      "sha256": "f513df73d09ad236af0c6649807229789abab2de8ffd1bed3a1f9f2bea74c793",
+      "bytes": 8521
+    },
+    "src/shadow_zoo/method_audit.py": {
+      "sha256": "fa9ef169bc8b3fb441e80bf4d95444afea6df7b86132915632f0d364eeebf70e",
+      "bytes": 5104
+    },
+    "tests/test_method_audit.py": {
+      "sha256": "cab67a61eebdf13baf6690f93fa4e4ec4b9faef709da56768225603f176319f0",
+      "bytes": 3238
+    },
+    "docs/methods.md": {
+      "sha256": "bdc08d497f1fe12cbb6199119b43ae647129f9b5b18b8c13db87f9ffa15767e4",
+      "bytes": 3839
+    },
+    "docs/external_settings.md": {
+      "sha256": "755490793a131cf514a4e638d92a1e37cd5295fc0281c63e80a2c198ea8eaf7e",
+      "bytes": 4421
+    },
+    "src/shadow_zoo/methods/api.py": {
+      "sha256": "5fcdeb4fe851b035b328e1cf566bc5b1c68ee03a36230fd1fda04831b4557586",
+      "bytes": 15089
+    },
+    "src/shadow_zoo/methods/backends.py": {
+      "sha256": "7583d40a7f1048797017f47ae3eb9facdd0893738879aed0ad2a94a46df03799",
+      "bytes": 2191
+    },
+    "docs/extending.md": {
+      "sha256": "ca84f3694a9bb975cb09983ca9f81c1318ccb7d2b6c985e67658ddf5d319b51b",
+      "bytes": 15054
+    },
+    "src/shadow_zoo/csv_reading.py": {
+      "sha256": "05ca582396672a0cbb10d529430cd66015b0e6a94d961ca75a5ec3f4b5856a17",
+      "bytes": 2035
+    },
+    "src/shadow_zoo/input_contracts.py": {
+      "sha256": "251a3887d58fa7ba16c9d5922836b631bfdbb29933c551878d90a78baf111f8f",
+      "bytes": 7072
+    },
+    "src/shadow_zoo/preprocessing.py": {
+      "sha256": "926a21a2958632db129c062b64ffeb67b86d89c035e823a4c9ee95b23aa95af7",
+      "bytes": 8193
+    },
+    "tests/test_input_contracts.py": {
+      "sha256": "08839037c1e3a9968ece17aea0681a3fca593de11effbb3c3172ad7581ce3dc7",
+      "bytes": 9112
+    },
+    "src/shadow_zoo/methods/mia/density_ratio/gaussian.py": {
+      "sha256": "2dd4b1d5223aa895722a600c24486da081fdb52a6c6cbcf259326c309228e5d2",
+      "bytes": 1233
+    },
+    "src/shadow_zoo/methods/mia/density_ratio/covariance.py": {
+      "sha256": "8b5a99d5cc2bb80bef8c5b2e581c75d3ae5fba9209ffd03fe537294f107bdc50",
+      "bytes": 4313
+    },
+    "src/shadow_zoo/methods/mia/local_influence/kde.py": {
+      "sha256": "8d3d69a86148aa8e35118769baed28684632882468991a28193e085547c488cc",
+      "bytes": 1753
+    },
+    "src/shadow_zoo/tabular.py": {
+      "sha256": "6e3afcb2caca867d6efa90a979d426d031b5785b3e22b06b555b96283beab33a",
+      "bytes": 12275
+    },
+    "src/shadow_zoo/release_study.py": {
+      "sha256": "0e379cf27955ff96b11938e5d5c15f63d3b862cf4026aa7f332462a7a07f7c90",
+      "bytes": 19882
+    },
+    "tests/test_release_study.py": {
+      "sha256": "0268ec3c6387b315633d3ed2081b5bf2bb6c80e8267a7f32259c2e4d66db2ad0",
+      "bytes": 5204
+    },
+    "src/shadow_zoo/groups.py": {
+      "sha256": "b73cbdd2849fd1767e6b9ae5cb629cbc5c8bd85fff923f97de2df1fa06726d65",
+      "bytes": 3919
+    },
+    "src/shadow_zoo/contracts.py": {
+      "sha256": "93f36b1d0854bf8dd4e8bd56ad2cd9c439d37623fb95a19564ce4ed73c2baa75",
+      "bytes": 4833
+    },
+    "tests/test_groups.py": {
+      "sha256": "a93750432c55cdc80446bc10970b87d052ef48d4282909f8db6904ad8bcb62bf",
+      "bytes": 7297
+    },
+    "src/shadow_zoo/learning.py": {
+      "sha256": "080ba5b845f993639faac2114f75ce7bda4b3e600005b684b70bbf52f2363572",
+      "bytes": 8428
+    },
+    "src/shadow_zoo/datasets.py": {
+      "sha256": "c6cc05eef61db558184cbe40933980bdfdb26a1220a69e1dda69def4aa1fe0c2",
+      "bytes": 19452
+    },
+    "tests/test_attribute_datasets.py": {
+      "sha256": "bfddc5948495354b580cdb336a652b898e41388139779d734f7fc86f2d4ed9f1",
+      "bytes": 7151
+    },
+    "src/shadow_zoo/artifacts.py": {
+      "sha256": "834e11b41b805533e59fe7f5c1ef3a6bfc4dc6bf54a96c706643cfcc8195cb2b",
+      "bytes": 2793
+    },
+    "src/shadow_zoo/isolation.py": {
+      "sha256": "ad3b87230686e9ce921b428f41ffad31d77da81fabe94e068cbd59f07eeda4ee",
+      "bytes": 4361
+    },
+    "src/shadow_zoo/execution.py": {
+      "sha256": "11fab28183af4d2dc4a8ec2bf5a286d6f07098b1ad131ab3bfc32e8862f63ab6",
+      "bytes": 10152
+    },
+    "docs/publication.md": {
+      "sha256": "abfddf3c7dec7c275c8d6f4dd10489143aa52b240b5af47f710e1508ec4b99fb",
+      "bytes": 2043
+    },
+    "src/shadow_zoo/contextual.py": {
+      "sha256": "7de740dd2b5262ad71bd18217fc931df071882cdd2da3873adace6f7f1fe74e4",
+      "bytes": 5961
+    },
+    "src/shadow_zoo/__main__.py": {
+      "sha256": "c16ebdf1e5a802e484143799988f4f0d86ba93384721b32749c811a7d1f3e182",
+      "bytes": 6250
+    },
+    "src/shadow_zoo/attribute_evaluation.py": {
+      "sha256": "a854cd3cab6745a28690b48ecea42ec702a3614bb607ec088a7a0458c15b8003",
+      "bytes": 8357
+    },
+    "src/shadow_zoo/attribute.py": {
+      "sha256": "8179e8b126b45f4748b754e3e79d68a793c348cb44da82b868dab7b75370bf81",
+      "bytes": 7573
+    },
+    "tests/test_contextual.py": {
+      "sha256": "8e25647bb6de95d8e08dd67ecb7a5948606cbb2aa6cd4ebf231b7c53308281ff",
+      "bytes": 1536
+    },
+    "pyproject.toml": {
+      "sha256": "ccc493927a1b625f979673481b89992ee3f0e4afb30cff414e1cba5bd89a86b5",
+      "bytes": 834
+    },
+    "docs/provenance.toml": {
+      "sha256": "fcbb07e7ad460ad2740b646a1096c860b952d436d96306cfd607c269874d05a8",
+      "bytes": 2530
+    },
+    "scripts/verify_distribution.py": {
+      "sha256": "c7626a9fd8d1199e7e2cdf05adf6afeb393d72f30786a6b65957ff4dd8d7a924",
+      "bytes": 8147
+    },
+    "src/shadow_zoo/release_audit.py": {
+      "sha256": "fd41b67ef85133c337e738aff5fc78063bf178078288ec16d2e685bec8d9d805",
+      "bytes": 7510
+    },
+    "tests/test_generalization.py": {
+      "sha256": "c52ac2418674c422e23eb507f82f79a466da34cd82d4d3ce75913da4d6e3bf53",
+      "bytes": 9651
+    },
+    "src/shadow_zoo/experiment_matrix.py": {
+      "sha256": "be6dad5aea48cf534d91ca56180e34917ca740de29f71f1bcde5e927914d9646",
+      "bytes": 6121
+    },
+    "src/shadow_zoo/methods/configured.py": {
+      "sha256": "be9a82a1650b959d9ee4f15b4ce3d0c46b026015884d0fe9cb48f3ec176688c8",
+      "bytes": 19280
+    },
+    "tests/test_configured_methods.py": {
+      "sha256": "c1cf9816e140434cdb8025686d30ae0e2f9be1aa2864b7ca9ddb94b6109ef35d",
+      "bytes": 15470
+    }
+  },
+  "tasks": [
+    {
+      "id": "A01",
+      "category_code": "A",
+      "category": "研究の主張と評価設計",
+      "mode": "静的レビュー",
+      "title": "一般化の射程",
+      "request": "既存評価から主張できる対象集団・生成器・攻撃gameを列挙し、主張ごとに外挿が始まる境界を示せ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "A02",
+      "category_code": "A",
+      "category": "研究の主張と評価設計",
+      "mode": "静的レビュー",
+      "title": "包含ゲームの整合",
+      "request": "add/remove、replace-one、row、person、groupの包含定義を比較し、現在の結果を同一尺度で比較できる条件を整理せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "A03",
+      "category_code": "A",
+      "category": "研究の主張と評価設計",
+      "mode": "静的レビュー",
+      "title": "予測と漏洩の識別",
+      "request": "属性予測精度、対象包含効果、所属推論、加工検出を区別する反例を作り、各研究質問に必要な対照を設計せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "A04",
+      "category_code": "A",
+      "category": "研究の主張と評価設計",
+      "mode": "静的レビュー",
+      "title": "対照実験の不足",
+      "request": "背景のみ・独立公開物・同一人物の包含対応・identityの対照がそれぞれ排除できる説明と排除できない説明を一覧化せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "A05",
+      "category_code": "A",
+      "category": "研究の主張と評価設計",
+      "mode": "静的レビュー",
+      "title": "開発と確認の開封履歴",
+      "request": "既知corpus、過去pilot、selection、confirmationの閲覧が研究判断へ入る経路を整理し、Zooで記録すべき開封履歴を定義せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "A06",
+      "category_code": "A",
+      "category": "研究の主張と評価設計",
+      "mode": "静的レビュー",
+      "title": "一次比較の定義",
+      "request": "攻撃・生成器・コーパス・指標を横断する研究で、研究質問ごとの一次比較と探索的比較の契約案を作れ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "A07",
+      "category_code": "A",
+      "category": "研究の主張と評価設計",
+      "mode": "静的レビュー",
+      "title": "失敗仮説の明文化",
+      "request": "主要な研究主張について、何が観測されたら支持が弱まるか、何が単なる実装失敗かを分けて定義せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "A08",
+      "category_code": "A",
+      "category": "研究の主張と評価設計",
+      "mode": "静的レビュー",
+      "title": "公平な比較予算",
+      "request": "背景行数、query属性、生成件数、shadow学習、fit回数、CPU時間の違いが比較へ与える交絡を整理せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "A09",
+      "category_code": "A",
+      "category": "研究の主張と評価設計",
+      "mode": "静的レビュー",
+      "title": "評価対象の変質",
+      "request": "重複除去・患者受診選択・欠損処理・希少層抽出が、推定したい集団をどう変えるか吟味せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "A10",
+      "category_code": "A",
+      "category": "研究の主張と評価設計",
+      "mode": "静的レビュー",
+      "title": "競合する説明の図式化",
+      "request": "既存の良好なAUCについて、自己行一致、分布差、尺度差、包含情報という競合説明を因果図と識別条件にせよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "B01",
+      "category_code": "B",
+      "category": "不確実性と標本設計",
+      "mode": "理論検討",
+      "title": "独立単位の棚卸し",
+      "request": "人口・corpus・release・query・人物・seedの依存構造を描き、各比較の有効な反復単位を定義せよ。",
+      "sources": [
+        "docs/generalization.md",
+        "src/shadow_zoo/generalization.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "B02",
+      "category_code": "B",
+      "category": "不確実性と標本設計",
+      "mode": "理論検討",
+      "title": "対応差の区間推定",
+      "request": "同じqueryと公開物を共有する攻撃差に対して、paired bootstrap、階層bootstrap、置換の適用条件を比較せよ。",
+      "sources": [
+        "docs/generalization.md",
+        "src/shadow_zoo/generalization.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "B03",
+      "category_code": "B",
+      "category": "不確実性と標本設計",
+      "mode": "理論検討",
+      "title": "AUCの集計意味",
+      "request": "release別AUC平均、queryをpoolしたAUC、corpus等重み平均が異なる結論を出す具体例を構成せよ。",
+      "sources": [
+        "docs/generalization.md",
+        "src/shadow_zoo/generalization.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "B04",
+      "category_code": "B",
+      "category": "不確実性と標本設計",
+      "mode": "理論検討",
+      "title": "検出力と精度の設計",
+      "request": "効果量を仮定した検出力設計と、区間幅を指定する精度設計を比較し、仮定別の標本設計式を提示せよ。",
+      "sources": [
+        "docs/generalization.md",
+        "src/shadow_zoo/generalization.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "B05",
+      "category_code": "B",
+      "category": "不確実性と標本設計",
+      "mode": "理論検討",
+      "title": "零FPの読み方",
+      "request": "FPが0件のときの片側区間と、低FPRを主張するために必要なnonmember分母を導出せよ。",
+      "sources": [
+        "docs/generalization.md",
+        "src/shadow_zoo/generalization.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "B06",
+      "category_code": "B",
+      "category": "不確実性と標本設計",
+      "mode": "理論検討",
+      "title": "多重比較の構造",
+      "request": "多数の攻撃・公開処理・corpus・層別指標を報告する際の同時推論と探索的報告の設計を比較せよ。",
+      "sources": [
+        "docs/generalization.md",
+        "src/shadow_zoo/generalization.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "B07",
+      "category_code": "B",
+      "category": "不確実性と標本設計",
+      "mode": "理論検討",
+      "title": "共通乱数の利点と限界",
+      "request": "同一ノイズ素材や生成seedを揃える対応実験で、分散低減と依存の扱いを数式で説明せよ。",
+      "sources": [
+        "docs/generalization.md",
+        "src/shadow_zoo/generalization.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "B08",
+      "category_code": "B",
+      "category": "不確実性と標本設計",
+      "mode": "理論検討",
+      "title": "欠測セルの推定対象",
+      "request": "希少層不足、backend失敗、メモリ不足による欠測がmacro平均と比較対象をどう変えるか検討せよ。",
+      "sources": [
+        "docs/generalization.md",
+        "src/shadow_zoo/generalization.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "B09",
+      "category_code": "B",
+      "category": "不確実性と標本設計",
+      "mode": "理論検討",
+      "title": "コーパス差と母集団差",
+      "request": "公開4コーパス内の再分割と新しい母集団への確認を区別し、ランダム効果モデルの仮定を吟味せよ。",
+      "sources": [
+        "docs/generalization.md",
+        "src/shadow_zoo/generalization.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "B10",
+      "category_code": "B",
+      "category": "不確実性と標本設計",
+      "mode": "理論検討",
+      "title": "逐次閲覧による変化",
+      "request": "結果を見ながら試行や仮説を追加する研究で、開発系列と確認系列を維持する運用案を作れ。",
+      "sources": [
+        "docs/generalization.md",
+        "src/shadow_zoo/generalization.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "C01",
+      "category_code": "C",
+      "category": "低FPR校正の重点レビュー",
+      "mode": "理論検討",
+      "title": "release間の閾値移送",
+      "request": "同じ攻撃で公開物ごとに校正FPRと確認FPRがずれる説明を、標本誤差、生成乱数、分布shiftへ分け、Zooの校正契約を吟味せよ。",
+      "sources": [
+        "src/shadow_zoo/runner.py",
+        "src/shadow_zoo/generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "C02",
+      "category_code": "C",
+      "category": "低FPR校正の重点レビュー",
+      "mode": "理論検討",
+      "title": "分位点と同点",
+      "request": "higher分位点とstrict-greaterの組合せが、有限標本・離散score・大量同点で達成するFPRを導出せよ。",
+      "sources": [
+        "src/shadow_zoo/runner.py",
+        "src/shadow_zoo/generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "C03",
+      "category_code": "C",
+      "category": "低FPR校正の重点レビュー",
+      "mode": "理論検討",
+      "title": "目標FPRの分解能",
+      "request": "校正nonmember数を変えたときの閾値の粒度と目標FPRの関係を導出し、必要人数をZooの設定で検証する仕様を作れ。",
+      "sources": [
+        "src/shadow_zoo/runner.py",
+        "src/shadow_zoo/generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "C04",
+      "category_code": "C",
+      "category": "低FPR校正の重点レビュー",
+      "mode": "理論検討",
+      "title": "条件付き校正",
+      "request": "release、生成器family、希少層ごとの条件付き校正と全体校正の違いを整理し、必要な可視情報を示せ。",
+      "sources": [
+        "src/shadow_zoo/runner.py",
+        "src/shadow_zoo/generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "C05",
+      "category_code": "C",
+      "category": "低FPR校正の重点レビュー",
+      "mode": "理論検討",
+      "title": "順位と絶対値の分離",
+      "request": "AUCが改善してFPRが悪化するscore分布の具体例を作り、現在の主張に必要な追加指標を提案せよ。",
+      "sources": [
+        "src/shadow_zoo/runner.py",
+        "src/shadow_zoo/generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "C06",
+      "category_code": "C",
+      "category": "低FPR校正の重点レビュー",
+      "mode": "理論検討",
+      "title": "保証付き閾値の候補",
+      "request": "順序統計、Neyman Pearson型校正、conformal型手順を一次資料調査の論点と仮定に分解せよ。",
+      "sources": [
+        "src/shadow_zoo/runner.py",
+        "src/shadow_zoo/generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "C07",
+      "category_code": "C",
+      "category": "低FPR校正の重点レビュー",
+      "mode": "理論検討",
+      "title": "背景のみの閾値適応",
+      "request": "確認labelを使わず可視backgroundやreleaseで閾値を適応する方式を考え、仮定破れの反例を示せ。",
+      "sources": [
+        "src/shadow_zoo/runner.py",
+        "src/shadow_zoo/generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "C08",
+      "category_code": "C",
+      "category": "低FPR校正の重点レビュー",
+      "mode": "理論検討",
+      "title": "希少群の校正精度",
+      "request": "希少群TPRとFPRの分母、事後的な群選択、全体と群別閾値のtradeoffを設計せよ。",
+      "sources": [
+        "src/shadow_zoo/runner.py",
+        "src/shadow_zoo/generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "C09",
+      "category_code": "C",
+      "category": "低FPR校正の重点レビュー",
+      "mode": "理論検討",
+      "title": "低FPR比較の報告票",
+      "request": "TP、FP、分母、閾値規則、区間、release数、校正権限を含む論文用報告テンプレートを作れ。",
+      "sources": [
+        "src/shadow_zoo/runner.py",
+        "src/shadow_zoo/generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "C10",
+      "category_code": "C",
+      "category": "低FPR校正の重点レビュー",
+      "mode": "理論検討",
+      "title": "校正失敗の識別計画",
+      "request": "score位置shift、分散shift、tail変化、前処理shift、同点率のどれかを区別する次の診断計画を作れ。",
+      "sources": [
+        "src/shadow_zoo/runner.py",
+        "src/shadow_zoo/generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "D01",
+      "category_code": "D",
+      "category": "ベイズ探索の数式とコード",
+      "mode": "コード静的レビュー",
+      "title": "EI数式の独立導出",
+      "request": "最大化方向、平均中心化、改善余裕、標準偏差0の極限を導出し、proposeの実装と対応させよ。",
+      "sources": [
+        "src/shadow_zoo/bayesian_search.py",
+        "tests/test_bayesian_search.py",
+        "docs/bayesian_search.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "D02",
+      "category_code": "D",
+      "category": "ベイズ探索の数式とコード",
+      "mode": "コード静的レビュー",
+      "title": "GPのnoise解釈",
+      "request": "固定noise floorが観測誤差と数値安定性のどちらを表すか調べ、seed平均目的への適合性を吟味せよ。",
+      "sources": [
+        "src/shadow_zoo/bayesian_search.py",
+        "tests/test_bayesian_search.py",
+        "docs/bayesian_search.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "D03",
+      "category_code": "D",
+      "category": "ベイズ探索の数式とコード",
+      "mode": "コード静的レビュー",
+      "title": "探索座標の変換",
+      "request": "linearとlogの変換、単一値軸、極端な値、重複座標に対する検証経路を静的に追え。",
+      "sources": [
+        "src/shadow_zoo/bayesian_search.py",
+        "tests/test_bayesian_search.py",
+        "docs/bayesian_search.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "D04",
+      "category_code": "D",
+      "category": "ベイズ探索の数式とコード",
+      "mode": "コード静的レビュー",
+      "title": "初期点と比較基準",
+      "request": "initial_indicesの先頭をbaselineにする設計が比較差へ与える影響と、宣言順依存を検討せよ。",
+      "sources": [
+        "src/shadow_zoo/bayesian_search.py",
+        "tests/test_bayesian_search.py",
+        "docs/bayesian_search.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "D05",
+      "category_code": "D",
+      "category": "ベイズ探索の数式とコード",
+      "mode": "コード静的レビュー",
+      "title": "無効観測の扱い",
+      "request": "NaN、無限、欠測metric、片方のclass不足がGPのfitや選択へ流入する経路を調べよ。",
+      "sources": [
+        "src/shadow_zoo/bayesian_search.py",
+        "tests/test_bayesian_search.py",
+        "docs/bayesian_search.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "D06",
+      "category_code": "D",
+      "category": "ベイズ探索の数式とコード",
+      "mode": "コード静的レビュー",
+      "title": "再開時の提案再現",
+      "request": "停止境界、既存観測、候補順、anchor検証から、再開で別候補を選ぶ可能性を静的に検討せよ。",
+      "sources": [
+        "src/shadow_zoo/bayesian_search.py",
+        "tests/test_bayesian_search.py",
+        "docs/bayesian_search.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "D07",
+      "category_code": "D",
+      "category": "ベイズ探索の数式とコード",
+      "mode": "コード静的レビュー",
+      "title": "設定とsourceの結合",
+      "request": "未監査値、入力変更、依存版変更が探索途中に混ざる経路と拒否処理を追跡せよ。",
+      "sources": [
+        "src/shadow_zoo/bayesian_search.py",
+        "tests/test_bayesian_search.py",
+        "docs/bayesian_search.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "D08",
+      "category_code": "D",
+      "category": "ベイズ探索の数式とコード",
+      "mode": "コード静的レビュー",
+      "title": "開発と確認の境界",
+      "request": "searchからselection、confirmationへ進む制御とtruthアクセスを追い、早期開封の反例を探せ。",
+      "sources": [
+        "src/shadow_zoo/bayesian_search.py",
+        "tests/test_bayesian_search.py",
+        "docs/bayesian_search.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "D09",
+      "category_code": "D",
+      "category": "ベイズ探索の数式とコード",
+      "mode": "コード静的レビュー",
+      "title": "テストの盲点",
+      "request": "既存テストが共有する計算やfixtureを調べ、EIや監査の誤りを見逃す具体的な変異例を提案せよ。",
+      "sources": [
+        "src/shadow_zoo/bayesian_search.py",
+        "tests/test_bayesian_search.py",
+        "docs/bayesian_search.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "D10",
+      "category_code": "D",
+      "category": "ベイズ探索の数式とコード",
+      "mode": "コード静的レビュー",
+      "title": "BO実装の責務",
+      "request": "候補生成、評価、最適化、監査、集計の境界を見直し、現APIのまま保てる分離案を作れ。",
+      "sources": [
+        "src/shadow_zoo/bayesian_search.py",
+        "tests/test_bayesian_search.py",
+        "docs/bayesian_search.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "E01",
+      "category_code": "E",
+      "category": "探索方式を比較する研究設計",
+      "mode": "発散的計画",
+      "title": "BOの追加価値",
+      "request": "BO、ランダム、宣言順、空間充填、全評価を、同じ観測予算で比較する実験を設計せよ。",
+      "sources": [
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "examples/bayesian_mia.json"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "E02",
+      "category_code": "E",
+      "category": "探索方式を比較する研究設計",
+      "mode": "発散的計画",
+      "title": "初期設定への依存",
+      "request": "初期点が弱いと改善量が大きくなる問題を検討し、初期点の選定規則と複数開始の比較を設計せよ。",
+      "sources": [
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "examples/bayesian_mia.json"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "E03",
+      "category_code": "E",
+      "category": "探索方式を比較する研究設計",
+      "mode": "発散的計画",
+      "title": "探索費用の比較",
+      "request": "trial数、wall time、fit回数、生成物再利用、監査費用を含めた探索コストの比較契約を作れ。",
+      "sources": [
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "examples/bayesian_mia.json"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "E04",
+      "category_code": "E",
+      "category": "探索方式を比較する研究設計",
+      "mode": "発散的計画",
+      "title": "目的関数の代案",
+      "request": "AUROC、低FPRのTPR、FPR超過への制約、worst-group、utilityを探索目的にする案を展開せよ。",
+      "sources": [
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "examples/bayesian_mia.json"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "E05",
+      "category_code": "E",
+      "category": "探索方式を比較する研究設計",
+      "mode": "発散的計画",
+      "title": "異分散な目的値",
+      "request": "設定でseed分散や評価費用が変わる場合のsurrogateと反復配分の研究案を作れ。",
+      "sources": [
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "examples/bayesian_mia.json"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "E06",
+      "category_code": "E",
+      "category": "探索方式を比較する研究設計",
+      "mode": "発散的計画",
+      "title": "条件付き探索空間",
+      "request": "カテゴリ機構、条件付きparameter、無効な組合せを含む探索を、設定監査と接続する案を考えよ。",
+      "sources": [
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "examples/bayesian_mia.json"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "E07",
+      "category_code": "E",
+      "category": "探索方式を比較する研究設計",
+      "mode": "発散的計画",
+      "title": "複数corpus間の探索転移",
+      "request": "以前のcorpusで得た知識を初期点やpriorへ使うとき、情報予算と確認対象を定義せよ。",
+      "sources": [
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "examples/bayesian_mia.json"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "E08",
+      "category_code": "E",
+      "category": "探索方式を比較する研究設計",
+      "mode": "発散的計画",
+      "title": "多目的探索",
+      "request": "攻撃力、utility、計算費用を同時に扱い、Pareto集合の不確実性を評価する研究計画を作れ。",
+      "sources": [
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "examples/bayesian_mia.json"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "E09",
+      "category_code": "E",
+      "category": "探索方式を比較する研究設計",
+      "mode": "発散的計画",
+      "title": "候補集合の感度",
+      "request": "帯域候補の範囲、間隔、log変換を変えたとき、探索器の優位に見える差を識別する比較を設計せよ。",
+      "sources": [
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "examples/bayesian_mia.json"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "E10",
+      "category_code": "E",
+      "category": "探索方式を比較する研究設計",
+      "mode": "発散的計画",
+      "title": "探索の負結果の価値",
+      "request": "BOが改善しない、悪化する、不安定になる結果を想定し、区別できる仮説とZooが残すべきtraceを整理せよ。",
+      "sources": [
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "examples/bayesian_mia.json"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "F01",
+      "category_code": "F",
+      "category": "横断実行と状態遷移",
+      "mode": "コード静的レビュー",
+      "title": "全条件sealの保証",
+      "request": "全選択、全確認予測、確認採点の順序をstate machineとして再構成し、抜け道を検討せよ。",
+      "sources": [
+        "src/shadow_zoo/cross_evaluation.py",
+        "tests/test_cross_evaluation.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "F02",
+      "category_code": "F",
+      "category": "横断実行と状態遷移",
+      "mode": "コード静的レビュー",
+      "title": "同じ公開物の保証",
+      "request": "攻撃間のrelease hash照合が、値・順序・schema・生成条件のどこまで同一性を保証するか追え。",
+      "sources": [
+        "src/shadow_zoo/cross_evaluation.py",
+        "tests/test_cross_evaluation.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "F03",
+      "category_code": "F",
+      "category": "横断実行と状態遷移",
+      "mode": "コード静的レビュー",
+      "title": "query対応の保証",
+      "request": "query IDと予測配列の順序、role、episodeがずれた場合の検出経路を調べよ。",
+      "sources": [
+        "src/shadow_zoo/cross_evaluation.py",
+        "tests/test_cross_evaluation.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "F04",
+      "category_code": "F",
+      "category": "横断実行と状態遷移",
+      "mode": "コード静的レビュー",
+      "title": "部分失敗と再開",
+      "request": "一部taskの失敗、途中生成物、既存receiptが混在する場合の再開規則を静的に監査せよ。",
+      "sources": [
+        "src/shadow_zoo/cross_evaluation.py",
+        "tests/test_cross_evaluation.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "F05",
+      "category_code": "F",
+      "category": "横断実行と状態遷移",
+      "mode": "コード静的レビュー",
+      "title": "固定方式とBOの対称性",
+      "request": "fixedとbayesianでbaseline、確認予測、集計分母、監査の扱いが揃っているか確認せよ。",
+      "sources": [
+        "src/shadow_zoo/cross_evaluation.py",
+        "tests/test_cross_evaluation.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "F06",
+      "category_code": "F",
+      "category": "横断実行と状態遷移",
+      "mode": "コード静的レビュー",
+      "title": "タスクIDと参照解決",
+      "request": "重複ID、path、相対artifact参照、別taskへの参照が誤集計を起こす条件を調べよ。",
+      "sources": [
+        "src/shadow_zoo/cross_evaluation.py",
+        "tests/test_cross_evaluation.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "F07",
+      "category_code": "F",
+      "category": "横断実行と状態遷移",
+      "mode": "コード静的レビュー",
+      "title": "目的方向とmacro集計",
+      "request": "maximizeや符号、初期値との差、corpus重みが全経路で整合するか追え。",
+      "sources": [
+        "src/shadow_zoo/cross_evaluation.py",
+        "tests/test_cross_evaluation.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "F08",
+      "category_code": "F",
+      "category": "横断実行と状態遷移",
+      "mode": "コード静的レビュー",
+      "title": "監査票の供給境界",
+      "request": "campaign builderとrunnerの責務を調べ、計画作成が監査の自動承認になる経路がないか検討せよ。",
+      "sources": [
+        "src/shadow_zoo/cross_evaluation.py",
+        "tests/test_cross_evaluation.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "F09",
+      "category_code": "F",
+      "category": "横断実行と状態遷移",
+      "mode": "コード静的レビュー",
+      "title": "並列実行の順序依存",
+      "request": "task順、worker完了順、再開順が科学的artifactや集計値へ影響する可能性を調べよ。",
+      "sources": [
+        "src/shadow_zoo/cross_evaluation.py",
+        "tests/test_cross_evaluation.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "F10",
+      "category_code": "F",
+      "category": "横断実行と状態遷移",
+      "mode": "コード静的レビュー",
+      "title": "状態遷移テスト案",
+      "request": "壊れたseal、古いsource、混在config、遅延taskを使って意味のある回帰検査案を作れ。",
+      "sources": [
+        "src/shadow_zoo/cross_evaluation.py",
+        "tests/test_cross_evaluation.py",
+        "docs/cross_evaluation.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "G01",
+      "category_code": "G",
+      "category": "原著と実装を結ぶ監査",
+      "mode": "監査設計",
+      "title": "監査契約の抜け",
+      "request": "parameter、schema、role、source closure、backend、依存版が契約hashへ入る経路を整理せよ。",
+      "sources": [
+        "src/shadow_zoo/method_audit.py",
+        "tests/test_method_audit.py",
+        "docs/methods.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "G02",
+      "category_code": "G",
+      "category": "原著と実装を結ぶ監査",
+      "mode": "監査設計",
+      "title": "再現と適応の区別",
+      "request": "原著再現、推定器adaptation、プロジェクト独自機構の区分を実例で定義し、誤表記の判定規則を作れ。",
+      "sources": [
+        "src/shadow_zoo/method_audit.py",
+        "tests/test_method_audit.py",
+        "docs/methods.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "G03",
+      "category_code": "G",
+      "category": "原著と実装を結ぶ監査",
+      "mode": "監査設計",
+      "title": "一次資料票の仕様",
+      "request": "論文版、原実装commit、確認symbol、数式、前処理、fit/predict、scale、ties、fallbackを記録する票を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/method_audit.py",
+        "tests/test_method_audit.py",
+        "docs/methods.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "G04",
+      "category_code": "G",
+      "category": "原著と実装を結ぶ監査",
+      "mode": "監査設計",
+      "title": "共有計算の設定監査",
+      "request": "同じ関数を使う異なるparameterやschemaの監査を共有できる範囲と、各設定で必要な記録を示せ。",
+      "sources": [
+        "src/shadow_zoo/method_audit.py",
+        "tests/test_method_audit.py",
+        "docs/methods.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "G05",
+      "category_code": "G",
+      "category": "原著と実装を結ぶ監査",
+      "mode": "監査設計",
+      "title": "source変更の失効",
+      "request": "推移依存やbackendのbytes変更が監査を失効させるべき条件を整理し、現在の検査と比較せよ。",
+      "sources": [
+        "src/shadow_zoo/method_audit.py",
+        "tests/test_method_audit.py",
+        "docs/methods.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "G06",
+      "category_code": "G",
+      "category": "原著と実装を結ぶ監査",
+      "mode": "監査設計",
+      "title": "動的監査の着手条件",
+      "request": "静的レビューで未解決となる数値、backend、lifecycle、interfaceの具体例と動的確認項目を作れ。",
+      "sources": [
+        "src/shadow_zoo/method_audit.py",
+        "tests/test_method_audit.py",
+        "docs/methods.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "G07",
+      "category_code": "G",
+      "category": "原著と実装を結ぶ監査",
+      "mode": "監査設計",
+      "title": "循環した正しさの証明",
+      "request": "実装と同じhelperを使うoracleやsnapshot比較が数式誤りを見逃す例を示し、独立検証を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/method_audit.py",
+        "tests/test_method_audit.py",
+        "docs/methods.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "G08",
+      "category_code": "G",
+      "category": "原著と実装を結ぶ監査",
+      "mode": "監査設計",
+      "title": "fallbackの意味変化",
+      "request": "数値fallbackと別アルゴリズムへの置換の境界を定義し、結果のscaleと研究主張への影響を検討せよ。",
+      "sources": [
+        "src/shadow_zoo/method_audit.py",
+        "tests/test_method_audit.py",
+        "docs/methods.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "G09",
+      "category_code": "G",
+      "category": "原著と実装を結ぶ監査",
+      "mode": "監査設計",
+      "title": "監査の信頼境界",
+      "request": "hash一致、監査者の判断、論文への忠実性、科学的有効性をそれぞれ分けた保証表を作れ。",
+      "sources": [
+        "src/shadow_zoo/method_audit.py",
+        "tests/test_method_audit.py",
+        "docs/methods.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "G10",
+      "category_code": "G",
+      "category": "原著と実装を結ぶ監査",
+      "mode": "監査設計",
+      "title": "監査記録の改善案",
+      "request": "方式追加者とreviewerが誤解しない監査例、要修理例、未確認例と再レビュー条件を作れ。",
+      "sources": [
+        "src/shadow_zoo/method_audit.py",
+        "tests/test_method_audit.py",
+        "docs/methods.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "H01",
+      "category_code": "H",
+      "category": "Zoo独立性と所有境界",
+      "mode": "コード静的レビュー",
+      "title": "独立packageの成立条件",
+      "request": "親repository、作業directory、editable install、cacheへの暗黙依存を分類し、Zoo単独のwheelで確認すべき条件を整理せよ。",
+      "sources": [
+        "src/shadow_zoo/methods/api.py",
+        "src/shadow_zoo/methods/backends.py",
+        "docs/methods.md",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "H02",
+      "category_code": "H",
+      "category": "Zoo独立性と所有境界",
+      "mode": "コード静的レビュー",
+      "title": "計算本体の所有判定",
+      "request": "Zoo本体のkernel、schema binding、外部backend、互換facadeの責務を定義し、独立したlibraryとしての境界違反を検討せよ。",
+      "sources": [
+        "src/shadow_zoo/methods/api.py",
+        "src/shadow_zoo/methods/backends.py",
+        "docs/methods.md",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "H03",
+      "category_code": "H",
+      "category": "Zoo独立性と所有境界",
+      "mode": "コード静的レビュー",
+      "title": "backendの動的scope",
+      "request": "ContextVarとgeneratorのyield、例外、入れ子呼出し、並行taskでbackendが漏れる可能性を調べよ。",
+      "sources": [
+        "src/shadow_zoo/methods/api.py",
+        "src/shadow_zoo/methods/backends.py",
+        "docs/methods.md",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "H04",
+      "category_code": "H",
+      "category": "Zoo独立性と所有境界",
+      "mode": "コード静的レビュー",
+      "title": "臨床role対応の妥当性",
+      "request": "全単射な列名対応だけでは保証できない単位・censor・domain意味を整理し、追加契約を提案せよ。",
+      "sources": [
+        "src/shadow_zoo/methods/api.py",
+        "src/shadow_zoo/methods/backends.py",
+        "docs/methods.md",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "H05",
+      "category_code": "H",
+      "category": "Zoo独立性と所有境界",
+      "mode": "コード静的レビュー",
+      "title": "保存モデルの互換契約",
+      "request": "class名、module名、依存版、モデルschemaが変わる場合の互換性を静的に検討し、Zooの保存・移行方針を提案せよ。",
+      "sources": [
+        "src/shadow_zoo/methods/api.py",
+        "src/shadow_zoo/methods/backends.py",
+        "docs/methods.md",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "H06",
+      "category_code": "H",
+      "category": "Zoo独立性と所有境界",
+      "mode": "コード静的レビュー",
+      "title": "省略時の挙動",
+      "request": "backendやtrained artifactがない場合の停止、依存遅延読込、fallbackの契約を点検せよ。",
+      "sources": [
+        "src/shadow_zoo/methods/api.py",
+        "src/shadow_zoo/methods/backends.py",
+        "docs/methods.md",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "H07",
+      "category_code": "H",
+      "category": "Zoo独立性と所有境界",
+      "mode": "コード静的レビュー",
+      "title": "APIの最小可視入力",
+      "request": "任意配列kernelとclinical profileの引数を比較し、過剰な情報を要求する箇所を探せ。",
+      "sources": [
+        "src/shadow_zoo/methods/api.py",
+        "src/shadow_zoo/methods/backends.py",
+        "docs/methods.md",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "H08",
+      "category_code": "H",
+      "category": "Zoo独立性と所有境界",
+      "mode": "コード静的レビュー",
+      "title": "設定と方式の区別",
+      "request": "stable method ID、設定hash、seed、出力ラベル、run IDを混同するAPI例を探し、修正方針を示せ。",
+      "sources": [
+        "src/shadow_zoo/methods/api.py",
+        "src/shadow_zoo/methods/backends.py",
+        "docs/methods.md",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "H09",
+      "category_code": "H",
+      "category": "Zoo独立性と所有境界",
+      "mode": "コード静的レビュー",
+      "title": "domain固有規則の明示",
+      "request": "clinical profileに固有の単位、時刻、列roleを汎用配列kernelへ混ぜる誤用を整理し、型・API・例の改善案を作れ。",
+      "sources": [
+        "src/shadow_zoo/methods/api.py",
+        "src/shadow_zoo/methods/backends.py",
+        "docs/methods.md",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "H10",
+      "category_code": "H",
+      "category": "Zoo独立性と所有境界",
+      "mode": "コード静的レビュー",
+      "title": "配布確認の反例設計",
+      "request": "editable install、残留PYTHONPATH、既存cacheが独立性確認を誤って通す状況を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/methods/api.py",
+        "src/shadow_zoo/methods/backends.py",
+        "docs/methods.md",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "I01",
+      "category_code": "I",
+      "category": "表データと前処理の契約",
+      "mode": "コード静的レビュー",
+      "title": "NA解釈の静的監査",
+      "request": "None、N、unknown、疑問符、空文字がreaderからencodingまでどう扱われるか追跡せよ。",
+      "sources": [
+        "src/shadow_zoo/csv_reading.py",
+        "src/shadow_zoo/input_contracts.py",
+        "src/shadow_zoo/preprocessing.py",
+        "tests/test_input_contracts.py"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "I02",
+      "category_code": "I",
+      "category": "表データと前処理の契約",
+      "mode": "コード静的レビュー",
+      "title": "背景のみのfit",
+      "request": "scale、カテゴリ辞書、欠損処理がbackground以外を参照する経路を調べ、fit/predict境界を示せ。",
+      "sources": [
+        "src/shadow_zoo/csv_reading.py",
+        "src/shadow_zoo/input_contracts.py",
+        "src/shadow_zoo/preprocessing.py",
+        "tests/test_input_contracts.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "I03",
+      "category_code": "I",
+      "category": "表データと前処理の契約",
+      "mode": "コード静的レビュー",
+      "title": "定数列と極端な値",
+      "request": "全欠損、定数、極小分散、巨大値が距離や密度へ与える影響と現在の処理を調べよ。",
+      "sources": [
+        "src/shadow_zoo/csv_reading.py",
+        "src/shadow_zoo/input_contracts.py",
+        "src/shadow_zoo/preprocessing.py",
+        "tests/test_input_contracts.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "I04",
+      "category_code": "I",
+      "category": "表データと前処理の契約",
+      "mode": "コード静的レビュー",
+      "title": "未知カテゴリの意味",
+      "request": "未知binやone-hotがmembership signalを作る条件と、正当な可視情報との差を吟味せよ。",
+      "sources": [
+        "src/shadow_zoo/csv_reading.py",
+        "src/shadow_zoo/input_contracts.py",
+        "src/shadow_zoo/preprocessing.py",
+        "tests/test_input_contracts.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "I05",
+      "category_code": "I",
+      "category": "表データと前処理の契約",
+      "mode": "コード静的レビュー",
+      "title": "列順とdtypeの変化",
+      "request": "CSV再保存、文字列数値、整数から浮動小数、列並べ替えでcontractやscoreが変わる経路を調べよ。",
+      "sources": [
+        "src/shadow_zoo/csv_reading.py",
+        "src/shadow_zoo/input_contracts.py",
+        "src/shadow_zoo/preprocessing.py",
+        "tests/test_input_contracts.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "I06",
+      "category_code": "I",
+      "category": "表データと前処理の契約",
+      "mode": "コード静的レビュー",
+      "title": "ID列の混入",
+      "request": "行ID、患者ID、調査weight、targetを特徴に使う経路を分類し、意図したgameごとの扱いを設計せよ。",
+      "sources": [
+        "src/shadow_zoo/csv_reading.py",
+        "src/shadow_zoo/input_contracts.py",
+        "src/shadow_zoo/preprocessing.py",
+        "tests/test_input_contracts.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "I07",
+      "category_code": "I",
+      "category": "表データと前処理の契約",
+      "mode": "コード静的レビュー",
+      "title": "正規化前後の重複",
+      "request": "丸め、欠損符号統合、カテゴリ変換による重複と、分割前後の除去順序の影響を検討せよ。",
+      "sources": [
+        "src/shadow_zoo/csv_reading.py",
+        "src/shadow_zoo/input_contracts.py",
+        "src/shadow_zoo/preprocessing.py",
+        "tests/test_input_contracts.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "I08",
+      "category_code": "I",
+      "category": "表データと前処理の契約",
+      "mode": "コード静的レビュー",
+      "title": "schema検証の完全性",
+      "request": "余分な列、不足列、重複列名、文字encoding、非有限値に対する検証漏れを探せ。",
+      "sources": [
+        "src/shadow_zoo/csv_reading.py",
+        "src/shadow_zoo/input_contracts.py",
+        "src/shadow_zoo/preprocessing.py",
+        "tests/test_input_contracts.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "I09",
+      "category_code": "I",
+      "category": "表データと前処理の契約",
+      "mode": "コード静的レビュー",
+      "title": "疎表現と距離",
+      "request": "one-hot次元とカテゴリ数がユークリッド距離やKDEを支配する条件を数式と反例で示せ。",
+      "sources": [
+        "src/shadow_zoo/csv_reading.py",
+        "src/shadow_zoo/input_contracts.py",
+        "src/shadow_zoo/preprocessing.py",
+        "tests/test_input_contracts.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "I10",
+      "category_code": "I",
+      "category": "表データと前処理の契約",
+      "mode": "コード静的レビュー",
+      "title": "前処理の監査記録",
+      "request": "学習role、学習統計、schema、出力次元、未知値規則をどこへ保存すべきか設計せよ。",
+      "sources": [
+        "src/shadow_zoo/csv_reading.py",
+        "src/shadow_zoo/input_contracts.py",
+        "src/shadow_zoo/preprocessing.py",
+        "tests/test_input_contracts.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "J01",
+      "category_code": "J",
+      "category": "密度比と局所影響の検討",
+      "mode": "数式とコード照合",
+      "title": "密度比scoreの定義",
+      "request": "KDE比、対数比、差、query相対rankの違いと単調変換の成立条件を整理し、各実装へ対応させよ。",
+      "sources": [
+        "src/shadow_zoo/methods/mia/density_ratio/gaussian.py",
+        "src/shadow_zoo/methods/mia/density_ratio/covariance.py",
+        "src/shadow_zoo/methods/mia/local_influence/kde.py",
+        "src/shadow_zoo/tabular.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "J02",
+      "category_code": "J",
+      "category": "密度比と局所影響の検討",
+      "mode": "数式とコード照合",
+      "title": "局所影響の導出",
+      "request": "add-one前後で共通帯域を使う局所影響の式を導出し、原著との差を検討する論点を作れ。",
+      "sources": [
+        "src/shadow_zoo/methods/mia/density_ratio/gaussian.py",
+        "src/shadow_zoo/methods/mia/density_ratio/covariance.py",
+        "src/shadow_zoo/methods/mia/local_influence/kde.py",
+        "src/shadow_zoo/tabular.py"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "J03",
+      "category_code": "J",
+      "category": "密度比と局所影響の検討",
+      "mode": "数式とコード照合",
+      "title": "背景分母の役割",
+      "request": "密度比分母が母集団、非member、backgroundを表すときの仮定と、background overlapの反例を示せ。",
+      "sources": [
+        "src/shadow_zoo/methods/mia/density_ratio/gaussian.py",
+        "src/shadow_zoo/methods/mia/density_ratio/covariance.py",
+        "src/shadow_zoo/methods/mia/local_influence/kde.py",
+        "src/shadow_zoo/tabular.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "J04",
+      "category_code": "J",
+      "category": "密度比と局所影響の検討",
+      "mode": "数式とコード照合",
+      "title": "共分散の特異性",
+      "request": "低標本高次元、定数列、強相関におけるKDE共分散の退化とfallbackの意味を調べよ。",
+      "sources": [
+        "src/shadow_zoo/methods/mia/density_ratio/gaussian.py",
+        "src/shadow_zoo/methods/mia/density_ratio/covariance.py",
+        "src/shadow_zoo/methods/mia/local_influence/kde.py",
+        "src/shadow_zoo/tabular.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "J05",
+      "category_code": "J",
+      "category": "密度比と局所影響の検討",
+      "mode": "数式とコード照合",
+      "title": "数値安定性とtail",
+      "request": "logsumexp、density floor、underflow、clipがtail順位と校正へ与える影響を検討せよ。",
+      "sources": [
+        "src/shadow_zoo/methods/mia/density_ratio/gaussian.py",
+        "src/shadow_zoo/methods/mia/density_ratio/covariance.py",
+        "src/shadow_zoo/methods/mia/local_influence/kde.py",
+        "src/shadow_zoo/tabular.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "J06",
+      "category_code": "J",
+      "category": "密度比と局所影響の検討",
+      "mode": "数式とコード照合",
+      "title": "帯域と包含信号",
+      "request": "小帯域での自己行一致と大帯域での分布差を区別し、帯域依存の理論的な仮説を作れ。",
+      "sources": [
+        "src/shadow_zoo/methods/mia/density_ratio/gaussian.py",
+        "src/shadow_zoo/methods/mia/density_ratio/covariance.py",
+        "src/shadow_zoo/methods/mia/local_influence/kde.py",
+        "src/shadow_zoo/tabular.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "J07",
+      "category_code": "J",
+      "category": "密度比と局所影響の検討",
+      "mode": "数式とコード照合",
+      "title": "近傍数kの解釈",
+      "request": "局所影響のkが密度推定と対象追加にどう関わるか追い、k変更の効果を説明する反例を作れ。",
+      "sources": [
+        "src/shadow_zoo/methods/mia/density_ratio/gaussian.py",
+        "src/shadow_zoo/methods/mia/density_ratio/covariance.py",
+        "src/shadow_zoo/methods/mia/local_influence/kde.py",
+        "src/shadow_zoo/tabular.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "J08",
+      "category_code": "J",
+      "category": "密度比と局所影響の検討",
+      "mode": "数式とコード照合",
+      "title": "離散混合データの密度",
+      "request": "連続KDEをone-hotへ適用する際の測度・距離・ゼロ密度の問題を整理し、適応案を考えよ。",
+      "sources": [
+        "src/shadow_zoo/methods/mia/density_ratio/gaussian.py",
+        "src/shadow_zoo/methods/mia/density_ratio/covariance.py",
+        "src/shadow_zoo/methods/mia/local_influence/kde.py",
+        "src/shadow_zoo/tabular.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "J09",
+      "category_code": "J",
+      "category": "密度比と局所影響の検討",
+      "mode": "数式とコード照合",
+      "title": "モデル学習と推論の役割",
+      "request": "固定推定器とtrained density modelを同じ原著名で扱う危険を整理し、比較契約を提案せよ。",
+      "sources": [
+        "src/shadow_zoo/methods/mia/density_ratio/gaussian.py",
+        "src/shadow_zoo/methods/mia/density_ratio/covariance.py",
+        "src/shadow_zoo/methods/mia/local_influence/kde.py",
+        "src/shadow_zoo/tabular.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "J10",
+      "category_code": "J",
+      "category": "密度比と局所影響の検討",
+      "mode": "数式とコード照合",
+      "title": "数式の独立oracle",
+      "request": "Zooの実装helperに依存しない微小fixtureの期待値、極限、対称性を使った密度比と局所影響の検証仕様を作れ。",
+      "sources": [
+        "src/shadow_zoo/methods/mia/density_ratio/gaussian.py",
+        "src/shadow_zoo/methods/mia/density_ratio/covariance.py",
+        "src/shadow_zoo/methods/mia/local_influence/kde.py",
+        "src/shadow_zoo/tabular.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "K01",
+      "category_code": "K",
+      "category": "新しいMIA機構の発想",
+      "mode": "発散的計画",
+      "title": "局所分布の対比",
+      "request": "query周辺のreleaseとbackgroundの密度・近傍・方向差から、既存scoreと異なる機構を提案せよ。",
+      "sources": [
+        "docs/methods.md",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "K02",
+      "category_code": "K",
+      "category": "新しいMIA機構の発想",
+      "mode": "発散的計画",
+      "title": "多尺度の所属信号",
+      "request": "帯域や近傍数にまたがる安定性・変化率を使う攻撃を考え、過学習を避ける学習契約を示せ。",
+      "sources": [
+        "docs/methods.md",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "K03",
+      "category_code": "K",
+      "category": "新しいMIA機構の発想",
+      "mode": "発散的計画",
+      "title": "加工痕跡からの所属推論",
+      "request": "丸め格子、ノイズ方向、donor構造を所属推論へ使う案と、加工検出に留まる反例を考えよ。",
+      "sources": [
+        "docs/methods.md",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "K04",
+      "category_code": "K",
+      "category": "新しいMIA機構の発想",
+      "mode": "発散的計画",
+      "title": "混合型の幾何",
+      "request": "数値・カテゴリ・欠損の情報を個別に扱う距離やkernelを発想し、可視入力と尺度選定を示せ。",
+      "sources": [
+        "docs/methods.md",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "K05",
+      "category_code": "K",
+      "category": "新しいMIA機構の発想",
+      "mode": "発散的計画",
+      "title": "生成器非依存の攻撃",
+      "request": "生成器familyを知らずに使うscoreと、family推定を別段階にする方式を比較設計せよ。",
+      "sources": [
+        "docs/methods.md",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "K06",
+      "category_code": "K",
+      "category": "新しいMIA機構の発想",
+      "mode": "発散的計画",
+      "title": "複数releaseの情報",
+      "request": "同じfitからの再sampling、独立refit、部分重複sourceで所属信号を結合する機構を考えよ。",
+      "sources": [
+        "docs/methods.md",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "K07",
+      "category_code": "K",
+      "category": "新しいMIA機構の発想",
+      "mode": "発散的計画",
+      "title": "group所属の攻撃",
+      "request": "人物の複数行、世帯、施設を単位とするscore集約を発想し、行数自体のsignalと分けよ。",
+      "sources": [
+        "docs/methods.md",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "K08",
+      "category_code": "K",
+      "category": "新しいMIA機構の発想",
+      "mode": "発散的計画",
+      "title": "希少性への適応",
+      "request": "可視backgroundから定義した希少性を利用する攻撃を考え、群別校正と評価人数を指定せよ。",
+      "sources": [
+        "docs/methods.md",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "K09",
+      "category_code": "K",
+      "category": "新しいMIA機構の発想",
+      "mode": "発散的計画",
+      "title": "学習されたscoreの代案",
+      "request": "density-ratio estimation、判別学習、表現学習による攻撃を提案し、shadow labelの権限を定めよ。",
+      "sources": [
+        "docs/methods.md",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "K10",
+      "category_code": "K",
+      "category": "新しいMIA機構の発想",
+      "mode": "発散的計画",
+      "title": "攻撃失敗の説明モデル",
+      "request": "信号なし、尺度不整合、校正shift、query選抜の影響を区別する診断器の研究案を作れ。",
+      "sources": [
+        "docs/methods.md",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "L01",
+      "category_code": "L",
+      "category": "AIAの背景情報と包含効果",
+      "mode": "理論と計画レビュー",
+      "title": "包含効果の推定対象",
+      "request": "同一人物のhit差と誤差差が何を推定するか、donor選択と干渉の仮定を明記して定式化せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "tests/test_release_study.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "L02",
+      "category_code": "L",
+      "category": "AIAの背景情報と包含効果",
+      "mode": "理論と計画レビュー",
+      "title": "背景予測力の位置付け",
+      "request": "background-onlyの高精度がプライバシー研究で持つ意味と、releaseの寄与と区別する評価を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "tests/test_release_study.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "L03",
+      "category_code": "L",
+      "category": "AIAの背景情報と包含効果",
+      "mode": "理論と計画レビュー",
+      "title": "公開物の追加効果",
+      "request": "背景のみ、本人なし公開物、本人あり公開物の比較を用い、各差の解釈と非加法性を検討せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "tests/test_release_study.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "L04",
+      "category_code": "L",
+      "category": "AIAの背景情報と包含効果",
+      "mode": "理論と計画レビュー",
+      "title": "donor置換の交絡",
+      "request": "希少性・発症型・性・年齢のmatchingが効果の推定対象と分散へ与える影響を吟味せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "tests/test_release_study.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "L05",
+      "category_code": "L",
+      "category": "AIAの背景情報と包含効果",
+      "mode": "理論と計画レビュー",
+      "title": "所属gateと属性推定",
+      "request": "MIA的gateでAIA得点が上がる場合に、属性値の復元能力と所属選別の寄与を区別せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "tests/test_release_study.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "L06",
+      "category_code": "L",
+      "category": "AIAの背景情報と包含効果",
+      "mode": "理論と計画レビュー",
+      "title": "カテゴリAIAの拡張",
+      "request": "多数決、kNN、確率出力、class imbalance、構造的非該当を含むAIA比較を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "tests/test_release_study.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "L07",
+      "category_code": "L",
+      "category": "AIAの背景情報と包含効果",
+      "mode": "理論と計画レビュー",
+      "title": "数値AIAの目的関数",
+      "request": "MAE、窓命中、分位点、proper scoringの違いを整理し、回答方策への影響を反例で示せ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "tests/test_release_study.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "L08",
+      "category_code": "L",
+      "category": "AIAの背景情報と包含効果",
+      "mode": "理論と計画レビュー",
+      "title": "複数sourceのAIA",
+      "request": "source数、unique情報量、fit回数、背景重複を統制して複数公開物を使う攻撃案を考えよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "tests/test_release_study.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "L09",
+      "category_code": "L",
+      "category": "AIAの背景情報と包含効果",
+      "mode": "理論と計画レビュー",
+      "title": "可視queryと秘密の境界",
+      "request": "既知属性の組合せを変えたAIAで、情報追加と攻撃器改善を区別する実験を作れ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "tests/test_release_study.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "L10",
+      "category_code": "L",
+      "category": "AIAの背景情報と包含効果",
+      "mode": "理論と計画レビュー",
+      "title": "AIA探索器への接続",
+      "request": "target、known列、背景基準、目的方向、包含対応をBOへ接続する設計案と監査項目を作れ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "tests/test_release_study.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "M01",
+      "category_code": "M",
+      "category": "group単位の所属と属性評価",
+      "mode": "コードと評価契約レビュー",
+      "title": "groupの三つの単位",
+      "request": "split_unit、membership_unit、score_aggregation_unitを分け、人物・世帯・施設ごとの意味と必要なschemaを整理せよ。",
+      "sources": [
+        "src/shadow_zoo/groups.py",
+        "src/shadow_zoo/contracts.py",
+        "tests/test_groups.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "M02",
+      "category_code": "M",
+      "category": "group単位の所属と属性評価",
+      "mode": "コードと評価契約レビュー",
+      "title": "可変行数の所属推論",
+      "request": "groupごとの行数が違うとき、max・mean・sumによるscore集約が所属と行数のsignalをどう混ぜるか反例を作れ。",
+      "sources": [
+        "src/shadow_zoo/groups.py",
+        "src/shadow_zoo/contracts.py",
+        "tests/test_groups.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "M03",
+      "category_code": "M",
+      "category": "group単位の所属と属性評価",
+      "mode": "コードと評価契約レビュー",
+      "title": "groupの分割境界",
+      "request": "同じ人物や世帯がsource roleを横断する経路を静的に追い、ID欠損・衝突・別名による検出限界を示せ。",
+      "sources": [
+        "src/shadow_zoo/groups.py",
+        "src/shadow_zoo/contracts.py",
+        "tests/test_groups.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "M04",
+      "category_code": "M",
+      "category": "group単位の所属と属性評価",
+      "mode": "コードと評価契約レビュー",
+      "title": "group属性の整合",
+      "request": "同一group内でtargetが一致しない場合に、人物AIAと行AIAをどう定義するか、現在の検証と比較せよ。",
+      "sources": [
+        "src/shadow_zoo/groups.py",
+        "src/shadow_zoo/contracts.py",
+        "tests/test_groups.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "M05",
+      "category_code": "M",
+      "category": "group単位の所属と属性評価",
+      "mode": "コードと評価契約レビュー",
+      "title": "希少groupの規則",
+      "request": "any・all等のgroup rare判定と行数の関係を検討し、希少群比較の推定対象と支持人数を定義せよ。",
+      "sources": [
+        "src/shadow_zoo/groups.py",
+        "src/shadow_zoo/contracts.py",
+        "tests/test_groups.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "M06",
+      "category_code": "M",
+      "category": "group単位の所属と属性評価",
+      "mode": "コードと評価契約レビュー",
+      "title": "group単位の校正",
+      "request": "行scoreからgroup scoreを作る順序と閾値校正の単位を照合し、FPRの分母を取り違える反例を作れ。",
+      "sources": [
+        "src/shadow_zoo/groups.py",
+        "src/shadow_zoo/contracts.py",
+        "tests/test_groups.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "M07",
+      "category_code": "M",
+      "category": "group単位の所属と属性評価",
+      "mode": "コードと評価契約レビュー",
+      "title": "複数行queryの可視性",
+      "request": "group IDや行の対応が攻撃者に見える条件と見えない条件で、Zooが提供すべきgameを分けよ。",
+      "sources": [
+        "src/shadow_zoo/groups.py",
+        "src/shadow_zoo/contracts.py",
+        "tests/test_groups.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "M08",
+      "category_code": "M",
+      "category": "group単位の所属と属性評価",
+      "mode": "コードと評価契約レビュー",
+      "title": "groupの包含対応",
+      "request": "人物の全行を含む公開物と除く公開物を対応させるAIA研究案を作り、単一行置換との差を示せ。",
+      "sources": [
+        "src/shadow_zoo/groups.py",
+        "src/shadow_zoo/contracts.py",
+        "tests/test_groups.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "M09",
+      "category_code": "M",
+      "category": "group単位の所属と属性評価",
+      "mode": "コードと評価契約レビュー",
+      "title": "cluster区間の仕様",
+      "request": "人物・世帯・施設が入れ子の場合の区間推定とbootstrap単位を、設定可能な契約として提案せよ。",
+      "sources": [
+        "src/shadow_zoo/groups.py",
+        "src/shadow_zoo/contracts.py",
+        "tests/test_groups.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "M10",
+      "category_code": "M",
+      "category": "group単位の所属と属性評価",
+      "mode": "コードと評価契約レビュー",
+      "title": "group評価の反例集",
+      "request": "同じ行集合でもgroup割当を変えると結論が変わる例を作り、Zooの意味のある回帰検査を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/groups.py",
+        "src/shadow_zoo/contracts.py",
+        "tests/test_groups.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "N01",
+      "category_code": "N",
+      "category": "ノイズ処理と非単調性の研究",
+      "mode": "機構レビュー",
+      "title": "非単調性の機構",
+      "request": "ノイズ増加で攻撃性能が上がる説明を、尺度、最近傍切替、密度、校正、選抜へ分けて考えよ。",
+      "sources": [
+        "src/shadow_zoo/tabular.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "N02",
+      "category_code": "N",
+      "category": "ノイズ処理と非単調性の研究",
+      "mode": "機構レビュー",
+      "title": "MIAからAIAへの外挿",
+      "request": "MIAで非単調性が観測されたと仮定したとき、AIAへ同じ機構を外挿できる条件と、別に確認すべき条件を示せ。",
+      "sources": [
+        "src/shadow_zoo/tabular.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "N03",
+      "category_code": "N",
+      "category": "ノイズ処理と非単調性の研究",
+      "mode": "機構レビュー",
+      "title": "最近傍切替の理論",
+      "request": "ノイズ強度を連続に変えたときの最近傍境界と回答の不連続性を簡単な例で導出せよ。",
+      "sources": [
+        "src/shadow_zoo/tabular.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "N04",
+      "category_code": "N",
+      "category": "ノイズ処理と非単調性の研究",
+      "mode": "機構レビュー",
+      "title": "共有素材の実験",
+      "request": "同じノイズ素材を拡大する設計と独立ノイズを引く設計で、推定する効果がどう違うか整理せよ。",
+      "sources": [
+        "src/shadow_zoo/tabular.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "N05",
+      "category_code": "N",
+      "category": "ノイズ処理と非単調性の研究",
+      "mode": "機構レビュー",
+      "title": "rank変換の意味",
+      "request": "rank変換前後の尺度、同点、背景依存がGaussianノイズとの比較へ与える影響を検討し、Zooへ追加する場合の契約を作れ。",
+      "sources": [
+        "src/shadow_zoo/tabular.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "N06",
+      "category_code": "N",
+      "category": "ノイズ処理と非単調性の研究",
+      "mode": "機構レビュー",
+      "title": "自己行保持と復元",
+      "request": "希少行保持、clip、復元、丸めが非単調性の説明へ与える寄与を介入案にせよ。",
+      "sources": [
+        "src/shadow_zoo/tabular.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "N07",
+      "category_code": "N",
+      "category": "ノイズ処理と非単調性の研究",
+      "mode": "機構レビュー",
+      "title": "事後発火帯の扱い",
+      "request": "細密化や最高帯域を事後選択する診断と、実行可能な選択器の性能評価を分けて設計せよ。",
+      "sources": [
+        "src/shadow_zoo/tabular.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "N08",
+      "category_code": "N",
+      "category": "ノイズ処理と非単調性の研究",
+      "mode": "機構レビュー",
+      "title": "人物単位の感度",
+      "request": "平均値が隠す人物の入替・命中窓の境界通過を報告する統計量と図を提案せよ。",
+      "sources": [
+        "src/shadow_zoo/tabular.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "N09",
+      "category_code": "N",
+      "category": "ノイズ処理と非単調性の研究",
+      "mode": "機構レビュー",
+      "title": "反例からの理論化",
+      "request": "非単調性が出る玩具分布と出ない玩具分布を構成し、必要条件と十分条件の候補を整理せよ。",
+      "sources": [
+        "src/shadow_zoo/tabular.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "N10",
+      "category_code": "N",
+      "category": "ノイズ処理と非単調性の研究",
+      "mode": "機構レビュー",
+      "title": "非単調性の研究構想",
+      "request": "ノイズ強度と攻撃力の非単調性について、Zooで実施できる理論・control・確認実験の研究構想を展開せよ。",
+      "sources": [
+        "src/shadow_zoo/tabular.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "O01",
+      "category_code": "O",
+      "category": "公開処理と生成器の研究拡張",
+      "mode": "発散的計画",
+      "title": "controlと学習生成器",
+      "request": "identityやbootstrap controlとtrained synthesizerを比較する際、fit・sample・情報予算の契約を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "O02",
+      "category_code": "O",
+      "category": "公開処理と生成器の研究拡張",
+      "mode": "発散的計画",
+      "title": "donor由来の漏洩",
+      "request": "数値copulaとカテゴリdonorの組合せが保持する情報を分解し、追加対照を考えよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "O03",
+      "category_code": "O",
+      "category": "公開処理と生成器の研究拡張",
+      "mode": "発散的計画",
+      "title": "列シャッフルの機構",
+      "request": "カテゴリ列をシャッフルして数値の行情報を保持するcontrolに対し、各攻撃が成功・失敗する条件を仮説として整理せよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "O04",
+      "category_code": "O",
+      "category": "公開処理と生成器の研究拡張",
+      "mode": "発散的計画",
+      "title": "生成件数と学習人数",
+      "request": "公開行数と学習行数を独立に変え、sampling効果と学習記憶を分ける評価を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "O05",
+      "category_code": "O",
+      "category": "公開処理と生成器の研究拡張",
+      "mode": "発散的計画",
+      "title": "fitとsampleの乱数",
+      "request": "独立refitと同じfitの再samplingで分散成分を分け、必要なseed契約を示せ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "O06",
+      "category_code": "O",
+      "category": "公開処理と生成器の研究拡張",
+      "mode": "発散的計画",
+      "title": "学習生成器の追加調査",
+      "request": "表データ生成器の追加候補について、原論文・原実装・学習入力・依存・出力制約を調査する票を作れ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "O07",
+      "category_code": "O",
+      "category": "公開処理と生成器の研究拡張",
+      "mode": "発散的計画",
+      "title": "制約付き合成",
+      "request": "臨床整合、カテゴリ依存、時刻順序を保つ生成器案を発散し、utilityと漏洩の両方の仮説を示せ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "O08",
+      "category_code": "O",
+      "category": "公開処理と生成器の研究拡張",
+      "mode": "発散的計画",
+      "title": "希少群の生成品質",
+      "request": "希少群のcoverage、memorization、欠落、utilityを同時に測る評価案を作れ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "O09",
+      "category_code": "O",
+      "category": "公開処理と生成器の研究拡張",
+      "mode": "発散的計画",
+      "title": "分布保存と個票保存",
+      "request": "周辺分布、相関、局所密度、自己行一致の保持を別軸で動かすcontrol群を考えよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "O10",
+      "category_code": "O",
+      "category": "公開処理と生成器の研究拡張",
+      "mode": "発散的計画",
+      "title": "生成器lifecycle監査",
+      "request": "trained state、schema、学習入力hash、fit seed、sample seed、再開を監査する契約を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/tabular.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "P01",
+      "category_code": "P",
+      "category": "DPと経験的プライバシー評価",
+      "mode": "一次資料調査",
+      "title": "DP保証と攻撃評価",
+      "request": "DPの隣接関係・privacy unitと経験的MIAを結ぶための仮定を一次資料で整理せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "P02",
+      "category_code": "P",
+      "category": "DPと経験的プライバシー評価",
+      "mode": "一次資料調査",
+      "title": "攻撃からの下界",
+      "request": "経験的な攻撃成功からprivacy parameterの下界を述べる際の検定、区間、適応条件を調査せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": true
+    },
+    {
+      "id": "P03",
+      "category_code": "P",
+      "category": "DPと経験的プライバシー評価",
+      "mode": "一次資料調査",
+      "title": "学習とsamplingの会計",
+      "request": "一度のDP fitから複数公開物を出す場合と再fitを繰り返す場合の会計を一次資料で比較せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "P04",
+      "category_code": "P",
+      "category": "DPと経験的プライバシー評価",
+      "mode": "一次資料調査",
+      "title": "前処理の保証",
+      "request": "データ依存のscale、カテゴリ辞書、clip閾値、希少群選択が保証へ入る条件を調査せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "P05",
+      "category_code": "P",
+      "category": "DPと経験的プライバシー評価",
+      "mode": "一次資料調査",
+      "title": "人物単位DP",
+      "request": "複数行を持つ人物や世帯に対するDPとrow-level評価の対応と不対応を整理せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "P06",
+      "category_code": "P",
+      "category": "DPと経験的プライバシー評価",
+      "mode": "一次資料調査",
+      "title": "非DP controlの表記",
+      "request": "jitter、rounding、bootstrapにDP保証を付けず、経験的結果を正確に説明する論文表記案を作れ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "P07",
+      "category_code": "P",
+      "category": "DPと経験的プライバシー評価",
+      "mode": "一次資料調査",
+      "title": "DP生成器の接続調査",
+      "request": "追加候補の原実装から、privacy accountant、乱数、隣接関係、依存、監査項目を確認せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "P08",
+      "category_code": "P",
+      "category": "DPと経験的プライバシー評価",
+      "mode": "一次資料調査",
+      "title": "utilityを揃えた比較",
+      "request": "epsilonが異なる生成器をutility条件付きで比較する研究案と、保証の比較限界を示せ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "P09",
+      "category_code": "P",
+      "category": "DPと経験的プライバシー評価",
+      "mode": "一次資料調査",
+      "title": "反復監査の適応性",
+      "request": "同じ秘密データへ繰り返し攻撃やparameter探索を行う場合、保証と経験的推論を区別して調査せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "P10",
+      "category_code": "P",
+      "category": "DPと経験的プライバシー評価",
+      "mode": "一次資料調査",
+      "title": "攻撃失敗の解釈",
+      "request": "攻撃がchance水準でも安全性を結論できない理由を、検出力と攻撃surfaceの具体例で説明せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "Q01",
+      "category_code": "Q",
+      "category": "データセットの品質と外的妥当性",
+      "mode": "資料調査と計画",
+      "title": "CSV readerの型契約",
+      "request": "CSV列型、NA値、encoding、重複列名、target型をdataset schemaへ結び付ける経路を静的に点検せよ。",
+      "sources": [
+        "src/shadow_zoo/datasets.py",
+        "tests/test_attribute_datasets.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Q02",
+      "category_code": "Q",
+      "category": "データセットの品質と外的妥当性",
+      "mode": "資料調査と計画",
+      "title": "Adult loaderの意味",
+      "request": "Adultの公式分割、正規化、カテゴリ、重複とIDをloaderがどう扱うか確認し、利用者が誤解しやすい点を示せ。",
+      "sources": [
+        "src/shadow_zoo/datasets.py",
+        "tests/test_attribute_datasets.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Q03",
+      "category_code": "Q",
+      "category": "データセットの品質と外的妥当性",
+      "mode": "資料調査と計画",
+      "title": "synthetic worldの多様性",
+      "request": "合成worldが変える母集団lawとseed反復を区別し、依存・欠損・希少性を追加する研究案を考えよ。",
+      "sources": [
+        "src/shadow_zoo/datasets.py",
+        "tests/test_attribute_datasets.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Q04",
+      "category_code": "Q",
+      "category": "データセットの品質と外的妥当性",
+      "mode": "資料調査と計画",
+      "title": "複数sourceの整合",
+      "request": "train、test、backgroundを別CSVから読むloaderで、schema、ID、重複、属性意味の整合検証を追え。",
+      "sources": [
+        "src/shadow_zoo/datasets.py",
+        "tests/test_attribute_datasets.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "Q05",
+      "category_code": "Q",
+      "category": "データセットの品質と外的妥当性",
+      "mode": "資料調査と計画",
+      "title": "Heart Failureのtask定義",
+      "request": "臨床データloaderのtarget、既知列、時刻、event、予測時点を点検し、AIAと下流予測のgameを区別せよ。",
+      "sources": [
+        "src/shadow_zoo/datasets.py",
+        "tests/test_attribute_datasets.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Q06",
+      "category_code": "Q",
+      "category": "データセットの品質と外的妥当性",
+      "mode": "資料調査と計画",
+      "title": "新しい外部corpus",
+      "request": "Zooの一般CSVとgroup・clinical契約へ接続するデータ候補を、一次配布元、schema、利用条件、想定taskから調査せよ。",
+      "sources": [
+        "src/shadow_zoo/datasets.py",
+        "tests/test_attribute_datasets.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "Q07",
+      "category_code": "Q",
+      "category": "データセットの品質と外的妥当性",
+      "mode": "資料調査と計画",
+      "title": "重複除去の推定対象",
+      "request": "正規化後の重複除去が分割、背景、所属gameをどう変えるか、datasetsの実装と反例で検討せよ。",
+      "sources": [
+        "src/shadow_zoo/datasets.py",
+        "tests/test_attribute_datasets.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Q08",
+      "category_code": "Q",
+      "category": "データセットの品質と外的妥当性",
+      "mode": "資料調査と計画",
+      "title": "取得版と変換の来歴",
+      "request": "原配布版、取得時点、hash、変換、利用条件を利用者指定datasetへ結び付けるmetadata仕様を作れ。",
+      "sources": [
+        "src/shadow_zoo/datasets.py",
+        "tests/test_attribute_datasets.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Q09",
+      "category_code": "Q",
+      "category": "データセットの品質と外的妥当性",
+      "mode": "資料調査と計画",
+      "title": "group IDなしの評価",
+      "request": "人物・世帯・施設のIDがないCSVで、row-level評価から言える範囲と利用者へ求める宣言を整理せよ。",
+      "sources": [
+        "src/shadow_zoo/datasets.py",
+        "tests/test_attribute_datasets.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Q10",
+      "category_code": "Q",
+      "category": "データセットの品質と外的妥当性",
+      "mode": "資料調査と計画",
+      "title": "規模拡張の評価設計",
+      "request": "Zooのdataset人数・次元・カテゴリ数・group行数を動かし、統計精度と実行費用を別々に評価する計画を作れ。",
+      "sources": [
+        "src/shadow_zoo/datasets.py",
+        "tests/test_attribute_datasets.py",
+        "docs/extending.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "R01",
+      "category_code": "R",
+      "category": "Shadowと未知条件への転移",
+      "mode": "計画妥当性レビュー",
+      "title": "未知familyの定義",
+      "request": "生成器family、実装、parameter、学習人数、母集団のどれを未知にするか分け、転移軸を定義せよ。",
+      "sources": [
+        "src/shadow_zoo/generalization.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "R02",
+      "category_code": "R",
+      "category": "Shadowと未知条件への転移",
+      "mode": "計画妥当性レビュー",
+      "title": "Shadow worldの多様性",
+      "request": "母集団law、相関、欠損、希少性、生成器を変えるworld設計と、その多様性の測定を考えよ。",
+      "sources": [
+        "src/shadow_zoo/generalization.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "R03",
+      "category_code": "R",
+      "category": "Shadowと未知条件への転移",
+      "mode": "計画妥当性レビュー",
+      "title": "公開情報の追加価値",
+      "request": "公開情報を使うShadow学習を将来追加する案について、情報なしとの公平な比較、取得時点、可視性、確認条件を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/generalization.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "R04",
+      "category_code": "R",
+      "category": "Shadowと未知条件への転移",
+      "mode": "計画妥当性レビュー",
+      "title": "情報取得と攻撃入力",
+      "request": "研究仮説に使う論文知識、対象公開情報、攻撃queryの権限を分けた可視性表を作れ。",
+      "sources": [
+        "src/shadow_zoo/generalization.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "R05",
+      "category_code": "R",
+      "category": "Shadowと未知条件への転移",
+      "mode": "計画妥当性レビュー",
+      "title": "routerの学習と確認",
+      "request": "selectorやrouterの学習labelと対象familyの確認truthが混ざる経路を列挙し、分割契約を作れ。",
+      "sources": [
+        "src/shadow_zoo/generalization.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "R06",
+      "category_code": "R",
+      "category": "Shadowと未知条件への転移",
+      "mode": "計画妥当性レビュー",
+      "title": "事後oracleとの差",
+      "request": "oracle最大値、開発で選んだ方式、固定方式、直接攻撃の比較が意味するものを整理せよ。",
+      "sources": [
+        "src/shadow_zoo/generalization.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "R07",
+      "category_code": "R",
+      "category": "Shadowと未知条件への転移",
+      "mode": "計画妥当性レビュー",
+      "title": "転移失敗の識別",
+      "request": "母集団shift、生成器shift、前処理shift、閾値shiftを分ける段階的な診断案を作れ。",
+      "sources": [
+        "src/shadow_zoo/generalization.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "R08",
+      "category_code": "R",
+      "category": "Shadowと未知条件への転移",
+      "mode": "計画妥当性レビュー",
+      "title": "少量の対象適応",
+      "request": "可視backgroundだけで対象へ適応する案と、対象labelを必要とする案を区別して設計せよ。",
+      "sources": [
+        "src/shadow_zoo/generalization.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "R09",
+      "category_code": "R",
+      "category": "Shadowと未知条件への転移",
+      "mode": "計画妥当性レビュー",
+      "title": "Shadow数と情報量",
+      "request": "world数、生成物数、unique学習行数、fit回数を揃える比較条件を整理せよ。",
+      "sources": [
+        "src/shadow_zoo/generalization.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "R10",
+      "category_code": "R",
+      "category": "Shadowと未知条件への転移",
+      "mode": "計画妥当性レビュー",
+      "title": "転移主張への反証",
+      "request": "既知corpusや同一法の新drawで良い結果が出ても未知worldへの転移を示さない反例を作れ。",
+      "sources": [
+        "src/shadow_zoo/generalization.py",
+        "src/shadow_zoo/learning.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "S01",
+      "category_code": "S",
+      "category": "Utilityと防御の評価",
+      "mode": "発散的計画",
+      "title": "utilityの定義拡張",
+      "request": "現在の同じ属性予測以外に、分類、回帰、依存構造、分布、臨床用途のutilityを分けて提案せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "docs/generalization.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "S02",
+      "category_code": "S",
+      "category": "Utilityと防御の評価",
+      "mode": "発散的計画",
+      "title": "privacy utilityの推定対象",
+      "request": "同じ公開物に対する攻撃比較と、生成器のprivacy utility比較で固定すべきものを整理せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "docs/generalization.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "S03",
+      "category_code": "S",
+      "category": "Utilityと防御の評価",
+      "mode": "発散的計画",
+      "title": "下流taskの分割",
+      "request": "合成データで学習し独立実データで評価する場合のtrain、validation、testとtarget漏れを設計せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "docs/generalization.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "S04",
+      "category_code": "S",
+      "category": "Utilityと防御の評価",
+      "mode": "発散的計画",
+      "title": "utilityを揃える方法",
+      "request": "utilityを条件に公開処理を比較する方法と、事後選択・不確実性が生む問題を検討せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "docs/generalization.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "S05",
+      "category_code": "S",
+      "category": "Utilityと防御の評価",
+      "mode": "発散的計画",
+      "title": "希少群の損失",
+      "request": "平均utilityの維持と希少群の悪化を同時に示す指標と可視化を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "docs/generalization.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "S06",
+      "category_code": "S",
+      "category": "Utilityと防御の評価",
+      "mode": "発散的計画",
+      "title": "防御側の目的関数",
+      "request": "攻撃器の失敗を防御改善と誤認しないminimax、複数攻撃、外部確認の研究案を作れ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "docs/generalization.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "S07",
+      "category_code": "S",
+      "category": "Utilityと防御の評価",
+      "mode": "発散的計画",
+      "title": "防御と背景依存",
+      "request": "背景の予測力が高い秘密に対し、公開物の追加情報を減らす目標の意味と限界を検討せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "docs/generalization.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "S08",
+      "category_code": "S",
+      "category": "Utilityと防御の評価",
+      "mode": "発散的計画",
+      "title": "再識別以外のリスク",
+      "request": "所属、属性、singling out、linkabilityを同じ防御上で比べる際のgameの違いを整理せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "docs/generalization.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "S09",
+      "category_code": "S",
+      "category": "Utilityと防御の評価",
+      "mode": "発散的計画",
+      "title": "複数公開の防御評価",
+      "request": "再sampling、再fit、継続公開のutilityと累積リスクを比較する設計を作れ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "docs/generalization.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "S10",
+      "category_code": "S",
+      "category": "Utilityと防御の評価",
+      "mode": "発散的計画",
+      "title": "防御の負結果の論文化",
+      "request": "utilityを保っても攻撃が強い、攻撃が弱くてもutilityが失われる条件を研究質問へ整理せよ。",
+      "sources": [
+        "src/shadow_zoo/release_study.py",
+        "docs/generalization.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "T01",
+      "category_code": "T",
+      "category": "再現性と評価者の信頼境界",
+      "mode": "コード静的レビュー",
+      "title": "hashが証明する範囲",
+      "request": "bytes同一性、作成者、独立性、完全性、正しさを分け、anchorの保持者ごとの保証を整理せよ。",
+      "sources": [
+        "src/shadow_zoo/artifacts.py",
+        "src/shadow_zoo/isolation.py",
+        "src/shadow_zoo/execution.py",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "T02",
+      "category_code": "T",
+      "category": "再現性と評価者の信頼境界",
+      "mode": "コード静的レビュー",
+      "title": "truthの到達経路",
+      "request": "通常process、worker、filesystem、環境変数、log、cacheから攻撃器へtruthが届く経路を検討せよ。",
+      "sources": [
+        "src/shadow_zoo/artifacts.py",
+        "src/shadow_zoo/isolation.py",
+        "src/shadow_zoo/execution.py",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "T03",
+      "category_code": "T",
+      "category": "再現性と評価者の信頼境界",
+      "mode": "コード静的レビュー",
+      "title": "隔離実行の限界",
+      "request": "bubblewrapのfilesystem、network、PID境界と、親runnerやloaderを信頼する範囲を整理せよ。",
+      "sources": [
+        "src/shadow_zoo/artifacts.py",
+        "src/shadow_zoo/isolation.py",
+        "src/shadow_zoo/execution.py",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "T04",
+      "category_code": "T",
+      "category": "再現性と評価者の信頼境界",
+      "mode": "コード静的レビュー",
+      "title": "source snapshotの閉包",
+      "request": "動的import、外部backend、依存wheel、設定、非Python資産が再現に必要となる条件を点検せよ。",
+      "sources": [
+        "src/shadow_zoo/artifacts.py",
+        "src/shadow_zoo/isolation.py",
+        "src/shadow_zoo/execution.py",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "T05",
+      "category_code": "T",
+      "category": "再現性と評価者の信頼境界",
+      "mode": "コード静的レビュー",
+      "title": "receipt再利用の安全性",
+      "request": "途中artifactやsource変更を古いreceiptで再利用する経路を追い、検証の十分性を吟味せよ。",
+      "sources": [
+        "src/shadow_zoo/artifacts.py",
+        "src/shadow_zoo/isolation.py",
+        "src/shadow_zoo/execution.py",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "T06",
+      "category_code": "T",
+      "category": "再現性と評価者の信頼境界",
+      "mode": "コード静的レビュー",
+      "title": "seedの分離",
+      "request": "partition、fit、sample、processing、query、optimizer seedの役割と、設定ラベル依存の混入を整理せよ。",
+      "sources": [
+        "src/shadow_zoo/artifacts.py",
+        "src/shadow_zoo/isolation.py",
+        "src/shadow_zoo/execution.py",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "T07",
+      "category_code": "T",
+      "category": "再現性と評価者の信頼境界",
+      "mode": "コード静的レビュー",
+      "title": "資源schedulerの静的監査",
+      "request": "RSS pilot、safety factor、可用メモリ監視、thread数、入れ子並列の検証経路を調べよ。",
+      "sources": [
+        "src/shadow_zoo/artifacts.py",
+        "src/shadow_zoo/isolation.py",
+        "src/shadow_zoo/execution.py",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "T08",
+      "category_code": "T",
+      "category": "再現性と評価者の信頼境界",
+      "mode": "コード静的レビュー",
+      "title": "科学的結果と実行状態",
+      "request": "wall time、worker数、再開時刻と、設定・予測・集計のimmutable性を両立する記録案を作れ。",
+      "sources": [
+        "src/shadow_zoo/artifacts.py",
+        "src/shadow_zoo/isolation.py",
+        "src/shadow_zoo/execution.py",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "T09",
+      "category_code": "T",
+      "category": "再現性と評価者の信頼境界",
+      "mode": "コード静的レビュー",
+      "title": "公開物の監査範囲",
+      "request": "release-auditが検出できるartifact、秘密、親repo依存と、検出できない条件を整理せよ。",
+      "sources": [
+        "src/shadow_zoo/artifacts.py",
+        "src/shadow_zoo/isolation.py",
+        "src/shadow_zoo/execution.py",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "T10",
+      "category_code": "T",
+      "category": "再現性と評価者の信頼境界",
+      "mode": "コード静的レビュー",
+      "title": "再現性の受入仕様",
+      "request": "コピーproject、wheel、親repositoryなしのimport、凍結sourceからの再開で、それぞれ検証する契約を具体化せよ。",
+      "sources": [
+        "src/shadow_zoo/artifacts.py",
+        "src/shadow_zoo/isolation.py",
+        "src/shadow_zoo/execution.py",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "U01",
+      "category_code": "U",
+      "category": "自動改善ループの将来設計",
+      "mode": "構想レビュー",
+      "title": "改善ループの状態モデル",
+      "request": "仮説、実装変更、source review、実験、解析、次仮説をつなぐ将来state machineを設計せよ。",
+      "sources": [
+        "README.md",
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "src/shadow_zoo/contextual.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "U02",
+      "category_code": "U",
+      "category": "自動改善ループの将来設計",
+      "mode": "構想レビュー",
+      "title": "Agentと評価者の分離",
+      "request": "任意コードを書けるAgentが確認truthやmetricへ適応できる経路を整理し、harnessの境界案を作れ。",
+      "sources": [
+        "README.md",
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "src/shadow_zoo/contextual.py"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "U03",
+      "category_code": "U",
+      "category": "自動改善ループの将来設計",
+      "mode": "構想レビュー",
+      "title": "変更案の比較単位",
+      "request": "特徴量、目的関数、アルゴリズム、構成変更を区別し、変更ごとの監査と証拠を設計せよ。",
+      "sources": [
+        "README.md",
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "src/shadow_zoo/contextual.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "U04",
+      "category_code": "U",
+      "category": "自動改善ループの将来設計",
+      "mode": "構想レビュー",
+      "title": "研究メモリの更新",
+      "request": "成功、失敗、未評価、仮説撤回、実装failureを混同しない知識記録のschema案を作れ。",
+      "sources": [
+        "README.md",
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "src/shadow_zoo/contextual.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "U05",
+      "category_code": "U",
+      "category": "自動改善ループの将来設計",
+      "mode": "構想レビュー",
+      "title": "開封履歴と新確認",
+      "request": "loopが確認結果を読んだ後に変更する場合、次の未開封episodeを割り当てる設計を示せ。",
+      "sources": [
+        "README.md",
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "src/shadow_zoo/contextual.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "U06",
+      "category_code": "U",
+      "category": "自動改善ループの将来設計",
+      "mode": "構想レビュー",
+      "title": "攻防の交互更新",
+      "request": "攻撃と防御が互いの固定相手へ過適応する問題を、league、保留相手、転移確認で検討せよ。",
+      "sources": [
+        "README.md",
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "src/shadow_zoo/contextual.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "U07",
+      "category_code": "U",
+      "category": "自動改善ループの将来設計",
+      "mode": "構想レビュー",
+      "title": "外部知識からの仮説",
+      "request": "論文、ニュース、背景知識を仮説へ変換するとき、出典・時点・可視入力を保つ将来工程を考えよ。",
+      "sources": [
+        "README.md",
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "src/shadow_zoo/contextual.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "U08",
+      "category_code": "U",
+      "category": "自動改善ループの将来設計",
+      "mode": "構想レビュー",
+      "title": "専用skillの要件",
+      "request": "将来skillに必要な入力、出力、失敗処理、監査、再開、ユーザー判断の項目を設計せよ。",
+      "sources": [
+        "README.md",
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "src/shadow_zoo/contextual.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "U09",
+      "category_code": "U",
+      "category": "自動改善ループの将来設計",
+      "mode": "構想レビュー",
+      "title": "loop自身の評価",
+      "request": "自動化が研究の発見率、再現性、費用、誤主張へ与える影響を比較する研究計画を作れ。",
+      "sources": [
+        "README.md",
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "src/shadow_zoo/contextual.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "U10",
+      "category_code": "U",
+      "category": "自動改善ループの将来設計",
+      "mode": "構想レビュー",
+      "title": "暴走と形骸化の検出",
+      "request": "scoreの取り違え、評価器への適応、同一案の反復、監査の自己承認を検出する設計を考えよ。",
+      "sources": [
+        "README.md",
+        "docs/bayesian_search.md",
+        "docs/cross_evaluation.md",
+        "src/shadow_zoo/contextual.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "V01",
+      "category_code": "V",
+      "category": "関連研究の一次資料調査",
+      "mode": "一次資料調査",
+      "title": "release MIAの系譜",
+      "request": "公開合成表データへのMIAを、脅威モデル、背景情報、生成器知識、低FPR評価で比較する文献表を作れ。",
+      "sources": [
+        "README.md",
+        "docs/methods.md",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "V02",
+      "category_code": "V",
+      "category": "関連研究の一次資料調査",
+      "mode": "一次資料調査",
+      "title": "DOMIASの照合",
+      "request": "原論文と原実装を確認し、密度モデル、標準化、分母、学習入力と現在のadaptationの差を表にせよ。",
+      "sources": [
+        "README.md",
+        "docs/methods.md",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "V03",
+      "category_code": "V",
+      "category": "関連研究の一次資料調査",
+      "mode": "一次資料調査",
+      "title": "Gen LRAの照合",
+      "request": "原論文の局所影響の定義、近傍、密度、追加操作、学習pipelineを確認し、接続との差を整理せよ。",
+      "sources": [
+        "README.md",
+        "docs/methods.md",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "V04",
+      "category_code": "V",
+      "category": "関連研究の一次資料調査",
+      "mode": "一次資料調査",
+      "title": "AIA評価の系譜",
+      "request": "合成データの属性推論を、背景予測力、control、対象包含、打切りの扱いから整理せよ。",
+      "sources": [
+        "README.md",
+        "docs/methods.md",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "V05",
+      "category_code": "V",
+      "category": "関連研究の一次資料調査",
+      "mode": "一次資料調査",
+      "title": "Anonymeterとの対比",
+      "request": "原論文と原実装からsingling out、linkability、inferenceのgameとcontrolを調べ、Zooとの対応を作れ。",
+      "sources": [
+        "README.md",
+        "docs/methods.md",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "V06",
+      "category_code": "V",
+      "category": "関連研究の一次資料調査",
+      "mode": "一次資料調査",
+      "title": "TAPASとの対比",
+      "request": "原論文と原実装からthreat model、shadow学習、attack feature、報告指標を調べ、移植可能性を整理せよ。",
+      "sources": [
+        "README.md",
+        "docs/methods.md",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "V07",
+      "category_code": "V",
+      "category": "関連研究の一次資料調査",
+      "mode": "一次資料調査",
+      "title": "低FPR MIAの文献",
+      "request": "model MIAとrelease MIAを区別し、校正、tail、分母、区間の知見を一次資料から整理せよ。",
+      "sources": [
+        "README.md",
+        "docs/methods.md",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "V08",
+      "category_code": "V",
+      "category": "関連研究の一次資料調査",
+      "mode": "一次資料調査",
+      "title": "合成データの監査基盤",
+      "request": "SDNist、SDGym等の公式資料と論文から、utility、privacy、provenanceの役割を比較せよ。",
+      "sources": [
+        "README.md",
+        "docs/methods.md",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "V09",
+      "category_code": "V",
+      "category": "関連研究の一次資料調査",
+      "mode": "一次資料調査",
+      "title": "Agentic実験の先行研究",
+      "request": "自動仮説生成・コード変更・BO・確認評価を含む研究を調べ、評価者への適応を扱う設計を比較せよ。",
+      "sources": [
+        "README.md",
+        "docs/methods.md",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": true
+    },
+    {
+      "id": "V10",
+      "category_code": "V",
+      "category": "関連研究の一次資料調査",
+      "mode": "一次資料調査",
+      "title": "新規性の差分表",
+      "request": "現在の研究機構を先行研究の具体的な式・実験・監査機能へ対応させ、未確認点を含む差分表を作れ。",
+      "sources": [
+        "README.md",
+        "docs/methods.md",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": true
+    },
+    {
+      "id": "W01",
+      "category_code": "W",
+      "category": "Zooの論文化と基盤評価",
+      "mode": "原稿構想",
+      "title": "Zoo論文の中心主張案",
+      "request": "再現基盤、原著監査、包含AIA、転移評価、探索器という異なる軸から、Zooの論文構成案と必要な証拠を展開せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "W02",
+      "category_code": "W",
+      "category": "Zooの論文化と基盤評価",
+      "mode": "原稿構想",
+      "title": "査読者の強い反論",
+      "request": "脅威モデル、独立性、原著忠実性、baseline、統計、費用について、具体的な反論と必要な証拠を列挙せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "W03",
+      "category_code": "W",
+      "category": "Zooの論文化と基盤評価",
+      "mode": "原稿構想",
+      "title": "主張と実装の対応",
+      "request": "Zooの候補主張を実装機能、テスト、経験的性能評価、未実施の研究へ対応させ、必要な証拠を分けよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "W04",
+      "category_code": "W",
+      "category": "Zooの論文化と基盤評価",
+      "mode": "原稿構想",
+      "title": "機構を示す図",
+      "request": "平均AUC表に加えて、近傍切替、score分布、校正shift、包含効果を説明する図の設計を作れ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "W05",
+      "category_code": "W",
+      "category": "Zooの論文化と基盤評価",
+      "mode": "原稿構想",
+      "title": "結果表の設計",
+      "request": "macro平均、条件別差、低FPR、seed、分母、費用、負結果を読みやすく示す表を設計せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "W06",
+      "category_code": "W",
+      "category": "Zooの論文化と基盤評価",
+      "mode": "原稿構想",
+      "title": "基盤の有用性を測る",
+      "request": "基盤を実装した事実に加え、誤り検出、再現成功、追加方法の接続費用、研究判断への効果を評価する計画を作れ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "W07",
+      "category_code": "W",
+      "category": "Zooの論文化と基盤評価",
+      "mode": "原稿構想",
+      "title": "主張を弱める証拠",
+      "request": "基盤の保証不足、攻撃の負結果、校正不安定、転移失敗を想定し、論文主張と適用範囲へ反映する構成を考えよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "W08",
+      "category_code": "W",
+      "category": "Zooの論文化と基盤評価",
+      "mode": "原稿構想",
+      "title": "再現artifactの計画",
+      "request": "コード、設定、監査票、データ取得手順、hash、aggregateの公開単位と私有artifactの境界を整理せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "W09",
+      "category_code": "W",
+      "category": "Zooの論文化と基盤評価",
+      "mode": "原稿構想",
+      "title": "別の論文への展開",
+      "request": "同じ資産から生まれる方法論、実証、基盤の研究案を考え、証拠の重複と各貢献を整理せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "W10",
+      "category_code": "W",
+      "category": "Zooの論文化と基盤評価",
+      "mode": "原稿構想",
+      "title": "英文要旨と主張の校正",
+      "request": "異なる中心主張のabstract案を作り、未実施の評価を既成事実にしない表現へ整えよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/cross_evaluation.md",
+        "docs/publication.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "X01",
+      "category_code": "X",
+      "category": "前提を崩す発想と意思決定",
+      "mode": "発散的計画",
+      "title": "現計画の前提反転",
+      "request": "背景が代表的でない、生成器が未知、queryが選抜済み等の前提を反転し、新しい研究質問を発想せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "X02",
+      "category_code": "X",
+      "category": "前提を崩す発想と意思決定",
+      "mode": "発散的計画",
+      "title": "同じ観測の別解釈",
+      "request": "Zooで観測する攻撃性能差を説明する競合理論を作り、予測が食い違う観測と必要な追加記録を示せ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "X03",
+      "category_code": "X",
+      "category": "前提を崩す発想と意思決定",
+      "mode": "発散的計画",
+      "title": "意外な接続",
+      "request": "two sample testing、domain adaptation、causal inference、robust statisticsとの接点を具体的な式や実験へ落とせ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "X04",
+      "category_code": "X",
+      "category": "前提を崩す発想と意思決定",
+      "mode": "発散的計画",
+      "title": "価値のある負結果",
+      "request": "安全性の証明にせず、攻撃が失敗する条件や評価法の破綻を研究成果へする構想を展開せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "X05",
+      "category_code": "X",
+      "category": "前提を崩す発想と意思決定",
+      "mode": "発散的計画",
+      "title": "研究ポートフォリオ",
+      "request": "理論、静的監査、実証、データ拡張、基盤を並行に進める作業案と相互依存を可視化せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "X06",
+      "category_code": "X",
+      "category": "前提を崩す発想と意思決定",
+      "mode": "発散的計画",
+      "title": "次の観測の情報価値",
+      "request": "研究仮説の間で予測が異なる観測を挙げ、各観測がどの判断を更新するか整理せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "X07",
+      "category_code": "X",
+      "category": "前提を崩す発想と意思決定",
+      "mode": "発散的計画",
+      "title": "玩具問題からの発見",
+      "request": "解析可能な一次元・離散・混合分布で、包含、属性、校正、jitterを研究する課題を発想せよ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "X08",
+      "category_code": "X",
+      "category": "前提を崩す発想と意思決定",
+      "mode": "発散的計画",
+      "title": "一般性の反例集",
+      "request": "一つのcorpusや方式で成功した主張が破れる反例を体系化し、評価catalogの追加案を作れ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "X09",
+      "category_code": "X",
+      "category": "前提を崩す発想と意思決定",
+      "mode": "発散的計画",
+      "title": "Zooの長期研究構想",
+      "request": "Zooを基盤に半年程度で進める理論、攻撃、防御、監査、基盤評価の研究を複数構想し、問いと成果物を示せ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "X10",
+      "category_code": "X",
+      "category": "前提を崩す発想と意思決定",
+      "mode": "発散的計画",
+      "title": "全候補の二次レビュー",
+      "request": "このタスク一覧を別途入力として、重複、抜けた研究軸、曖昧な完了条件を点検し追加候補を作れ。",
+      "sources": [
+        "README.md",
+        "docs/generalization.md",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Y01",
+      "category_code": "Y",
+      "category": "CLIと設定の使いやすさ",
+      "mode": "コード静的レビュー",
+      "title": "command間の一貫性",
+      "request": "run、matrix、generalize、release-study、bayes-search、cross-evaluateのoption・停止段階・再開の意味を比較せよ。",
+      "sources": [
+        "src/shadow_zoo/__main__.py",
+        "docs/extending.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "Y02",
+      "category_code": "Y",
+      "category": "CLIと設定の使いやすさ",
+      "mode": "コード静的レビュー",
+      "title": "誤った設定の診断",
+      "request": "未知key、型違い、不足parameter、無効pathで、利用者が原因と修正方法を理解できるか検討せよ。",
+      "sources": [
+        "src/shadow_zoo/__main__.py",
+        "docs/extending.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Y03",
+      "category_code": "Y",
+      "category": "CLIと設定の使いやすさ",
+      "mode": "コード静的レビュー",
+      "title": "設定schemaの版管理",
+      "request": "各workflowのschema_versionと互換性を整理し、設定を移行する際の仕様案を作れ。",
+      "sources": [
+        "src/shadow_zoo/__main__.py",
+        "docs/extending.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Y04",
+      "category_code": "Y",
+      "category": "CLIと設定の使いやすさ",
+      "mode": "コード静的レビュー",
+      "title": "生成と攻撃の選び方",
+      "request": "method定義、設定、出力ラベルを初めての利用者が選ぶ工程を追い、誤用しやすい箇所を示せ。",
+      "sources": [
+        "src/shadow_zoo/__main__.py",
+        "docs/extending.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Y05",
+      "category_code": "Y",
+      "category": "CLIと設定の使いやすさ",
+      "mode": "コード静的レビュー",
+      "title": "停止段階の可視化",
+      "request": "until指定で何が生成され何が未開封か、利用者が理解できる状態表示の案を作れ。",
+      "sources": [
+        "src/shadow_zoo/__main__.py",
+        "docs/extending.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Y06",
+      "category_code": "Y",
+      "category": "CLIと設定の使いやすさ",
+      "mode": "コード静的レビュー",
+      "title": "runの比較導線",
+      "request": "異なるrunの設定・監査・予測・metricを比較するとき、必要な情報と読み取り専用command案を考えよ。",
+      "sources": [
+        "src/shadow_zoo/__main__.py",
+        "docs/extending.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Y07",
+      "category_code": "Y",
+      "category": "CLIと設定の使いやすさ",
+      "mode": "コード静的レビュー",
+      "title": "pathと再現可能性",
+      "request": "相対path、実行directory、移動した入力、別machineでの設定再利用の契約を吟味せよ。",
+      "sources": [
+        "src/shadow_zoo/__main__.py",
+        "docs/extending.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Y08",
+      "category_code": "Y",
+      "category": "CLIと設定の使いやすさ",
+      "mode": "コード静的レビュー",
+      "title": "例の研究的誤用",
+      "request": "合成fixtureの成功を性能benchmarkや安全性保証と誤解する経路を整理し、説明と例を改善する案を出せ。",
+      "sources": [
+        "src/shadow_zoo/__main__.py",
+        "docs/extending.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Y09",
+      "category_code": "Y",
+      "category": "CLIと設定の使いやすさ",
+      "mode": "コード静的レビュー",
+      "title": "初回利用の手順",
+      "request": "独立packageの取得からdataset準備、監査、実行、結果解釈までのtutorial構成案を作れ。",
+      "sources": [
+        "src/shadow_zoo/__main__.py",
+        "docs/extending.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Y10",
+      "category_code": "Y",
+      "category": "CLIと設定の使いやすさ",
+      "mode": "コード静的レビュー",
+      "title": "API利用とCLI利用",
+      "request": "Python API利用者とCLI利用者で検証・監査・再開の保証が異なる経路を調べよ。",
+      "sources": [
+        "src/shadow_zoo/__main__.py",
+        "docs/extending.md",
+        "README.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Z01",
+      "category_code": "Z",
+      "category": "指標と報告の意味",
+      "mode": "数式とコード照合",
+      "title": "AIA指標の実装",
+      "request": "数値・カテゴリAIAの予測検証とmetricを追い、定義、欠損、shape、classの扱いを照合せよ。",
+      "sources": [
+        "src/shadow_zoo/attribute_evaluation.py",
+        "src/shadow_zoo/attribute.py",
+        "src/shadow_zoo/groups.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Z02",
+      "category_code": "Z",
+      "category": "指標と報告の意味",
+      "mode": "数式とコード照合",
+      "title": "所属推論の分母",
+      "request": "episode、release、group、seedでTPとFPを集約する際の分母と重みの仕様を整理せよ。",
+      "sources": [
+        "src/shadow_zoo/attribute_evaluation.py",
+        "src/shadow_zoo/attribute.py",
+        "src/shadow_zoo/groups.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Z03",
+      "category_code": "Z",
+      "category": "指標と報告の意味",
+      "mode": "数式とコード照合",
+      "title": "metric名の曖昧さ",
+      "request": "同じaccuracy、utility、gainという語が別の推定対象を指す経路を探し、命名を提案せよ。",
+      "sources": [
+        "src/shadow_zoo/attribute_evaluation.py",
+        "src/shadow_zoo/attribute.py",
+        "src/shadow_zoo/groups.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Z04",
+      "category_code": "Z",
+      "category": "指標と報告の意味",
+      "mode": "数式とコード照合",
+      "title": "不均衡classへの対応",
+      "request": "macro、micro、balanced accuracy、log lossをAIAへ追加する案と必要な確率出力契約を示せ。",
+      "sources": [
+        "src/shadow_zoo/attribute_evaluation.py",
+        "src/shadow_zoo/attribute.py",
+        "src/shadow_zoo/groups.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Z05",
+      "category_code": "Z",
+      "category": "指標と報告の意味",
+      "mode": "数式とコード照合",
+      "title": "native scoreの保持",
+      "request": "rankや標準化で失う情報を整理し、raw score、方向、変換履歴を報告する仕様を作れ。",
+      "sources": [
+        "src/shadow_zoo/attribute_evaluation.py",
+        "src/shadow_zoo/attribute.py",
+        "src/shadow_zoo/groups.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Z06",
+      "category_code": "Z",
+      "category": "指標と報告の意味",
+      "mode": "数式とコード照合",
+      "title": "差分の符号規則",
+      "request": "誤差減少と精度増加をgainとして扱う場合の符号、baseline、目的方向を全workflowで統一する案を作れ。",
+      "sources": [
+        "src/shadow_zoo/attribute_evaluation.py",
+        "src/shadow_zoo/attribute.py",
+        "src/shadow_zoo/groups.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Z07",
+      "category_code": "Z",
+      "category": "指標と報告の意味",
+      "mode": "数式とコード照合",
+      "title": "区間の解釈",
+      "request": "release条件付き区間と人口を反復する区間が答える問いの違いを、利用者向けの報告例で示せ。",
+      "sources": [
+        "src/shadow_zoo/attribute_evaluation.py",
+        "src/shadow_zoo/attribute.py",
+        "src/shadow_zoo/groups.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Z08",
+      "category_code": "Z",
+      "category": "指標と報告の意味",
+      "mode": "数式とコード照合",
+      "title": "失敗値と欠測値",
+      "request": "未計算、適用不能、実装failure、支持不足を0やNaNへ潰さず報告するschemaを設計せよ。",
+      "sources": [
+        "src/shadow_zoo/attribute_evaluation.py",
+        "src/shadow_zoo/attribute.py",
+        "src/shadow_zoo/groups.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Z09",
+      "category_code": "Z",
+      "category": "指標と報告の意味",
+      "mode": "数式とコード照合",
+      "title": "plotでの誤解予防",
+      "request": "AUC heatmap、FPR曲線、Pareto図、包含対応図を設計し、色や平均が隠す条件を示せ。",
+      "sources": [
+        "src/shadow_zoo/attribute_evaluation.py",
+        "src/shadow_zoo/attribute.py",
+        "src/shadow_zoo/groups.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "Z10",
+      "category_code": "Z",
+      "category": "指標と報告の意味",
+      "mode": "数式とコード照合",
+      "title": "研究報告のmachine schema",
+      "request": "結果を他の解析器へ渡すためのmetric定義、単位、分母、scope、来歴のschema案を作れ。",
+      "sources": [
+        "src/shadow_zoo/attribute_evaluation.py",
+        "src/shadow_zoo/attribute.py",
+        "src/shadow_zoo/groups.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "AA01",
+      "category_code": "AA",
+      "category": "モデル状態と来歴の契約",
+      "mode": "コード静的レビュー",
+      "title": "学習状態の識別",
+      "request": "ModelStateがmethod、schema、入力role、学習source、parameterをどう束縛するか静的に追え。",
+      "sources": [
+        "src/shadow_zoo/contextual.py",
+        "src/shadow_zoo/learning.py",
+        "tests/test_contextual.py",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AA02",
+      "category_code": "AA",
+      "category": "モデル状態と来歴の契約",
+      "mode": "コード静的レビュー",
+      "title": "fit predictの整合",
+      "request": "学習時と推論時で列、前処理、head、出力scaleが変わる場合の検出経路を調べよ。",
+      "sources": [
+        "src/shadow_zoo/contextual.py",
+        "src/shadow_zoo/learning.py",
+        "tests/test_contextual.py",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AA03",
+      "category_code": "AA",
+      "category": "モデル状態と来歴の契約",
+      "mode": "コード静的レビュー",
+      "title": "fit sampleの整合",
+      "request": "生成モデルのschema、学習集合、fit seed、sample seedと出力を結ぶ契約を吟味せよ。",
+      "sources": [
+        "src/shadow_zoo/contextual.py",
+        "src/shadow_zoo/learning.py",
+        "tests/test_contextual.py",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AA04",
+      "category_code": "AA",
+      "category": "モデル状態と来歴の契約",
+      "mode": "コード静的レビュー",
+      "title": "誤ったモデルの再利用",
+      "request": "別dataset、別target、別featureで学習したモデルを渡す反例と拒否条件を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/contextual.py",
+        "src/shadow_zoo/learning.py",
+        "tests/test_contextual.py",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "AA05",
+      "category_code": "AA",
+      "category": "モデル状態と来歴の契約",
+      "mode": "コード静的レビュー",
+      "title": "学習labelの権限",
+      "request": "shadow所属labelや教師値を許可するfitと、確認truthを隠すpredictの境界を追跡せよ。",
+      "sources": [
+        "src/shadow_zoo/contextual.py",
+        "src/shadow_zoo/learning.py",
+        "tests/test_contextual.py",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AA06",
+      "category_code": "AA",
+      "category": "モデル状態と来歴の契約",
+      "mode": "コード静的レビュー",
+      "title": "モデルserialization",
+      "request": "JSONで保存するstateの型、浮動小数、version、未知field、移行の仕様を検討せよ。",
+      "sources": [
+        "src/shadow_zoo/contextual.py",
+        "src/shadow_zoo/learning.py",
+        "tests/test_contextual.py",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AA07",
+      "category_code": "AA",
+      "category": "モデル状態と来歴の契約",
+      "mode": "コード静的レビュー",
+      "title": "source由来の情報",
+      "request": "モデル状態にsource IDや秘密列が残り、予測経路から参照される可能性を整理せよ。",
+      "sources": [
+        "src/shadow_zoo/contextual.py",
+        "src/shadow_zoo/learning.py",
+        "tests/test_contextual.py",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AA08",
+      "category_code": "AA",
+      "category": "モデル状態と来歴の契約",
+      "mode": "コード静的レビュー",
+      "title": "trained artifactの不足",
+      "request": "必要なheadや教師がない場合に別手法を代用せず停止する条件と利用者への診断を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/contextual.py",
+        "src/shadow_zoo/learning.py",
+        "tests/test_contextual.py",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AA09",
+      "category_code": "AA",
+      "category": "モデル状態と来歴の契約",
+      "mode": "コード静的レビュー",
+      "title": "学習費用の計上",
+      "request": "fit、再fit、cache再利用、sample、predictの回数とCPU費用を重複なく記録する契約を作れ。",
+      "sources": [
+        "src/shadow_zoo/contextual.py",
+        "src/shadow_zoo/learning.py",
+        "tests/test_contextual.py",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AA10",
+      "category_code": "AA",
+      "category": "モデル状態と来歴の契約",
+      "mode": "コード静的レビュー",
+      "title": "モデルstateの不変性",
+      "request": "呼出しごとのstate変更や共有objectによる順序依存を防ぐ設計と静的確認項目を作れ。",
+      "sources": [
+        "src/shadow_zoo/contextual.py",
+        "src/shadow_zoo/learning.py",
+        "tests/test_contextual.py",
+        "docs/methods.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AB01",
+      "category_code": "AB",
+      "category": "配布と公開準備",
+      "mode": "配布静的レビュー",
+      "title": "wheelの内容",
+      "request": "package discovery、data、test、example、文書の同梱範囲を調べ、独立利用に必要な構成を提案せよ。",
+      "sources": [
+        "pyproject.toml",
+        "docs/publication.md",
+        "docs/provenance.toml",
+        "scripts/verify_distribution.py",
+        "src/shadow_zoo/release_audit.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AB02",
+      "category_code": "AB",
+      "category": "配布と公開準備",
+      "mode": "配布静的レビュー",
+      "title": "依存の責務",
+      "request": "base、clinical、forest、system toolの依存境界と、不要な重いimportが起きる条件を検討せよ。",
+      "sources": [
+        "pyproject.toml",
+        "docs/publication.md",
+        "docs/provenance.toml",
+        "scripts/verify_distribution.py",
+        "src/shadow_zoo/release_audit.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AB03",
+      "category_code": "AB",
+      "category": "配布と公開準備",
+      "mode": "配布静的レビュー",
+      "title": "Python互換性",
+      "request": "pinしたPythonとlibrary版がAPIや再現性へ与える意味を整理し、将来更新の検証計画を作れ。",
+      "sources": [
+        "pyproject.toml",
+        "docs/publication.md",
+        "docs/provenance.toml",
+        "scripts/verify_distribution.py",
+        "src/shadow_zoo/release_audit.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AB04",
+      "category_code": "AB",
+      "category": "配布と公開準備",
+      "mode": "配布静的レビュー",
+      "title": "technical auditの限界",
+      "request": "release-auditの検知対象、false positive、false negativeを調べ、意味解析の保証と混同しない報告を作れ。",
+      "sources": [
+        "pyproject.toml",
+        "docs/publication.md",
+        "docs/provenance.toml",
+        "scripts/verify_distribution.py",
+        "src/shadow_zoo/release_audit.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AB05",
+      "category_code": "AB",
+      "category": "配布と公開準備",
+      "mode": "配布静的レビュー",
+      "title": "来歴と引用の分離",
+      "request": "source由来、原著への引用、依存license、所有者のlicense決定が別の情報であることを示す仕様を作れ。",
+      "sources": [
+        "pyproject.toml",
+        "docs/publication.md",
+        "docs/provenance.toml",
+        "scripts/verify_distribution.py",
+        "src/shadow_zoo/release_audit.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AB06",
+      "category_code": "AB",
+      "category": "配布と公開準備",
+      "mode": "配布静的レビュー",
+      "title": "独立installの検査",
+      "request": "repoがimportできない環境でwheelを検証する手順を静的に追い、隠れた依存が残る反例を探せ。",
+      "sources": [
+        "pyproject.toml",
+        "docs/publication.md",
+        "docs/provenance.toml",
+        "scripts/verify_distribution.py",
+        "src/shadow_zoo/release_audit.py"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "AB07",
+      "category_code": "AB",
+      "category": "配布と公開準備",
+      "mode": "配布静的レビュー",
+      "title": "配布名とversionの運用",
+      "request": "package名、module名、CLI名、API版の関係を整理し、研究runの再現を壊さない運用案を作れ。",
+      "sources": [
+        "pyproject.toml",
+        "docs/publication.md",
+        "docs/provenance.toml",
+        "scripts/verify_distribution.py",
+        "src/shadow_zoo/release_audit.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AB08",
+      "category_code": "AB",
+      "category": "配布と公開準備",
+      "mode": "配布静的レビュー",
+      "title": "private artifactの混入",
+      "request": "個票、予測、truth、runtime、秘密を配布へ混ぜる経路と、現在の検査で検出できる範囲を調べよ。",
+      "sources": [
+        "pyproject.toml",
+        "docs/publication.md",
+        "docs/provenance.toml",
+        "scripts/verify_distribution.py",
+        "src/shadow_zoo/release_audit.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AB09",
+      "category_code": "AB",
+      "category": "配布と公開準備",
+      "mode": "配布静的レビュー",
+      "title": "公開ドキュメントの整合",
+      "request": "README、手法案内、拡張案内、CLI例が同じ保証と機能を記述するか、静的な確認表を作れ。",
+      "sources": [
+        "pyproject.toml",
+        "docs/publication.md",
+        "docs/provenance.toml",
+        "scripts/verify_distribution.py",
+        "src/shadow_zoo/release_audit.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AB10",
+      "category_code": "AB",
+      "category": "配布と公開準備",
+      "mode": "配布静的レビュー",
+      "title": "公開前の受入票",
+      "request": "技術的受入、権利確認、所有者判断、実際の公開を区別するチェック項目と証拠を設計せよ。",
+      "sources": [
+        "pyproject.toml",
+        "docs/publication.md",
+        "docs/provenance.toml",
+        "scripts/verify_distribution.py",
+        "src/shadow_zoo/release_audit.py"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AC01",
+      "category_code": "AC",
+      "category": "学習攻撃と選択器",
+      "mode": "コードと研究設計",
+      "title": "直接scoreと学習攻撃",
+      "request": "fixed score、単一world logistic、多world logisticで使う入力と学習予算の違いを整理せよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/generalization.py",
+        "tests/test_generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AC02",
+      "category_code": "AC",
+      "category": "学習攻撃と選択器",
+      "mode": "コードと研究設計",
+      "title": "release descriptorの可視性",
+      "request": "descriptorに含める統計が攻撃時に計算可能か、familyや真値を暗黙に表す経路がないか調べよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/generalization.py",
+        "tests/test_generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AC03",
+      "category_code": "AC",
+      "category": "学習攻撃と選択器",
+      "mode": "コードと研究設計",
+      "title": "ridge選択器の目的",
+      "request": "release descriptorから攻撃を選ぶ学習の教師、損失、選択単位と確認指標の整合を検討せよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/generalization.py",
+        "tests/test_generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "AC04",
+      "category_code": "AC",
+      "category": "学習攻撃と選択器",
+      "mode": "コードと研究設計",
+      "title": "featureの出力契約",
+      "request": "基礎scoreの順序、名称、方向、欠測、scaleがfitとpredictで一致する検証経路を追え。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/generalization.py",
+        "tests/test_generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AC05",
+      "category_code": "AC",
+      "category": "学習攻撃と選択器",
+      "mode": "コードと研究設計",
+      "title": "world数と予算",
+      "request": "worldの数、unique学習行数、生成件数、label数、CPU時間を揃える学習攻撃比較を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/generalization.py",
+        "tests/test_generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AC06",
+      "category_code": "AC",
+      "category": "学習攻撃と選択器",
+      "mode": "コードと研究設計",
+      "title": "未知familyの失敗",
+      "request": "family未知時に学習攻撃が直接攻撃より悪化する説明と、それを識別する診断を考えよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/generalization.py",
+        "tests/test_generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AC07",
+      "category_code": "AC",
+      "category": "学習攻撃と選択器",
+      "mode": "コードと研究設計",
+      "title": "可視特徴の追加案",
+      "request": "局所密度、距離比、欠損、release適合度を組み合わせる特徴を発想し、監査と確認の契約を示せ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/generalization.py",
+        "tests/test_generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AC08",
+      "category_code": "AC",
+      "category": "学習攻撃と選択器",
+      "mode": "コードと研究設計",
+      "title": "事後oracleとの比較",
+      "request": "選択器、固定攻撃、開発最大、確認oracleを分け、それぞれが示す問いを整理せよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/generalization.py",
+        "tests/test_generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AC09",
+      "category_code": "AC",
+      "category": "学習攻撃と選択器",
+      "mode": "コードと研究設計",
+      "title": "外挿する選択器",
+      "request": "既知worldの補間と未知母集団・生成器への外挿を区別し、必要な保留軸を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/generalization.py",
+        "tests/test_generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AC10",
+      "category_code": "AC",
+      "category": "学習攻撃と選択器",
+      "mode": "コードと研究設計",
+      "title": "学習攻撃の反例fixture",
+      "request": "label反転、特徴並替え、descriptor定数、完全同点を使い、意味のある回帰検査を提案せよ。",
+      "sources": [
+        "src/shadow_zoo/learning.py",
+        "src/shadow_zoo/generalization.py",
+        "tests/test_generalization.py",
+        "docs/generalization.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AD01",
+      "category_code": "AD",
+      "category": "外部設定matrixと乱数統制",
+      "mode": "コード静的レビュー",
+      "title": "matrixの直積展開",
+      "request": "parameter pathと値、partition seed、processing seedからcellを作る順序と重複検知を追え。",
+      "sources": [
+        "src/shadow_zoo/experiment_matrix.py",
+        "src/shadow_zoo/methods/configured.py",
+        "tests/test_configured_methods.py",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AD02",
+      "category_code": "AD",
+      "category": "外部設定matrixと乱数統制",
+      "mode": "コード静的レビュー",
+      "title": "methodと設定の識別",
+      "request": "方式ID、parameter hash、seed反復、出力ラベル、run IDのどれが同じ計算設定を表すか確認せよ。",
+      "sources": [
+        "src/shadow_zoo/experiment_matrix.py",
+        "src/shadow_zoo/methods/configured.py",
+        "tests/test_configured_methods.py",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AD03",
+      "category_code": "AD",
+      "category": "外部設定matrixと乱数統制",
+      "mode": "コード静的レビュー",
+      "title": "入れ子parameterのseed",
+      "request": "recipe内部を含むseedやrandom_stateの拒否がどこまで適用されるか静的に調べよ。",
+      "sources": [
+        "src/shadow_zoo/experiment_matrix.py",
+        "src/shadow_zoo/methods/configured.py",
+        "tests/test_configured_methods.py",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AD04",
+      "category_code": "AD",
+      "category": "外部設定matrixと乱数統制",
+      "mode": "コード静的レビュー",
+      "title": "独立RNGの保証",
+      "request": "設定の追加・並替え・renameで乱数列が変わらない契約を、生成経路と微小反例で点検せよ。",
+      "sources": [
+        "src/shadow_zoo/experiment_matrix.py",
+        "src/shadow_zoo/methods/configured.py",
+        "tests/test_configured_methods.py",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AD05",
+      "category_code": "AD",
+      "category": "外部設定matrixと乱数統制",
+      "mode": "コード静的レビュー",
+      "title": "query順序との結合",
+      "request": "processing seedが生成とquery順序の双方に影響する設計の意味を整理し、別軸化する案を比較せよ。",
+      "sources": [
+        "src/shadow_zoo/experiment_matrix.py",
+        "src/shadow_zoo/methods/configured.py",
+        "tests/test_configured_methods.py",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": true,
+      "requires_web_research": false
+    },
+    {
+      "id": "AD06",
+      "category_code": "AD",
+      "category": "外部設定matrixと乱数統制",
+      "mode": "コード静的レビュー",
+      "title": "全cell監査の順序",
+      "request": "全cellのprepareと監査が生成より前に済み、全予測が採点より前にsealされる制御を追え。",
+      "sources": [
+        "src/shadow_zoo/experiment_matrix.py",
+        "src/shadow_zoo/methods/configured.py",
+        "tests/test_configured_methods.py",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AD07",
+      "category_code": "AD",
+      "category": "外部設定matrixと乱数統制",
+      "mode": "コード静的レビュー",
+      "title": "parameter型と値",
+      "request": "boolを数値と誤認する条件、非有限値、空列、無効k、帯域を検証する経路を調べよ。",
+      "sources": [
+        "src/shadow_zoo/experiment_matrix.py",
+        "src/shadow_zoo/methods/configured.py",
+        "tests/test_configured_methods.py",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AD08",
+      "category_code": "AD",
+      "category": "外部設定matrixと乱数統制",
+      "mode": "コード静的レビュー",
+      "title": "同等設定の重複",
+      "request": "異なる出力ラベルやJSON順序で同じparameter設定が重複する場合の計算・集計・hashの契約を考えよ。",
+      "sources": [
+        "src/shadow_zoo/experiment_matrix.py",
+        "src/shadow_zoo/methods/configured.py",
+        "tests/test_configured_methods.py",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AD09",
+      "category_code": "AD",
+      "category": "外部設定matrixと乱数統制",
+      "mode": "コード静的レビュー",
+      "title": "監査済み設定の拡張",
+      "request": "新しいparameter値、schema、targetを追加する際に必要なsource-bound reviewと新runの記録を設計せよ。",
+      "sources": [
+        "src/shadow_zoo/experiment_matrix.py",
+        "src/shadow_zoo/methods/configured.py",
+        "tests/test_configured_methods.py",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    },
+    {
+      "id": "AD10",
+      "category_code": "AD",
+      "category": "外部設定matrixと乱数統制",
+      "mode": "コード静的レビュー",
+      "title": "matrix結果の比較",
+      "request": "同じpartitionを共有するcell間差とseed反復を、独立人数へ換算せず解析する報告仕様を作れ。",
+      "sources": [
+        "src/shadow_zoo/experiment_matrix.py",
+        "src/shadow_zoo/methods/configured.py",
+        "tests/test_configured_methods.py",
+        "docs/external_settings.md"
+      ],
+      "status": "candidate",
+      "suggested_start": false,
+      "requires_web_research": false
+    }
+  ]
+}

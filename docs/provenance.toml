@@ -1,0 +1,81 @@
+schema_version = "shadow-zoo-provenance-v1"
+
+[project]
+name = "Shadow Competition Zoo"
+owner_license_status = "pending_owner_decision"
+external_publication_authorized = false
+license_file_present = false
+rights_scope = "Prepared inventory; ownership is not authenticated by source hashes"
+
+[[implementation]]
+files = ["tabular.py"]
+origin = "Existing repository-maintained Adult transfer estimator and processing-control bank"
+transfer = "Mixed-schema parameterization retaining formulas, RNG consumption and native score conventions"
+upstream_pipeline_reproduction = false
+
+[[implementation]]
+files = ["contracts.py", "registry.py", "artifacts.py", "datasets.py", "runner.py", "attribute.py", "attribute_evaluation.py", "groups.py", "execution.py", "worker.py", "isolation.py", "release_audit.py", "__init__.py", "__main__.py"]
+origin = "Repository-maintained Zoo contracts, adapters, stages and execution infrastructure"
+third_party_libraries = "Imported dependencies installed separately; no vendored dependency source tree"
+
+[fixtures]
+origin = "Independently generated diagnostic synthetic tables and temporary test files"
+real_person_rows_bundled = false
+external_data_bundled = false
+external_data_policy = "User-supplied Adult, Heart Failure or CSV paths; preserve original source rights and attribution"
+
+[dependencies]
+inventory = "dependency_inventory.json"
+scope = "Installed locked runtime metadata and license-file hashes; distribution of dependency wheels is separate"
+
+[isolation]
+backend = "bubblewrap executable installed by the user or system"
+binary_bundled = false
+upstream = "https://github.com/containers/bubblewrap"
+policy = "Read-only code/runtime, per-task visible JSON, private writable output, network/PID namespaces, cleared environment"
+
+[[implementation]]
+files = ["methods/"]
+origin = "Repository-maintained mechanism calculations, relocated from Cup method families with retained original-source comparison records"
+transfer = "409 of 412 inventoried definitions preserve calculation AST (including 22 additional rare/consistency/training helpers); three explicit external-service boundaries retain numerical fixtures. Clinical role mapping is explicit. Legacy host names remain facades outside this package."
+primary_comparison = "DOMIAS author evaluator; Gen-LRA Algorithm 1; Anonymeter linkability code; arfpy 0.1.1; source-pinned blocked-nearest and covariance-density reference procedures"
+upstream_pipeline_reproduction = false
+competition_kit_bundled = false
+private_models_bundled = false
+
+# V08-W01: external metrology reference inventory only; no runtime connection approval.
+[[metrology_reference]]
+tool = "SDNist"
+version = "v2.5.0 tag / Python version 2.5"
+source_url = "https://github.com/usnistgov/SDNist/tree/f048b1c2ca3815239982ac181ec8cd01840fc351"
+source_commit = "f048b1c2ca3815239982ac181ec8cd01840fc351"
+contract = "metrology_contracts.json"
+origin = "Official code and dataset metadata compared statically; Zoo-original role/metric classification"
+code_rights = "NIST LICENSE notice and attribution terms; retain exact original notice for any code redistribution"
+runtime_status = "not installed or executed; designated PyPI 2.5 and 2.5.0 metadata unavailable at retrieval"
+data_status = "No ACS/SBO record archive downloaded; publisher digest and locally verified metadata are distinct"
+source_seal_equivalence = false
+method_connection_approved = false
+
+[[metrology_reference]]
+tool = "SDGym"
+version = "v0.15.1"
+source_url = "https://github.com/sdv-dev/SDGym/tree/3f8190d8b1cc9110820b271fcd29fba23e31dc30"
+source_commit = "3f8190d8b1cc9110820b271fcd29fba23e31dc30"
+contract = "metrology_contracts.json"
+origin = "Official benchmark and explicit static metric-backend reference; no upstream pipeline reproduction"
+code_rights = "BUSL-1.1 with Additional Use Grant and Change License conditions; not unconditional MIT"
+runtime_status = "sdmetrics and SDV dependency ranges do not fix runtime backend; no dependency or lock changes"
+data_status = "No S3/AWS credentials, data download, synthesizer or metric execution"
+source_seal_equivalence = false
+method_connection_approved = false
+
+# AB05-W01: explicit new record view; existing v1 declarations stay historical.
+[publication_records_v2]
+schema_version = "shadow-zoo-publication-records-v2"
+records = "publication_records.toml"
+validator = "shadow_zoo.publication_records"
+scope = "Syntax and supplied byte identities only; no rights, owner authority or publication approval"
+legacy_reader = "Historical v1 declarations are retained without automatic v2 confirmation"
+publication_evaluation = "not_performed"
+publication_ready = false

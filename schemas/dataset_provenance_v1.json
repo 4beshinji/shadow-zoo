@@ -1,0 +1,464 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:shadow-zoo:dataset-provenance-v1",
+  "title": "Zoo-original dataset provenance metadata contract, not an authenticity proof",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "dataset-provenance-v1"
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "distribution": {
+      "type": "object",
+      "properties": {
+        "distributor": {
+          "$ref": "#/$defs/fact"
+        },
+        "doi": {
+          "$ref": "#/$defs/fact"
+        },
+        "url": {
+          "$ref": "#/$defs/fact"
+        },
+        "release_id": {
+          "$ref": "#/$defs/fact"
+        },
+        "retrieved_at_utc": {
+          "$ref": "#/$defs/fact"
+        }
+      },
+      "required": [
+        "distributor",
+        "doi",
+        "url",
+        "release_id",
+        "retrieved_at_utc"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      },
+      "minItems": 1
+    },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "declared",
+            "verified",
+            "unknown"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "artifact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "state",
+        "reason",
+        "artifact_ids",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    },
+    "transformations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/transform"
+      },
+      "minItems": 0
+    },
+    "loaded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "role",
+          "artifact_id"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "schema_dictionary_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "sampling": {
+      "$ref": "#/$defs/fact"
+    },
+    "group_identity": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mapping_artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "enum": [
+            "declared",
+            "verified",
+            "unknown"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "unit",
+        "namespace",
+        "mapping_artifact_id",
+        "state",
+        "reason",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    },
+    "rights": {
+      "type": "object",
+      "properties": {
+        "license_artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "readme_artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "rights_state": {
+          "enum": [
+            "unknown",
+            "owner_attested",
+            "reviewed"
+          ]
+        },
+        "consent_state": {
+          "enum": [
+            "unknown",
+            "owner_attested",
+            "reviewed"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        },
+        "unknown_reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "license_artifact_id",
+        "readme_artifact_id",
+        "attribution",
+        "rights_state",
+        "consent_state",
+        "evidence_refs",
+        "unknown_reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "distribution",
+    "artifacts",
+    "origin",
+    "transformations",
+    "loaded",
+    "schema_dictionary_ids",
+    "sampling",
+    "group_identity",
+    "rights"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "properties": {
+        "root_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "root_id",
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "fact": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "declared",
+            "verified",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "state",
+        "value",
+        "reason",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "archive",
+            "member",
+            "data",
+            "schema_dictionary",
+            "license",
+            "readme",
+            "row_map",
+            "identity_map"
+          ]
+        },
+        "role": {
+          "enum": [
+            "source",
+            "train",
+            "background",
+            "query",
+            "confirmation",
+            "query_truth",
+            "confirmation_truth",
+            "public",
+            "private_map",
+            "metadata"
+          ]
+        },
+        "reference": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "kind",
+        "role",
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "transform": {
+      "type": "object",
+      "properties": {
+        "transformation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "enum": [
+            "archive_extract",
+            "normalize",
+            "unit_conversion",
+            "identity_separation",
+            "split",
+            "projection",
+            "deduplicate",
+            "selection",
+            "custom"
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "implementation": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/reference"
+              },
+              "minItems": 1
+            },
+            "helper_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/reference"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "revision",
+            "source_refs",
+            "helper_refs"
+          ],
+          "additionalProperties": false
+        },
+        "fit_role": {
+          "enum": [
+            "none",
+            "public_fit",
+            "background_fit",
+            "training_fit",
+            "query_apply",
+            "confirmation_apply",
+            "query_fit",
+            "confirmation_fit",
+            "query_truth_fit",
+            "confirmation_truth_fit"
+          ]
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "private_row_map_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "transformation_id",
+        "ordinal",
+        "kind",
+        "inputs",
+        "outputs",
+        "implementation",
+        "fit_role",
+        "seed",
+        "private_row_map_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

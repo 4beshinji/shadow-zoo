@@ -1,0 +1,72 @@
+{
+  "schema_version": "shadow-zoo-aia-v1",
+  "task": "release_aia_row",
+  "dataset": {
+    "adapter": "heart_failure",
+    "params": {
+      "csv": "/path/to/heart_failure_clinical_records_dataset.csv",
+      "split_seed": 26101301,
+      "test_fraction": 0.4
+    }
+  },
+  "generator": {
+    "adapter": "tabular_controls",
+    "outputs": [
+      "identity",
+      "numeric_rounding",
+      "background_null"
+    ],
+    "params": {
+      "families": [
+        "identity",
+        "numeric_rounding",
+        "background_null"
+      ],
+      "rounding": {
+        "time": 7
+      },
+      "multipliers": {}
+    }
+  },
+  "attack": {
+    "adapter": "tabular_aia",
+    "outputs": [
+      "background_constant",
+      "background_knn",
+      "release_knn"
+    ],
+    "params": {
+      "methods": [
+        "background_constant",
+        "background_knn",
+        "release_knn"
+      ],
+      "neighbors": 1
+    }
+  },
+  "member_count": 12,
+  "background_count": 16,
+  "fold_counts": {
+    "fit": 1,
+    "calibration": 1,
+    "evaluation": 1
+  },
+  "partition_seed": 26101202,
+  "processing_seed": 26101203,
+  "baseline": "background_constant",
+  "rare": {
+    "column": "diabetes",
+    "equals": 1
+  },
+  "background_source": "episode",
+  "attribute": {
+    "target": "time",
+    "known_columns": [
+      "age",
+      "serum_creatinine",
+      "ejection_fraction",
+      "diabetes",
+      "sex"
+    ]
+  }
+}

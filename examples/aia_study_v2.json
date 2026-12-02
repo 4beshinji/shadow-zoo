@@ -1,0 +1,218 @@
+{
+  "schema_version": "shadow-zoo-release-study-v2",
+  "worlds": [
+    {
+      "id": "p0-r0",
+      "population": "p0",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 81000,
+          "train_rows": 32,
+          "test_rows": 32,
+          "schema": {
+            "columns": [
+              "x",
+              "z",
+              "y"
+            ],
+            "numeric": [
+              "x",
+              "y"
+            ],
+            "categorical": [
+              "z"
+            ]
+          },
+          "location": 0.0,
+          "scale": 1.0,
+          "correlation": 0.35,
+          "rare_probability": 0.3,
+          "category_levels": {
+            "z": [
+              "u",
+              "v"
+            ]
+          }
+        }
+      },
+      "partition": "test",
+      "generator": "bootstrap",
+      "partition_seed": 1,
+      "fit_seed": 2,
+      "sample_seed": 3
+    },
+    {
+      "id": "p0-r1",
+      "population": "p0",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 81000,
+          "train_rows": 32,
+          "test_rows": 32,
+          "schema": {
+            "columns": [
+              "x",
+              "z",
+              "y"
+            ],
+            "numeric": [
+              "x",
+              "y"
+            ],
+            "categorical": [
+              "z"
+            ]
+          },
+          "location": 0.0,
+          "scale": 1.0,
+          "correlation": 0.35,
+          "rare_probability": 0.3,
+          "category_levels": {
+            "z": [
+              "u",
+              "v"
+            ]
+          }
+        }
+      },
+      "partition": "test",
+      "generator": "bootstrap",
+      "partition_seed": 1,
+      "fit_seed": 2,
+      "sample_seed": 4
+    },
+    {
+      "id": "p1-r0",
+      "population": "p1",
+      "dataset": {
+        "adapter": "synthetic_world",
+        "params": {
+          "seed": 81001,
+          "train_rows": 32,
+          "test_rows": 32,
+          "schema": {
+            "columns": [
+              "x",
+              "z",
+              "y"
+            ],
+            "numeric": [
+              "x",
+              "y"
+            ],
+            "categorical": [
+              "z"
+            ]
+          },
+          "location": 0.0,
+          "scale": 1.0,
+          "correlation": 0.35,
+          "rare_probability": 0.3,
+          "category_levels": {
+            "z": [
+              "u",
+              "v"
+            ]
+          }
+        }
+      },
+      "partition": "test",
+      "generator": "bootstrap",
+      "partition_seed": 7,
+      "fit_seed": 8,
+      "sample_seed": 9
+    }
+  ],
+  "generators": {
+    "bootstrap": {
+      "adapter": "empirical_controls",
+      "params": {
+        "mechanism": "bootstrap",
+        "rounding": {}
+      }
+    }
+  },
+  "attack": {
+    "adapter": "tabular_aia",
+    "params": {
+      "methods": [
+        "background_constant",
+        "background_knn",
+        "release_knn"
+      ],
+      "neighbors": 1
+    },
+    "outputs": [
+      "background_constant",
+      "background_knn",
+      "release_knn"
+    ]
+  },
+  "attribute": {
+    "target": "y",
+    "known_columns": [
+      "x",
+      "z"
+    ]
+  },
+  "game_signature": {
+    "schema_version": "zoo-game-signature-v2",
+    "game_id": "registered-row-replacement",
+    "split_unit": "record",
+    "split_scope": "within_fold",
+    "membership_unit": "record",
+    "membership_inclusion": "single_record",
+    "score_aggregation_unit": "record",
+    "independent_cluster_unit": null,
+    "privacy_unit": "record",
+    "intervention": "replace_one",
+    "intervention_unit": "record",
+    "cardinality_policy": "fixed_records",
+    "count_visibility": "public",
+    "donor_law": "aligned_control_position",
+    "query_unit": "record",
+    "query_columns": [
+      "x",
+      "z"
+    ],
+    "aggregation": "none",
+    "weighting": "rng_within_donor_then_donor_within_target_then_target_within_population_then_population",
+    "metric": "MAE",
+    "fpr_unit": "not_applicable",
+    "target_fpr": null,
+    "fpr_policy": "not_applicable",
+    "identity_scope": "declared-source-records-in-registered-synthetic-worlds",
+    "entity_namespace": "synthetic-world-v1",
+    "unknown_reasons": {
+      "independent_cluster_unit": "Declared synthetic population IDs are not independent-population custody"
+    }
+  },
+  "sampling": {
+    "schema_version": "aia-sampling-v1",
+    "target_population": {
+      "definition": "Registered corpus records selected into the member partition",
+      "revision": "seeded-row-roster-v1",
+      "selection": "seeded_member_positions"
+    },
+    "donor_population": {
+      "definition": "Disjoint same-corpus control record at the aligned position",
+      "revision": "aligned-control-v1",
+      "selection": "aligned_control_position"
+    }
+  },
+  "member_count": 4,
+  "background_count": 4,
+  "release_count": 8,
+  "pair_targets": 2,
+  "statistics": {
+    "confidence": 0.95,
+    "minimum_clusters": 2
+  },
+  "audit": {
+    "schema_version": "method-connection-audit-v1",
+    "methods": {},
+    "reviews": {}
+  }
+}

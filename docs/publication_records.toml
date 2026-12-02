@@ -1,0 +1,44 @@
+# AB05-W01 proposed evidence inventory; pending declarations are not permissions.
+schema_version = "shadow-zoo-publication-records-v2"
+evidence = []
+
+[[origins]]
+id = "origin-zoo-publication-records"
+status = "pending"
+artifact = { path = "src/shadow_zoo/publication_records.py", sha256 = "e9d89fe194085222968d6a95e35ac8359d2c3af639f7fb976c2537496627737d", bytes = 14422 }
+symbol = "validate_publication_records / read_publication_records"
+source_revision = "AB05-W01-private-candidate:e9d89fe194085222968d6a95e35ac8359d2c3af639f7fb976c2537496627737d"
+differences = ["New metadata-only syntax validator; legacy record/run/source bytes are not rewritten"]
+citation_ids = ["citation-zoo-ab05-original-spec"]
+pending = [{ field = "contributor_declaration_ids", reason = "Contributor declarations and permission chain have not been obtained", acquisition_source = "Repository contributors and owner-held rights records", next_condition = "Obtain distinct attributable declarations and permission evidence before rights review" }, { field = "permission_basis_ids", reason = "Contributor declarations and permission chain have not been obtained", acquisition_source = "Repository contributors and owner-held rights records", next_condition = "Obtain distinct attributable declarations and permission evidence before rights review" }]
+
+[[citations]]
+id = "citation-zoo-ab05-original-spec"
+status = "pending"
+source_id = "zoo-original:AB05-W01"
+title = "AB05-W01 publication record v2 — Zoo original specification"
+year = 2026
+source_revision = "Private specification SHA256:2490b1970dd53305f30837bc954c5d931e0e71f71559e2da236630f518c89cbd"
+equations = []
+classification = "original"
+pending = [{ field = "authors", reason = "Independent author attribution and a public original-source URL are not established", acquisition_source = "Original AB05 work and owner-maintained attribution records", next_condition = "Record attributable authors and an actual original-source location without inferring permission" }, { field = "source_url", reason = "Independent author attribution and a public original-source URL are not established", acquisition_source = "Original AB05 work and owner-maintained attribution records", next_condition = "Record attributable authors and an actual original-source location without inferring permission" }]
+
+[[dependencies]]
+id = "dependency-numpy-base-observation"
+status = "pending"
+name = "numpy"
+installed_version = "2.4.6"
+extras = ["base"]
+role = "direct"
+artifact_kind = "wheel"
+license_metadata = { path = "docs/dependency_inventory.json", sha256 = "ab992e57e39a9491c53028ebd7b90dc2d07075817a9907d105967ba84c572556", bytes = 12062 }
+license_expression = "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+redistributed = false
+source_url = "https://numpy.org"
+pending = [{ field = "artifact", reason = "The installed metadata inventory does not provide the actual dependency wheel and captured notice bytes for this proposed record", acquisition_source = "Actual locked environment wheel provenance and distribution notice files", next_condition = "Obtain the exact wheel and notice bytes with profile-specific observation; no automatic legal approval" }, { field = "notices", reason = "The installed metadata inventory does not provide the actual dependency wheel and captured notice bytes for this proposed record", acquisition_source = "Actual locked environment wheel provenance and distribution notice files", next_condition = "Obtain the exact wheel and notice bytes with profile-specific observation; no automatic legal approval" }]
+
+[[owners]]
+id = "owner-current-publication-hold"
+status = "pending"
+publication_authorized = false
+pending = [{ field = "selected_license", reason = "Owner license decision, authenticated authority and target-specific external-publication approval are not available", acquisition_source = "Owner-held license and publication decision materials", next_condition = "Obtain separate target-bound license, authority and publication-authorization records; preserve the hold until then" }, { field = "decision_maker", reason = "Owner license decision, authenticated authority and target-specific external-publication approval are not available", acquisition_source = "Owner-held license and publication decision materials", next_condition = "Obtain separate target-bound license, authority and publication-authorization records; preserve the hold until then" }, { field = "decided_at", reason = "Owner license decision, authenticated authority and target-specific external-publication approval are not available", acquisition_source = "Owner-held license and publication decision materials", next_condition = "Obtain separate target-bound license, authority and publication-authorization records; preserve the hold until then" }, { field = "target_tree", reason = "Owner license decision, authenticated authority and target-specific external-publication approval are not available", acquisition_source = "Owner-held license and publication decision materials", next_condition = "Obtain separate target-bound license, authority and publication-authorization records; preserve the hold until then" }, { field = "target_wheel", reason = "Owner license decision, authenticated authority and target-specific external-publication approval are not available", acquisition_source = "Owner-held license and publication decision materials", next_condition = "Obtain separate target-bound license, authority and publication-authorization records; preserve the hold until then" }, { field = "license_artifact", reason = "Owner license decision, authenticated authority and target-specific external-publication approval are not available", acquisition_source = "Owner-held license and publication decision materials", next_condition = "Obtain separate target-bound license, authority and publication-authorization records; preserve the hold until then" }, { field = "authority_basis_ids", reason = "Owner license decision, authenticated authority and target-specific external-publication approval are not available", acquisition_source = "Owner-held license and publication decision materials", next_condition = "Obtain separate target-bound license, authority and publication-authorization records; preserve the hold until then" }, { field = "destination", reason = "Owner license decision, authenticated authority and target-specific external-publication approval are not available", acquisition_source = "Owner-held license and publication decision materials", next_condition = "Obtain separate target-bound license, authority and publication-authorization records; preserve the hold until then" }, { field = "authorization_basis_id", reason = "Owner license decision, authenticated authority and target-specific external-publication approval are not available", acquisition_source = "Owner-held license and publication decision materials", next_condition = "Obtain separate target-bound license, authority and publication-authorization records; preserve the hold until then" }]

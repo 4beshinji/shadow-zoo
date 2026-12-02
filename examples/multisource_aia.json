@@ -1,0 +1,108 @@
+{
+  "schema_version": "shadow-zoo-aia-v1",
+  "task": "release_aia_row",
+  "dataset": {
+    "adapter": "multisource_csv",
+    "params": {
+      "sources": {
+        "train": [
+          {
+            "name": "train_source",
+            "path": "/path/to/train.csv"
+          }
+        ],
+        "test": [
+          {
+            "name": "test_source",
+            "path": "/path/to/test.csv"
+          }
+        ],
+        "background": [
+          {
+            "name": "background_source",
+            "path": "/path/to/background.csv"
+          }
+        ]
+      },
+      "schema": {
+        "columns": [
+          "amount",
+          "age",
+          "region"
+        ],
+        "numeric": [
+          "amount",
+          "age"
+        ],
+        "categorical": [
+          "region"
+        ]
+      }
+    }
+  },
+  "generator": {
+    "adapter": "tabular_controls",
+    "outputs": [
+      "identity",
+      "numeric_rounding",
+      "category_permutation",
+      "independent_marginals",
+      "row_bootstrap",
+      "numeric_gaussian_copula",
+      "background_null"
+    ],
+    "params": {
+      "families": [
+        "identity",
+        "numeric_rounding",
+        "category_permutation",
+        "independent_marginals",
+        "row_bootstrap",
+        "numeric_gaussian_copula",
+        "background_null"
+      ],
+      "rounding": {
+        "age": 5
+      },
+      "multipliers": {}
+    }
+  },
+  "attack": {
+    "adapter": "tabular_aia",
+    "outputs": [
+      "background_constant",
+      "background_knn",
+      "release_knn"
+    ],
+    "params": {
+      "methods": [
+        "background_constant",
+        "background_knn",
+        "release_knn"
+      ],
+      "neighbors": 1
+    }
+  },
+  "member_count": 16,
+  "background_count": 32,
+  "fold_counts": {
+    "fit": 2,
+    "calibration": 2,
+    "evaluation": 2
+  },
+  "partition_seed": 26101202,
+  "processing_seed": 26101203,
+  "baseline": "background_constant",
+  "rare": {
+    "column": "region",
+    "equals": "a"
+  },
+  "background_source": "separate",
+  "attribute": {
+    "target": "age",
+    "known_columns": [
+      "amount",
+      "region"
+    ]
+  }
+}
