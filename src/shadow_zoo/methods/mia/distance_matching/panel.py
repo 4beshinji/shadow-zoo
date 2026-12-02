@@ -13,15 +13,15 @@ from scipy.stats import rankdata
 FEATURES = {
     "cont7": (("age", "BMI", "SBP", "TG", "HDL", "ALT", "FPG"), ()),
     "cont8": (("age", "BMI", "SBP", "TG", "HDL", "ALT", "FPG", "time"), ()),
-    "qi": (("age", "SBP", "TG", "HDL", "ALT"), ("sex", "prefecture")),
+    "qi": (("age", "SBP", "TG", "HDL", "ALT"), ("sex", "region")),
     "full": (
         ("age", "BMI", "SBP", "TG", "HDL", "ALT", "FPG", "time"),
-        ("sex", "prefecture", "smoking", "onset", "death"),
+        ("sex", "region", "smoking", "onset", "death"),
     ),
 }
 
 
-DISTANCE_WEIGHTS = {"sex": 1.0, "prefecture": 1.0, "smoking": 0.5, "onset": 1.0, "death": 1.0}
+DISTANCE_WEIGHTS = {"sex": 1.0, "region": 1.0, "smoking": 0.5, "onset": 1.0, "death": 1.0}
 
 
 METHODS = tuple(

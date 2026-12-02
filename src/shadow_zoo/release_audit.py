@@ -23,7 +23,7 @@ DOCUMENT_HASHES = {
         "8810da36dde1b98a837e55b29ec2b0307da7aa9f0dfec9ffad9f8e43578a689d",
     # V01 public bibliographic/game metadata; no primary-byte or method approval.
     "docs/literature_registry.json":
-        "5ebc7aec9411843fc1583ee6ed1f1c450c7c72fc6cf4f76543007fb60f99c8a8",
+        "30f2f54ef651433224619d8cc0897fe8e4712bffc37392ee26c59b7396e02a03",
     # U02 reviewed, not-deployed contract example; no runtime or security approval.
     "examples/agent_harness_policy.json":
         "32db2e5ff4bdeb5505f9e4b38b4b0bef81fa75940aab387d97d8b01005a35df2",

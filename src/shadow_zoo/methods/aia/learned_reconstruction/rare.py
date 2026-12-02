@@ -178,7 +178,7 @@ def hierarchical_shrink_time_distribution(
     alpha_block: float,
     alpha_local: float,
 ) -> tuple[TimeDistributionBatch, dict]:
-    """Shrink global to sex/prefecture block, then to a local QI estimate."""
+    """Shrink global to sex/region block, then to a local QI estimate."""
     batches = (global_distribution, block_distribution, local_distribution)
     for batch in batches:
         validate_time_distribution(batch)
@@ -205,7 +205,7 @@ def hierarchical_shrink_time_distribution(
     local_n = np.asarray(local_support, dtype=float)
     diagnostics = {
         "query_ids": list(result.query_ids),
-        "parent_levels": ["global", "sex_prefecture_block", "qi_local"],
+        "parent_levels": ["global", "sex_region_block", "qi_local"],
         "block_n_eff": block_n.tolist(),
         "local_n_eff": local_n.tolist(),
         "block_local_fraction": (block_n / (block_n + alpha_block)).tolist(),

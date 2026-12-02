@@ -18,10 +18,10 @@ NUMERIC = ("age", "BMI", "SBP", "TG", "HDL", "ALT", "FPG")
 PREDICTORS = ("age", "BMI", "SBP", "FPG", "TG", "HDL", "ALT")
 
 
-BLOCKS = (("age", "sex", "prefecture", "smoking"), ("BMI", "SBP", "FPG"), ("TG", "HDL", "ALT"))
+BLOCKS = (("age", "sex", "region", "smoking"), ("BMI", "SBP", "FPG"), ("TG", "HDL", "ALT"))
 
 
-CATEGORIES = ("sex", "prefecture", "smoking")
+CATEGORIES = ("sex", "region", "smoking")
 
 
 OUTCOMES = ("time", "onset", "death")
@@ -40,8 +40,8 @@ def fit_arf(member: pd.DataFrame, schema: dict, seed: int) -> pd.DataFrame:
     if version("arfpy") != "0.1.1":
         raise ValueError("Expected arfpy 0.1.1")
     source = member.loc[:, COLUMNS].copy()
-    levels = sorted(source.prefecture.astype(str).unique())
-    source["prefecture"] = source.prefecture.map(dict(zip(levels, range(len(levels))))).astype(
+    levels = sorted(source.region.astype(str).unique())
+    source["region"] = source.region.map(dict(zip(levels, range(len(levels))))).astype(
         float
     )
     state = np.random.get_state()
@@ -58,8 +58,8 @@ def fit_arf(member: pd.DataFrame, schema: dict, seed: int) -> pd.DataFrame:
         np.random.set_state(state)
         if compatibility:
             del np.in1d
-    codes = result.prefecture.to_numpy(float).round().astype(int).clip(0, len(levels) - 1)
-    result["prefecture"] = np.asarray(levels)[codes]
+    codes = result.region.to_numpy(float).round().astype(int).clip(0, len(levels) - 1)
+    result["region"] = np.asarray(levels)[codes]
     for c in ("sex", "smoking", "onset", "death"):
         result[c] = result[c].round().clip(0, 1).astype(int)
     result["age"] = result.age.round().clip(*schema["age_range"]).astype(int)
@@ -92,6 +92,8 @@ class ConditionalEvents:
         self.rates = [float(member[c].mean()) for c in ("onset", "death")]
         self.beta, self.time_beta, self.residuals = {}, {}, {}
         days = np.rint(frame.time.to_numpy() * 365.25).astype(int)
+        # Visible administrative endpoint; events fall at least one day earlier.
+        self.horizon_days = max(int(days.max()), 2)
         for cause in ("onset", "death"):
             y = frame[cause].to_numpy(float)
             beta = np.zeros(x.shape[1])
@@ -114,7 +116,7 @@ class ConditionalEvents:
                 residuals = np.array([0.0])
             else:
                 design, w = x[selected], weights[selected]
-                target = np.log(days[selected].astype(float).clip(1, 3651))
+                target = np.log(days[selected].astype(float).clip(1, self.horizon_days - 1))
                 time_beta = self.solve(
                     design.T @ (design * w[:, None]) + penalty, design.T @ (target * w)
                 )
@@ -154,18 +156,20 @@ class ConditionalEvents:
             chosen[cause] = rows
             available[rows] = False
             out[cause] = np.isin(np.arange(len(out)), rows).astype(int)
-        days = np.full(len(out), 3652, dtype=int)
+        last = self.horizon_days - 1
+        years = np.arange(max(self.horizon_days // 365, 1))
+        days = np.full(len(out), self.horizon_days, dtype=int)
         onset = chosen["onset"]
         residuals = self.residuals["onset"]
         sampled = residuals[rng.integers(0, len(residuals), len(onset))]
-        days[onset] = np.exp(x[onset] @ self.time_beta["onset"] + sampled).round().clip(1, 3651)
+        days[onset] = np.exp(x[onset] @ self.time_beta["onset"] + sampled).round().clip(1, last)
         for row in chosen["death"]:
             age = float(out.iloc[row].age)
             z0 = (age - self.mean[0]) / max(self.scale[0], 1e-6)
-            z = (age + np.arange(10) - self.mean[0]) / max(self.scale[0], 1e-6)
+            z = (age + years - self.mean[0]) / max(self.scale[0], 1e-6)
             logw = self.beta["death"][1] * (z - z0) + self.beta["death"][8] * (z * z - z0 * z0)
             w = np.exp(logw.clip(-8, 8))
-            year = int(rng.choice(np.arange(10), p=w / w.sum()))
-            days[row] = min(year * 365 + int(rng.integers(1, 366)), 3651)
+            year = int(rng.choice(years, p=w / w.sum()))
+            days[row] = min(year * 365 + int(rng.integers(1, 366)), last)
         out["time"] = days / 365.25
         return out

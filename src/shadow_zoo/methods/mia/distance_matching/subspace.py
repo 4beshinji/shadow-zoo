@@ -1,4 +1,4 @@
-"""Visible-input kernels for the PV15 resource pilot, distinct from paper reproduction."""
+"""Visible-input kernels distinct from paper reproduction."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from shadow_zoo.methods.common.tabular import BLOCKS, encode_reference
 def subspace_linkage(
     release: pd.DataFrame, reference: pd.DataFrame, query: pd.DataFrame, neighbors: tuple[int, ...]
 ) -> dict[int, np.ndarray]:
-    """PM03 Cup adapter: mean pairwise Jaccard of neighbor sets, minus reference value.
+    """Subspace adapter: mean pairwise Jaccard of neighbor sets, minus reference value.
 
     Every row tied at the k-th distance belongs to the set. This is an MIA signal,
     not Anonymeter's calibrated linkability risk estimate.

@@ -213,7 +213,7 @@ DP、実人口保護、実dataownerの公開承認を意味しない。
 
 以下を読取専用で取得・保存する。行番号は説明用であり、file hashとAST symbolを照合の正本にする。
 現Zooのtabular/panel/tracesは原票current_evidence hashと一致する。
-元Cup snapshotは `.local/pwscup2026/artifacts/aia-information-public-20261015-r1/source_snapshot/pwscup/cup2026/`。
+元snapshotは非公開の保管先にある。
 元panelの4関数とtracesの2関数ASTは現Zooと同一。noise_roundingはfingerprint/donor等が同一だが
 backend import等の移設差分があり、generate/validator全体の一致とはしない。
 

@@ -157,7 +157,7 @@ def test_legal_matrix_path_expands_then_seed_guard_stops_prepare_before_audit_or
 def clinical_inputs(root):
     values = {
         "age": [45, 50, 55, 60], "sex": [0, 1, 0, 1],
-        "prefecture": ["a", "b", "a", "b"], "BMI": [20.0, 21.0, 22.0, 23.0],
+        "region": ["a", "b", "a", "b"], "BMI": [20.0, 21.0, 22.0, 23.0],
         "SBP": [110.0, 120.0, 130.0, 140.0], "TG": [100.0, 110.0, 120.0, 130.0],
         "HDL": [40.0, 45.0, 50.0, 55.0], "ALT": [15.0, 20.0, 25.0, 30.0],
         "smoking": [0, 0, 1, 1], "FPG": [80.0, 90.0, 100.0, 110.0],

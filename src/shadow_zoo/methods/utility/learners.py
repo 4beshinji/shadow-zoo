@@ -1,4 +1,4 @@
-"""Independent numeric-array utility learners; no Cup/schema/truth dependency.
+"""Independent numeric-array utility learners; no schema/truth dependency.
 
 Fresh backend estimators are fitted once. Model objects retain a live estimator,
 not a portable artifact codec; a fingerprint catches later accidental mutation.

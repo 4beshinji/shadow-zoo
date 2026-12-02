@@ -1,4 +1,4 @@
-"""Explore three structural Golden-data interventions on a frozen release.
+"""Explore three structural interventions on a frozen release.
 
 Generation reads only the team's member data, permitted background, and C.
 The later attack evaluation is a separate stage with separately frozen inputs."""
@@ -117,7 +117,7 @@ def transform(release: pd.DataFrame, inputs: dict, recipe: dict) -> tuple[pd.Dat
         donor = background.iloc[selected].reset_index(drop=True)
         y = _scaled(donor, inputs["member"])
         cost = cdist(x, y, metric="sqeuclidean")
-        for column in ("sex", "smoking", "prefecture"):
+        for column in ("sex", "smoking", "region"):
             cost += 0.5 * (
                 release[column].astype(str).to_numpy()[:, None]
                 != donor[column].astype(str).to_numpy()[None, :]

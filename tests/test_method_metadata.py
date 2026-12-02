@@ -573,7 +573,7 @@ def test_input_demands_table_matches_source_snapshot_and_captured_ownership(owne
     assert len(historical_h07) == 454
     historical_ids = "\0".join(entry["setting_id"] for entry in historical_h07)
     assert hashlib.sha256(historical_ids.encode()).hexdigest() == (
-        "f2245f5c1d7f3ace00b4acdf5ad0d553b772f0d108303b1257310a6d760193f6"
+        "a4bea2a884902ff5c58410d1b58aed81ce26d632e126eafeec16994c8833f39b"
     )
     for entry in historical_h07:
         assert "minimum" in " ".join(entry["oracle_expectations"])

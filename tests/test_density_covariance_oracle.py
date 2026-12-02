@@ -79,7 +79,7 @@ def _frame(rows, clinical):
     numeric = [c for c in COLUMNS if c not in CATEGORICAL]
     frame = pd.DataFrame(rows, columns=numeric)
     for c in CATEGORICAL:
-        frame[c] = "a" if c == "prefecture" else 0
+        frame[c] = "a" if c == "region" else 0
     return frame.loc[:, COLUMNS]
 
 

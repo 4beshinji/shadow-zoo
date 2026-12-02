@@ -1,8 +1,8 @@
-"""Reassign synthetic prefectures with balanced conditional matching.
+"""Reassign synthetic regions with balanced conditional matching.
 
 Only the caller's member and parent release are used. Each assignment retains
-the exact prefecture multiset while reducing linkage to the nearest member's
-prefecture in visible clinical space."""
+the exact region multiset while reducing linkage to the nearest member's
+region in visible clinical space."""
 
 from __future__ import annotations
 
@@ -18,23 +18,23 @@ from shadow_zoo.methods.generators.forest.submission import NUMERIC, detected_ra
 
 def method_specs() -> dict[str, dict]:
     return {
-        "golden_prefecture_assignment_b00_p10": {
-            "kind": "prefecture_assignment",
+        "region_assignment_b00_p10": {
+            "kind": "region_assignment",
             "age_band": 0,
             "fraction": 0.10,
         },
-        "golden_prefecture_assignment_b00_p30": {
-            "kind": "prefecture_assignment",
+        "region_assignment_b00_p30": {
+            "kind": "region_assignment",
             "age_band": 0,
             "fraction": 0.30,
         },
-        "golden_prefecture_assignment_b10_p10": {
-            "kind": "prefecture_assignment",
+        "region_assignment_b10_p10": {
+            "kind": "region_assignment",
             "age_band": 10,
             "fraction": 0.10,
         },
-        "golden_prefecture_assignment_b10_p30": {
-            "kind": "prefecture_assignment",
+        "region_assignment_b10_p30": {
+            "kind": "region_assignment",
             "age_band": 10,
             "fraction": 0.30,
         },
@@ -47,20 +47,20 @@ def _clinical(data: pd.DataFrame, center: np.ndarray, scale: np.ndarray) -> np.n
 
 
 def transform(release: pd.DataFrame, inputs: dict, recipe: dict) -> tuple[pd.DataFrame, dict]:
-    """Assign the selected prefecture multiset within outcome/category strata."""
+    """Assign the selected region multiset within outcome/category strata."""
     member, _, _, _, schema = _inputs(inputs)
     validate_visible(release, COLUMNS)
     if len(release) != len(member):
         raise ValueError("Release/member row count mismatch")
-    if recipe.get("kind") != "prefecture_assignment":
-        raise ValueError("Unknown prefecture assignment mechanism")
+    if recipe.get("kind") != "region_assignment":
+        raise ValueError("Unknown region assignment mechanism")
     age_band, fraction, seed = (
         int(recipe["age_band"]),
         float(recipe["fraction"]),
         int(recipe["seed"]),
     )
     if age_band not in {0, 10} or not np.isfinite(fraction) or not 0 < fraction <= 1:
-        raise ValueError("Invalid prefecture assignment configuration")
+        raise ValueError("Invalid region assignment configuration")
     if not 0 <= seed < 2**32:
         raise ValueError("seed must be uint32")
     original = release.loc[:, COLUMNS].reset_index(drop=True)
@@ -74,9 +74,9 @@ def transform(release: pd.DataFrame, inputs: dict, recipe: dict) -> tuple[pd.Dat
     distance, neighbor = (
         NearestNeighbors(n_neighbors=1).fit(member_vector).kneighbors(release_vector)
     )
-    nearest_prefecture = member.prefecture.to_numpy()[neighbor[:, 0]]
-    original_prefecture = original.prefecture.to_numpy()
-    result_prefecture = original_prefecture.copy()
+    nearest_region = member.region.to_numpy()[neighbor[:, 0]]
+    original_region = original.region.to_numpy()
+    result_region = original_region.copy()
     keys = original.loc[:, ["onset", "death", "sex", "smoking"]].copy()
     keys["rare"] = rare
     keys["age_band"] = 0 if age_band == 0 else original.age.to_numpy() // age_band
@@ -95,9 +95,9 @@ def transform(release: pd.DataFrame, inputs: dict, recipe: dict) -> tuple[pd.Dat
             ]
         ]
         selected = rng.choice(pool, count, replace=False)
-        values = original_prefecture[selected]
-        cost = 10.0 * (values[None, :] == nearest_prefecture[selected, None])
-        cost += 1.0 * (values[None, :] == original_prefecture[selected, None])
+        values = original_region[selected]
+        cost = 10.0 * (values[None, :] == nearest_region[selected, None])
+        cost += 1.0 * (values[None, :] == original_region[selected, None])
         local_distance = release_vector[selected]
         cost += 0.01 * np.linalg.norm(
             local_distance[:, None, :] - local_distance[None, :, :],
@@ -105,25 +105,25 @@ def transform(release: pd.DataFrame, inputs: dict, recipe: dict) -> tuple[pd.Dat
         )
         cost += 0.01 * rng.gumbel(size=cost.shape)
         recipients, donors = linear_sum_assignment(cost)
-        result_prefecture[selected[recipients]] = values[donors]
+        result_region[selected[recipients]] = values[donors]
         selected_count += count
     out = original.copy()
-    out["prefecture"] = result_prefecture
+    out["region"] = result_region
     validate_visible(out, COLUMNS)
     if not np.array_equal(detected_rare(out, schema["rare_detector"]), rare):
-        raise ValueError("Detected rare state changed during prefecture assignment")
+        raise ValueError("Detected rare state changed during region assignment")
     return out, {
         "kind": recipe["kind"],
         "age_band": age_band,
         "fraction": fraction,
         "seed": seed,
         "selected_rows": selected_count,
-        "changed_prefecture_rows": int(np.count_nonzero(result_prefecture != original_prefecture)),
-        "nearest_member_prefecture_matches_before": int(
-            np.count_nonzero(original_prefecture == nearest_prefecture)
+        "changed_region_rows": int(np.count_nonzero(result_region != original_region)),
+        "nearest_member_region_matches_before": int(
+            np.count_nonzero(original_region == nearest_region)
         ),
-        "nearest_member_prefecture_matches_after": int(
-            np.count_nonzero(result_prefecture == nearest_prefecture)
+        "nearest_member_region_matches_after": int(
+            np.count_nonzero(result_region == nearest_region)
         ),
         "detected_rare": int(rare.sum()),
     }

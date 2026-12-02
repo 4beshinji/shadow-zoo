@@ -52,5 +52,6 @@ def predict_aia(features: pd.DataFrame, donors: dict) -> pd.DataFrame:
             ("mean8", values.mean(axis=1)),
             ("window8", window8(values)),
         ):
-            result[f"aia:golden_attack_candidates:{space}:{transform}"] = np.maximum(0, answers)
+            name = f"aia:conditional_window_candidates:{space}:{transform}"
+            result[name] = np.maximum(0, answers)
     return pd.DataFrame(result)

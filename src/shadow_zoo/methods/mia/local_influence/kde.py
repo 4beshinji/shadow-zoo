@@ -1,4 +1,4 @@
-"""Visible-input kernels for the PV15 resource pilot, distinct from paper reproduction."""
+"""Visible-input kernels distinct from paper reproduction."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def local_influence(
     neighbors: tuple[int, ...],
     bandwidth: float,
 ) -> dict[int, np.ndarray]:
-    """PM02 adapter: sum log KDE(R+x)/KDE(R) near x with the same bandwidth.
+    """Local-influence adapter: sum log KDE(R+x)/KDE(R) near x with the same bandwidth.
 
     Tied distances are ordered lexicographically by encoded feature values.
     The unchanged reference KDE is evaluated once for each release row.

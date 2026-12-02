@@ -1,4 +1,4 @@
-"""Visible-input kernels for the PV15 resource pilot, distinct from paper reproduction."""
+"""Visible-input kernels distinct from paper reproduction."""
 
 from __future__ import annotations
 

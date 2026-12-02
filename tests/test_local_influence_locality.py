@@ -27,7 +27,7 @@ KERNELS = {"canonical": kde.local_influence, "legacy": tabular.local_influence}
 CLINICAL_COLUMNS = (
     "age",
     "sex",
-    "prefecture",
+    "region",
     "BMI",
     "SBP",
     "TG",
@@ -39,7 +39,7 @@ CLINICAL_COLUMNS = (
     "onset",
     "death",
 )
-CLINICAL_CATEGORICAL = {"sex", "prefecture", "smoking", "onset", "death"}
+CLINICAL_CATEGORICAL = {"sex", "region", "smoking", "onset", "death"}
 PAIRED_RELEASE = (-1.5, -1.0, -0.5, 0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 2.5)
 PAIRED_QUERY = (1.25, -0.6, 0.5, 1.25)
 

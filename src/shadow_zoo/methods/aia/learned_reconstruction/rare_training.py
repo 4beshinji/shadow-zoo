@@ -22,9 +22,10 @@ from shadow_zoo.methods.common.aia_contracts import VisibleAIAEpisode, validate_
 from shadow_zoo.methods.common.detector_geometry import distances
 from shadow_zoo.methods.common.shadow_features import frame_hash, visible_features
 from shadow_zoo.methods.common.tabular import COLUMNS, QI, encode_reference
+from shadow_zoo.methods.common.time_grid import WINDOW
 from shadow_zoo.methods.common.training_validation import validate_aia_truth
 
-SCHEMA = "golden-data-rare-expert-v1"
+SCHEMA = "rare-expert-v1"
 
 DEFAULT_SETTINGS = {"n_estimators": 48, "max_depth": 10, "min_samples_leaf": 8, "n_jobs": 1}
 
@@ -49,7 +50,7 @@ def _neighborhood(
     proxy_weights = weights * rare[chosen]
     proxy_mass = proxy_weights.sum(axis=1)
     proxy_normalized = proxy_weights / np.maximum(proxy_mass[:, None], 1e-300)
-    hits = abs(frame.time.to_numpy(float)[chosen, None] - ACTIONS) <= 0.5
+    hits = abs(frame.time.to_numpy(float)[chosen, None] - ACTIONS) <= WINDOW
     return {
         "rare_rate": (normalized * rare[chosen]).sum(axis=1).clip(0, 1),
         "event_rate": (normalized * frame.onset.to_numpy(float)[chosen]).sum(axis=1).clip(0, 1),
@@ -161,7 +162,7 @@ def fit_rare_expert(
         feature_names = names
         matrices.append(matrix)
         labels.append(2 * aligned.is_rare.to_numpy(int) + aligned.label.eq("control").to_numpy(int))
-        hits.append((abs(aligned.time.to_numpy(float)[:, None] - ACTIONS) <= 0.5).astype(float))
+        hits.append((abs(aligned.time.to_numpy(float)[:, None] - ACTIONS) <= WINDOW).astype(float))
         evidence.append(
             {
                 "episode_id": episode_id,

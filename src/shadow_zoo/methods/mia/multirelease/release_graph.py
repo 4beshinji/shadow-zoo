@@ -327,7 +327,7 @@ def predict_cross_release(
     frame = pd.DataFrame(
         {
             "challenge_row_id": query.challenge_row_id.to_numpy(),
-            **{f"aia:golden_attack_cross_release:{s}": answers[s] for s in SETTINGS},
+            **{f"aia:cross_release_window:{s}": answers[s] for s in SETTINGS},
         }
     )
     diagnostics["rows"] = len(frame)

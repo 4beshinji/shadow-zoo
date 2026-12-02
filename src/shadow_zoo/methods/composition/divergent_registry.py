@@ -1,4 +1,4 @@
-"""Execute Golden feedback on sealed SC populations with separate stage processes.
+"""Execute feedback on sealed SC populations with separate stage processes.
 
 This integration batch reopens development populations. It regenerates attacks,
 fits population-weighted fixed selectors on training populations, and evaluates

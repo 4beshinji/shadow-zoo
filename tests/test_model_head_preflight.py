@@ -286,7 +286,7 @@ def test_native_event_validator_runs_before_official_baseline(event_prior, episo
                                 artifact_sha256=DIGEST)
     assert calls == ["native_validator"]
     event_prior.feature_names = ()
-    monkeypatch.setattr(baseline, "_official_1nn", never_predict)
+    monkeypatch.setattr(baseline, "_reference_1nn", never_predict)
     monkeypatch.setattr(event_prior.classifier, "predict_proba", never_predict)
     with pytest.raises(InputContractError):
         baseline.predict_baseline_strict(baseline.TRAINED_EVENT_ID, episode,
@@ -302,7 +302,7 @@ def test_mixture_delegates_gate_validation_before_any_prediction(name, event_pri
         calls.append((expert, gate))
         raise ValueError("synthetic invalid native gate; not exposed")
     monkeypatch.setattr(event_mixture, "validate_mixture_binding", validate)
-    monkeypatch.setattr(baseline, "_official_1nn", never_predict)
+    monkeypatch.setattr(baseline, "_reference_1nn", never_predict)
     monkeypatch.setattr(event_prior.classifier, "predict_proba", never_predict)
     with pytest.raises(InputContractError) as caught:
         baseline.predict_baseline_strict(
@@ -403,7 +403,7 @@ def test_event_classifier_resource_and_type_precede_any_prediction(change, event
                                                                   monkeypatch):
     event_prior.classifier = {"none": None, "untrained": RandomForestClassifier(),
                               "unknown_custom": CustomHead()}[change]
-    monkeypatch.setattr(baseline, "_official_1nn", never_predict)
+    monkeypatch.setattr(baseline, "_reference_1nn", never_predict)
     expected = InputContractError if change == "unknown_custom" else MethodDependencyError
     with pytest.raises(expected):
         baseline.predict_baseline_strict(baseline.TRAINED_EVENT_ID, episode,
@@ -434,7 +434,7 @@ def test_event_forest_inner_width_is_checked_before_any_head_call(
 ):
     event_prior.classifier.estimators_[0] = classifier(width=2).estimators_[0]
     monkeypatch.setattr(event_prior.classifier, "predict_proba", never_predict)
-    monkeypatch.setattr(baseline, "_official_1nn", never_predict)
+    monkeypatch.setattr(baseline, "_reference_1nn", never_predict)
     with pytest.raises(InputContractError):
         baseline.predict_baseline_strict(baseline.TRAINED_EVENT_ID, episode,
                                          {"event_prior": event_prior}, artifact_sha256=DIGEST)

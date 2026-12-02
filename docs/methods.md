@@ -109,6 +109,21 @@ ownershipとH07の入力需要をtable_kind別の閉じたfieldへ分け、実�
 source追跡、public-tree技術検査、原著忠実性と接続承認、ownerの公開権利判断を別に扱います。
 
 
+## Clinical profile
+
+The `clinical.*` methods use a fixed profile of 13 roles declared in
+`methods/common/tabular.py`. Every role is required; `ClinicalColumns` maps them to
+actual column names. Use the `tabular.*` methods for other tables.
+
+- `methods/common/time_grid.py` declares the default follow-up horizon (10 years), hit
+  window (0.5) and answer step (0.5). Learned AIA heads depend on the resulting answer
+  grid, so these values cannot be changed without refitting the heads.
+- `ConditionalEvents` takes the administrative endpoint from the largest visible time.
+- `two_layer` and `rare_repair` take `target_count` and `reference_rows`. The rare count
+  is scaled by generated rows / `reference_rows`.
+- `aia_reference_1nn`, `mia_reference_kde` and `reference_copula` correspond to the
+  reference attacks and defense of PWS Cup 2026. Their output is not an official score.
+
 ## H07-W01 observed input demands
 
 `method_input_demands.toml` records the visible-role envelope, actual value reads,
@@ -120,14 +135,14 @@ the line ranges in each reason locate the corresponding source body. A source
 trace records current consumption. It is not a measured proof of minimum inputs.
 In clinical rows, N/NUMERIC means age, BMI, SBP, TG, HDL, ALT and FPG;
 clinical-six omits age, and O means time, onset and death. QI means age,
-SBP, TG, HDL, ALT, sex and prefecture. These aliases never impose clinical
+SBP, TG, HDL, ALT, sex and region. These aliases never impose clinical
 columns on a schema-general or selected-array API.
 
 Clinical/schema/profile validation, selected numerical values, copied row payload,
 eager panel intermediates and tie-only full-row sorts are recorded separately.
 In particular, selecting a distance/trace/residual panel output still computes its
 shared panel. The direct trace panel reads numeric clinical columns, sex and
-prefecture rather than the complete clinical schema; the clinical profile has a
+region rather than the complete clinical schema; the clinical profile has a
 separate complete-schema guard. DOMIAS selected numeric columns differ from the
 full ordinal/one-hot Gen-LRA settings. The schema-general local-influence array
 kernel needs selected encoded dimensions; its clinical caller has its own guard.

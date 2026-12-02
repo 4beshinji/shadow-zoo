@@ -137,7 +137,7 @@ def test_clinical_backend_change_requires_a_distinct_review():
     from .test_audit_backend_binding import _binding
 
     requests = [{"id": "nearest", "mechanism": "baseline",
-                 "parameters": {"setting": "aia_official_1nn"}}]
+                 "parameters": {"setting": "aia_reference_1nn"}}]
     task = AttributeTask(ROLES.roles["time"], tuple(ROLES.roles[c] for c in QI))
     c, b, q = frame(24, 1), frame(32, 2), frame(3, 3).loc[:, task.known_columns]
     with using_backends(MethodBackends(
@@ -178,7 +178,7 @@ def test_configured_clinical_contract_also_binds_backend():
         unchanged = configured.setting_contract(request, SCHEMA, "generator", profile=profile)
     assert unchanged == original
     # Contract metadata only: these sentinels do not execute or replace copula.
-    request = {"id": "copula", "method": "clinical.generator.official_copula", "parameters": {}}
+    request = {"id": "copula", "method": "clinical.generator.reference_copula", "parameters": {}}
     with using_backends(MethodBackends(
         generate_release=_release_a, bindings=(_binding(_release_a, "generate_release"),)
     )):

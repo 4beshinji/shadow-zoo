@@ -1,4 +1,4 @@
-"""Open, replayable processing hypotheses for utility-conditioned Golden attacks.
+"""Open, replayable processing hypotheses for utility-conditioned attacks.
 
 Mechanism identities differ from parameter settings and seeds. Generation accepts
 only a simulated/own member cohort, permitted background and schema configuration.
@@ -23,6 +23,7 @@ from shadow_zoo.methods.common.tabular import (
     encode_reference,
     validate_visible,
 )
+from shadow_zoo.methods.common.time_grid import TIME_ATOMS
 from shadow_zoo.methods.generators.forest.submission import NUMERIC, OUTCOMES
 
 CLINICAL = tuple(c for c in NUMERIC if c != "age")
@@ -38,7 +39,7 @@ SCOPES = {
 BLOCKS = {
     "clinical": CLINICAL,
     "outcome": OUTCOMES,
-    "demographic": ("age", "sex", "prefecture", "smoking"),
+    "demographic": ("age", "sex", "region", "smoking"),
 }
 
 
@@ -56,7 +57,7 @@ MECHANISMS = (
     "quantization",
     "background_replacement",
     "smoothed_bootstrap",
-    "official_copula",
+    "reference_copula",
     "outcome_copula",
     "clinical_scale",
     "independent_marginals",
@@ -92,7 +93,7 @@ def recipes(seeds: tuple[int, ...] = (26100601, 26100602)) -> list[dict]:
     for fraction in (0.001, 0.003, 0.01, 0.03, 0.1, 1.0):
         settings.append({"mechanism": "outcome_swap", "fraction": fraction})
         settings.append({"mechanism": "background_replacement", "fraction": fraction})
-        for column in ("prefecture", "sex", "smoking"):
+        for column in ("region", "sex", "smoking"):
             settings.append(
                 {"mechanism": "category_permutation", "fraction": fraction, "column": column}
             )
@@ -106,7 +107,7 @@ def recipes(seeds: tuple[int, ...] = (26100601, 26100602)) -> list[dict]:
         settings.append({"mechanism": "quantization", "width": width, "scope": scope})
     for scale in (0.001, 0.003, 0.01, 0.03, 0.1, 0.3):
         settings.append({"mechanism": "smoothed_bootstrap", "scale": scale})
-    settings.append({"mechanism": "official_copula"})
+    settings.append({"mechanism": "reference_copula"})
     for width, shrinkage in product((0.25, 1.0, 5.0), (0.0, 0.5, 1.0)):
         settings.append(
             {"mechanism": "outcome_copula", "time_bin_width": width, "shrinkage": shrinkage}
@@ -150,7 +151,7 @@ def validate_recipe(recipe: dict) -> None:
         "quantization": ("width", "scope"),
         "background_replacement": ("fraction",),
         "smoothed_bootstrap": ("scale",),
-        "official_copula": (),
+        "reference_copula": (),
         "outcome_copula": ("time_bin_width", "shrinkage"),
         "clinical_scale": ("column", "factor", "fraction"),
         "independent_marginals": ("fraction",),
@@ -165,7 +166,7 @@ def validate_recipe(recipe: dict) -> None:
     if "block" in recipe and recipe["block"] not in BLOCKS:
         raise ValueError("Unknown generator block")
     if kind == "category_permutation" and recipe["column"] not in (
-        "prefecture",
+        "region",
         "sex",
         "smoking",
     ):
@@ -251,7 +252,7 @@ def generate(
     elif kind in ("conditional_block_swap", "local_mixup"):
         block = BLOCKS[recipe["block"]] if kind == "conditional_block_swap" else scope
         conditioning = tuple(
-            c for c in NUMERIC + ("sex", "prefecture", "smoking") if c not in block
+            c for c in NUMERIC + ("sex", "region", "smoking") if c not in block
         )
         donors = _donors(source, background, conditioning, recipe["neighbors"], rng)
         if kind == "conditional_block_swap":
@@ -291,15 +292,15 @@ def generate(
         ].to_numpy()
     elif kind == "clinical_scale":
         result.loc[selected, recipe["column"]] *= recipe["factor"]
-    elif kind in ("official_copula", "outcome_copula"):
+    elif kind in ("reference_copula", "outcome_copula"):
         from shadow_zoo.methods.backends import (
-            activate_reference as activate_official_kit,
+            activate_reference as activate_reference_kit,
         )
         from shadow_zoo.methods.backends import (
             generate_reference_release as generate_release,
         )
 
-        activate_official_kit()
+        activate_reference_kit()
         result = generate_release(source, background, recipe, config)
     elif kind not in MECHANISMS:
         from shadow_zoo.methods.generators.rare_survival.processing import transform
@@ -366,7 +367,7 @@ def fingerprint(release: pd.DataFrame, background: pd.DataFrame) -> tuple[np.nda
             add(f"corr:{first}:{numeric[j]}", corr[i, j])
     add("duplicate_fraction", release.duplicated().mean())
     add("duplicate_qi_fraction", release.duplicated(subset=list(QI)).mean())
-    for t in (0.0, 0.5, 9.5, 10.0):
+    for t in TIME_ATOMS:
         add(f"time:atom:{t}", release.time.eq(t).mean())
     out = np.asarray(values)
     if not np.isfinite(out).all():

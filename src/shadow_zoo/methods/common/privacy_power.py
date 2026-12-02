@@ -1,6 +1,6 @@
 """Zero-FP support explanations for caller-declared fixed mechanism trials.
 
-This Cup/Zoo-original scope adapter does not run a mechanism, authenticate
+This Zoo-original scope adapter does not run a mechanism, authenticate
 independence, calculate general statistical power, or certify differential
 privacy.  Unknown/cluster/shared-query scopes have no confidence-bound fields.
 """

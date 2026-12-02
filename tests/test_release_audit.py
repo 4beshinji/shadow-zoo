@@ -155,7 +155,7 @@ def test_reviewed_public_literature_catalog_is_allowed_at_exact_document_path(pu
 
     raw = (public_copy / "docs/literature_registry.json").read_bytes()
     assert hashlib.sha256(raw).hexdigest() == (
-        "5ebc7aec9411843fc1583ee6ed1f1c450c7c72fc6cf4f76543007fb60f99c8a8"
+        "30f2f54ef651433224619d8cc0897fe8e4712bffc37392ee26c59b7396e02a03"
     )
     assert _inspect("docs/literature_registry.json", raw) == []
 

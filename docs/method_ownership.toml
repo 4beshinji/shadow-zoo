@@ -110,21 +110,21 @@ role = "entrypoint"
 source_id = "S016"
 path = "src/shadow_zoo/methods/generators/noise_rounding/processing.py"
 symbol = "generate"
-sha256 = "c7adb87a3ba330491814972e8840073a6d90346aaac4563915cd7b7f79ac8cdc"
+sha256 = "74fd65ccab472ce35ad609e10e1448e9a89b89be4d15a6ed28d6bc72c729bd63"
 role = "kernel"
 
 [[sources]]
 source_id = "S017"
 path = "src/shadow_zoo/methods/configured_clinical.py"
 symbol = "generate"
-sha256 = "2d88b4224740e50f844d0993ac7fb9134459163237734921dfd211989ec3a1ea"
+sha256 = "8a024bcc34d04c40ac6eef5368f28125a31a7c01861cf9ef7f8956503605c421"
 role = "profile"
 
 [[sources]]
 source_id = "S018"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "ClinicalColumns"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "profile"
 
 [[sources]]
@@ -138,14 +138,14 @@ role = "profile"
 source_id = "S020"
 path = "src/shadow_zoo/methods/configured_clinical.py"
 symbol = "RECIPE_FIELDS"
-sha256 = "2d88b4224740e50f844d0993ac7fb9134459163237734921dfd211989ec3a1ea"
+sha256 = "8a024bcc34d04c40ac6eef5368f28125a31a7c01861cf9ef7f8956503605c421"
 role = "declaration"
 
 [[sources]]
 source_id = "S021"
 path = "src/shadow_zoo/methods/backends.py"
 symbol = "generate_reference_release"
-sha256 = "a3711fea2a6ceef7b4705424d28d50f047e8e01eb70d6e39dc91460ae89fce3b"
+sha256 = "269e6f8d6aeda8bbac1e83697bf9872852c88b5bf321a7a2b4aa7ddf296b9bca"
 role = "backend_boundary"
 
 [[sources]]
@@ -180,42 +180,42 @@ role = "kernel"
 source_id = "S026"
 path = "src/shadow_zoo/methods/generators/exchange_mixture/conditional.py"
 symbol = "transform"
-sha256 = "715622d1fe939ddccb13d77d6bc819b721a47980286d953737c3d6a2485ea8b2"
+sha256 = "15ecb27f429ac5678403128f0d4cd4b15acb5f90c4c9913ce205725e63810fd3"
 role = "kernel"
 
 [[sources]]
 source_id = "S027"
 path = "src/shadow_zoo/methods/configured_clinical.py"
 symbol = "PARENT_FIELDS"
-sha256 = "2d88b4224740e50f844d0993ac7fb9134459163237734921dfd211989ec3a1ea"
+sha256 = "8a024bcc34d04c40ac6eef5368f28125a31a7c01861cf9ef7f8956503605c421"
 role = "declaration"
 
 [[sources]]
 source_id = "S028"
 path = "src/shadow_zoo/methods/generators/exchange_mixture/mixup.py"
 symbol = "transform"
-sha256 = "16e5ea564d6d17c97c6e421e2da2aeeffc6cf9a80b4f6d4f3e94d6ee52b349e4"
+sha256 = "63fd04dd6b25e04452ae5fdaa36319f67bdfed8c7723c87ac72a486577ea5b6c"
 role = "kernel"
 
 [[sources]]
 source_id = "S029"
 path = "src/shadow_zoo/methods/generators/rare_survival/risk_time.py"
 symbol = "transform"
-sha256 = "88f724fcedc17d4e7285406d644fb475671a73a758ebc04ce660af503588ab70"
+sha256 = "ca25fabfaf962a3d67f558106ff972b2140d6fbb0d8a09f603a01c431508164d"
 role = "kernel"
 
 [[sources]]
 source_id = "S030"
 path = "src/shadow_zoo/methods/generators/structure_transport/cox_nullspace.py"
 symbol = "transform"
-sha256 = "bed3b712d9e3d3eca229378fa25b3cba955873ea3da1ac30fe25598925025778"
+sha256 = "59edc1abe33c6609a9e244a626a6165de1d6e79f3cef115c518b3a699746b546"
 role = "kernel"
 
 [[sources]]
 source_id = "S031"
-path = "src/shadow_zoo/methods/generators/structure_transport/prefecture.py"
+path = "src/shadow_zoo/methods/generators/structure_transport/region.py"
 symbol = "transform"
-sha256 = "b86133c6c3beaefb75d76bd23c3c3d791170cb1865a02cfc8b0c1b1d805b7871"
+sha256 = "492216f871f639e14aae9a9c067fc3bce93b763ce5b82f28c59e2f52241fcc9b"
 role = "kernel"
 
 [[sources]]
@@ -229,28 +229,28 @@ role = "kernel"
 source_id = "S033"
 path = "src/shadow_zoo/methods/generators/structure_transport/seeded.py"
 symbol = "seeded_transform"
-sha256 = "0ca5a08f142202fd451326910d96dec8c24ca7149f8c6170efbcd8c33f4348f4"
+sha256 = "6bb61f68f7daf9cdb0f708a3939252f3145f03ced493fed12e819e9f76904d5c"
 role = "kernel"
 
 [[sources]]
 source_id = "S034"
 path = "src/shadow_zoo/methods/generators/exchange_mixture/legacy.py"
 symbol = "_partial_copy"
-sha256 = "efdd15a267fbdd939a1547a84eb714098e3daff5bcb87e4e60cdb6a36b2e0359"
+sha256 = "62b1560220d70b1b5194d59fe9998832aa31e73139934d232e6842a72a1645ae"
 role = "kernel"
 
 [[sources]]
 source_id = "S035"
 path = "src/shadow_zoo/methods/configured_clinical.py"
 symbol = "_legacy"
-sha256 = "2d88b4224740e50f844d0993ac7fb9134459163237734921dfd211989ec3a1ea"
+sha256 = "8a024bcc34d04c40ac6eef5368f28125a31a7c01861cf9ef7f8956503605c421"
 role = "profile"
 
 [[sources]]
 source_id = "S036"
 path = "src/shadow_zoo/methods/generators/exchange_mixture/legacy.py"
 symbol = "_rare_payload"
-sha256 = "efdd15a267fbdd939a1547a84eb714098e3daff5bcb87e4e60cdb6a36b2e0359"
+sha256 = "62b1560220d70b1b5194d59fe9998832aa31e73139934d232e6842a72a1645ae"
 role = "kernel"
 
 [[sources]]
@@ -369,21 +369,21 @@ role = "entrypoint"
 source_id = "S053"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "generate_bank"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S054"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "predict_mia_bank"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S055"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "predict_aia_bank"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "entrypoint"
 
 [[sources]]
@@ -495,147 +495,147 @@ role = "declaration"
 source_id = "S071"
 path = "src/shadow_zoo/methods/aia/event_survival/training.py"
 symbol = "fit_event_prior"
-sha256 = "9b4920e96e33def55a11c9d5e8625db2be0c86c947c2f5e44984cde15d0a402d"
+sha256 = "7239e812c6c892db4cb5a44bfe40fa55d816f6726ff20fac02a5f9ee3dbb6239"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S072"
 path = "src/shadow_zoo/methods/aia/event_survival/training.py"
 symbol = "fit_event_prior"
-sha256 = "9b4920e96e33def55a11c9d5e8625db2be0c86c947c2f5e44984cde15d0a402d"
+sha256 = "7239e812c6c892db4cb5a44bfe40fa55d816f6726ff20fac02a5f9ee3dbb6239"
 role = "kernel"
 
 [[sources]]
 source_id = "S073"
 path = "src/shadow_zoo/methods/aia/event_survival/training.py"
 symbol = "fit_event_prior"
-sha256 = "9b4920e96e33def55a11c9d5e8625db2be0c86c947c2f5e44984cde15d0a402d"
+sha256 = "7239e812c6c892db4cb5a44bfe40fa55d816f6726ff20fac02a5f9ee3dbb6239"
 role = "declaration"
 
 [[sources]]
 source_id = "S074"
 path = "src/shadow_zoo/methods/aia/learned_reconstruction/rare_training.py"
 symbol = "fit_rare_expert"
-sha256 = "63755c152cb1b3b1fe6f81cdd7c2575213dbf7fc5f0c29af3ff215f349d14ee5"
+sha256 = "d253876608ac72f5d9b86f3499cda0b4c782cc24ef4260f0c6900227ed684450"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S075"
 path = "src/shadow_zoo/methods/aia/learned_reconstruction/rare_training.py"
 symbol = "fit_rare_expert"
-sha256 = "63755c152cb1b3b1fe6f81cdd7c2575213dbf7fc5f0c29af3ff215f349d14ee5"
+sha256 = "d253876608ac72f5d9b86f3499cda0b4c782cc24ef4260f0c6900227ed684450"
 role = "kernel"
 
 [[sources]]
 source_id = "S076"
 path = "src/shadow_zoo/methods/aia/learned_reconstruction/rare_training.py"
 symbol = "fit_rare_expert"
-sha256 = "63755c152cb1b3b1fe6f81cdd7c2575213dbf7fc5f0c29af3ff215f349d14ee5"
+sha256 = "d253876608ac72f5d9b86f3499cda0b4c782cc24ef4260f0c6900227ed684450"
 role = "declaration"
 
 [[sources]]
 source_id = "S077"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "fit_mixture_gate"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S078"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "fit_mixture_gate"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "kernel"
 
 [[sources]]
 source_id = "S079"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "fit_mixture_gate"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "declaration"
 
 [[sources]]
 source_id = "S080"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "calibrate_mixture_gate"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S081"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "calibrate_mixture_gate"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "kernel"
 
 [[sources]]
 source_id = "S082"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "calibrate_mixture_gate"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "declaration"
 
 [[sources]]
 source_id = "S083"
 path = "src/shadow_zoo/methods/composition/tournament_learning.py"
 symbol = "fit_capability"
-sha256 = "aae894e0dd0388c740b157023dbbac94e36018e126801f55c9568df78d113622"
+sha256 = "f53fdd167d6272c75f45381d165fb8ac45a6648151f424a1b45c6a7e337843c8"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S084"
 path = "src/shadow_zoo/methods/composition/tournament_learning.py"
 symbol = "fit_capability"
-sha256 = "aae894e0dd0388c740b157023dbbac94e36018e126801f55c9568df78d113622"
+sha256 = "f53fdd167d6272c75f45381d165fb8ac45a6648151f424a1b45c6a7e337843c8"
 role = "kernel"
 
 [[sources]]
 source_id = "S085"
 path = "src/shadow_zoo/methods/composition/tournament_learning.py"
 symbol = "fit_capability"
-sha256 = "aae894e0dd0388c740b157023dbbac94e36018e126801f55c9568df78d113622"
+sha256 = "f53fdd167d6272c75f45381d165fb8ac45a6648151f424a1b45c6a7e337843c8"
 role = "declaration"
 
 [[sources]]
 source_id = "S086"
 path = "src/shadow_zoo/methods/generators/copula/lifecycle.py"
 symbol = "fit_generator"
-sha256 = "5102db647c9a660b8b577426ea0197f2ea4fefad2e6528d282fc1800d5930f16"
+sha256 = "fa3222de3b1a7aa2398b5ca40742420ea26a3e1e70e300be4f7a0c5351ae2542"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S087"
 path = "src/shadow_zoo/methods/generators/copula/lifecycle.py"
 symbol = "fit_generator"
-sha256 = "5102db647c9a660b8b577426ea0197f2ea4fefad2e6528d282fc1800d5930f16"
+sha256 = "fa3222de3b1a7aa2398b5ca40742420ea26a3e1e70e300be4f7a0c5351ae2542"
 role = "kernel"
 
 [[sources]]
 source_id = "S088"
 path = "src/shadow_zoo/methods/generators/copula/lifecycle.py"
 symbol = "fit_generator"
-sha256 = "5102db647c9a660b8b577426ea0197f2ea4fefad2e6528d282fc1800d5930f16"
+sha256 = "fa3222de3b1a7aa2398b5ca40742420ea26a3e1e70e300be4f7a0c5351ae2542"
 role = "declaration"
 
 [[sources]]
 source_id = "S089"
 path = "src/shadow_zoo/methods/generators/copula/lifecycle.py"
 symbol = "sample_generator"
-sha256 = "5102db647c9a660b8b577426ea0197f2ea4fefad2e6528d282fc1800d5930f16"
+sha256 = "fa3222de3b1a7aa2398b5ca40742420ea26a3e1e70e300be4f7a0c5351ae2542"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S090"
 path = "src/shadow_zoo/methods/generators/copula/lifecycle.py"
 symbol = "sample_generator"
-sha256 = "5102db647c9a660b8b577426ea0197f2ea4fefad2e6528d282fc1800d5930f16"
+sha256 = "fa3222de3b1a7aa2398b5ca40742420ea26a3e1e70e300be4f7a0c5351ae2542"
 role = "kernel"
 
 [[sources]]
 source_id = "S091"
 path = "src/shadow_zoo/methods/generators/copula/lifecycle.py"
 symbol = "sample_generator"
-sha256 = "5102db647c9a660b8b577426ea0197f2ea4fefad2e6528d282fc1800d5930f16"
+sha256 = "fa3222de3b1a7aa2398b5ca40742420ea26a3e1e70e300be4f7a0c5351ae2542"
 role = "declaration"
 
 [[sources]]
@@ -670,98 +670,98 @@ role = "declaration"
 source_id = "S096"
 path = "src/shadow_zoo/methods/generators/forest/submission.py"
 symbol = "fit_arf"
-sha256 = "5c5f8795b6bbcc2d98a4571efcd1c2c1fe931a7a345118faa9892bd438a0c141"
+sha256 = "50913d7233d9dfe718bb9ea8f1de3a9d410bc7ec6dd88969c541face41293c76"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S097"
 path = "src/shadow_zoo/methods/generators/forest/submission.py"
 symbol = "fit_arf"
-sha256 = "5c5f8795b6bbcc2d98a4571efcd1c2c1fe931a7a345118faa9892bd438a0c141"
+sha256 = "50913d7233d9dfe718bb9ea8f1de3a9d410bc7ec6dd88969c541face41293c76"
 role = "kernel"
 
 [[sources]]
 source_id = "S098"
 path = "src/shadow_zoo/methods/generators/forest/submission.py"
 symbol = "fit_arf"
-sha256 = "5c5f8795b6bbcc2d98a4571efcd1c2c1fe931a7a345118faa9892bd438a0c141"
+sha256 = "50913d7233d9dfe718bb9ea8f1de3a9d410bc7ec6dd88969c541face41293c76"
 role = "declaration"
 
 [[sources]]
 source_id = "S099"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "predict_profile"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S100"
 path = "src/shadow_zoo/methods/mia/distance_matching/panel.py"
 symbol = "predict_panel"
-sha256 = "ca3162e15e985548c590c359f79a6af78cbc73a9bbfe96956249e00d0f929c5f"
+sha256 = "93dd3a9c476e4f4e1c57ccdab6b89464826dc12e2f9cc05651db755c019a866e"
 role = "kernel"
 
 [[sources]]
 source_id = "S101"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "profile_contracts"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "profile"
 
 [[sources]]
 source_id = "S102"
 path = "src/shadow_zoo/methods/mia/processing_residual/traces.py"
 symbol = "predict_panel"
-sha256 = "4c22ceff856a6b41b546bb31110a966ef44bbf0c39f182ea594b22b36e406b96"
+sha256 = "d9df966b83bdc7991c662e27083904e5774b7d94f9d62461d709b4c6945d2950"
 role = "kernel"
 
 [[sources]]
 source_id = "S103"
 path = "src/shadow_zoo/methods/mia/processing_residual/panel.py"
 symbol = "predict_panel"
-sha256 = "f7e2fb8f989e757848a513f68042ef3e6e0a42914847f0f16855714c0548b43f"
+sha256 = "31a177a49ab049947f253fc645f9e5e025c94b3c60bb9ba07cc52fb1c9d61778"
 role = "kernel"
 
 [[sources]]
 source_id = "S104"
 path = "src/shadow_zoo/methods/mia/density_ratio/covariance.py"
 symbol = "density_attacks"
-sha256 = "8b5a99d5cc2bb80bef8c5b2e581c75d3ae5fba9209ffd03fe537294f107bdc50"
+sha256 = "93517b688071df56f973a3141a0689bad58d64661ceec34f313e4fe01db796c6"
 role = "kernel"
 
 [[sources]]
 source_id = "S105"
 path = "src/shadow_zoo/methods/mia/density_ratio/gaussian.py"
 symbol = "gaussian_log_density"
-sha256 = "2dd4b1d5223aa895722a600c24486da081fdb52a6c6cbcf259326c309228e5d2"
+sha256 = "5ad5e69374d0d54029370a261dde27b7b7061091dbc142e4ce2b3e84b340a15f"
 role = "kernel"
 
 [[sources]]
 source_id = "S106"
 path = "src/shadow_zoo/methods/mia/local_influence/kde.py"
 symbol = "local_influence"
-sha256 = "8d3d69a86148aa8e35118769baed28684632882468991a28193e085547c488cc"
+sha256 = "35fc64bc3b3ee2e62a910676d186be8e9ef1c93805e17d1f76f40a4b3dbd8694"
 role = "kernel"
 
 [[sources]]
 source_id = "S107"
 path = "src/shadow_zoo/methods/composition/divergent_registry.py"
 symbol = "divergent_predictions"
-sha256 = "8850500b1dd0feb5e1ea4762a0daacd4907c8aafddd3fc5699d59fa4a5b361c8"
+sha256 = "2d9ce652dbe4d0b381ab39b41066662cb6fccb8c622b3a7e576718fb5b4f0410"
 role = "kernel"
 
 [[sources]]
 source_id = "S108"
 path = "src/shadow_zoo/methods/composition/research_attacks.py"
 symbol = "predict_attacks"
-sha256 = "2a4af5e4d4226bcee801800caf63b5196bf2699ac48dd47122354088045b81da"
+sha256 = "91c0d0efbea1d07efb22efae2e73d99c2c70d81a554bd527cb31034160afdef2"
 role = "kernel"
 
 [[sources]]
 source_id = "S109"
 path = "src/shadow_zoo/methods/common/observations.py"
 symbol = "query_observations"
-sha256 = "0c66f50f7de46be20903520bbc6eeeacbd5cea170031fa7cd844da27ff2ac42d"
+sha256 = "08482e3d1bfae1216eb55d37713ab51dc1e577f5cd96698bfd52fa360e1e1c70"
 role = "kernel"
 
 [[sources]]
@@ -775,98 +775,98 @@ role = "kernel"
 source_id = "S111"
 path = "src/shadow_zoo/methods/aia/conditional_window/candidates.py"
 symbol = "predict_aia"
-sha256 = "0259c0784b7cefc2b221e3f42829b17706862794008f0e8401330168b968d788"
+sha256 = "f5959d3163bf5dc91237128379965fbdbc643d6f2abe800c40676da2a9097e92"
 role = "kernel"
 
 [[sources]]
 source_id = "S112"
 path = "src/shadow_zoo/methods/mia/distance_matching/subspace.py"
 symbol = "subspace_linkage"
-sha256 = "0410c0564a4865f2a5b7898a66cb54d3977fa7155d8c98fc4eb5c718afd9aa9c"
+sha256 = "dac99bdf0ff695fcbd7ce324e0c319ff289213c391db5857d60666d2329e00a1"
 role = "kernel"
 
 [[sources]]
 source_id = "S113"
 path = "src/shadow_zoo/methods/mia/multirelease/release_graph.py"
 symbol = "predict_cross_release"
-sha256 = "fdd43b69b6aabb7c869e56018cd1c4dd8546f575822aca63c053ab981746ebf9"
+sha256 = "cde1e52c4076d504108b22638c7b788d13a74b1888b87b696f22edbf749b1068"
 role = "kernel"
 
 [[sources]]
 source_id = "S114"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "predict_baseline"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "kernel"
 
 [[sources]]
 source_id = "S115"
 path = "src/shadow_zoo/methods/mia/distance_matching/panel.py"
 symbol = "predict_panel"
-sha256 = "ca3162e15e985548c590c359f79a6af78cbc73a9bbfe96956249e00d0f929c5f"
+sha256 = "93dd3a9c476e4f4e1c57ccdab6b89464826dc12e2f9cc05651db755c019a866e"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S116"
 path = "src/shadow_zoo/methods/mia/distance_matching/panel.py"
 symbol = "METHODS"
-sha256 = "ca3162e15e985548c590c359f79a6af78cbc73a9bbfe96956249e00d0f929c5f"
+sha256 = "93dd3a9c476e4f4e1c57ccdab6b89464826dc12e2f9cc05651db755c019a866e"
 role = "declaration"
 
 [[sources]]
 source_id = "S117"
 path = "src/shadow_zoo/methods/mia/processing_residual/traces.py"
 symbol = "predict_panel"
-sha256 = "4c22ceff856a6b41b546bb31110a966ef44bbf0c39f182ea594b22b36e406b96"
+sha256 = "d9df966b83bdc7991c662e27083904e5774b7d94f9d62461d709b4c6945d2950"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S118"
 path = "src/shadow_zoo/methods/mia/processing_residual/traces.py"
 symbol = "METHODS"
-sha256 = "4c22ceff856a6b41b546bb31110a966ef44bbf0c39f182ea594b22b36e406b96"
+sha256 = "d9df966b83bdc7991c662e27083904e5774b7d94f9d62461d709b4c6945d2950"
 role = "declaration"
 
 [[sources]]
 source_id = "S119"
 path = "src/shadow_zoo/methods/mia/processing_residual/panel.py"
 symbol = "predict_panel"
-sha256 = "f7e2fb8f989e757848a513f68042ef3e6e0a42914847f0f16855714c0548b43f"
+sha256 = "31a177a49ab049947f253fc645f9e5e025c94b3c60bb9ba07cc52fb1c9d61778"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S120"
 path = "src/shadow_zoo/methods/mia/processing_residual/panel.py"
 symbol = "METHODS"
-sha256 = "f7e2fb8f989e757848a513f68042ef3e6e0a42914847f0f16855714c0548b43f"
+sha256 = "31a177a49ab049947f253fc645f9e5e025c94b3c60bb9ba07cc52fb1c9d61778"
 role = "declaration"
 
 [[sources]]
 source_id = "S121"
 path = "src/shadow_zoo/methods/mia/density_ratio/covariance.py"
 symbol = "density_attacks"
-sha256 = "8b5a99d5cc2bb80bef8c5b2e581c75d3ae5fba9209ffd03fe537294f107bdc50"
+sha256 = "93517b688071df56f973a3141a0689bad58d64661ceec34f313e4fe01db796c6"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S122"
 path = "src/shadow_zoo/methods/mia/density_ratio/covariance.py"
 symbol = "METHODS"
-sha256 = "8b5a99d5cc2bb80bef8c5b2e581c75d3ae5fba9209ffd03fe537294f107bdc50"
+sha256 = "93517b688071df56f973a3141a0689bad58d64661ceec34f313e4fe01db796c6"
 role = "declaration"
 
 [[sources]]
 source_id = "S123"
 path = "src/shadow_zoo/methods/mia/multirelease/release_graph.py"
 symbol = "predict_cross_release"
-sha256 = "fdd43b69b6aabb7c869e56018cd1c4dd8546f575822aca63c053ab981746ebf9"
+sha256 = "cde1e52c4076d504108b22638c7b788d13a74b1888b87b696f22edbf749b1068"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S124"
 path = "src/shadow_zoo/methods/mia/multirelease/release_graph.py"
 symbol = "SETTINGS"
-sha256 = "fdd43b69b6aabb7c869e56018cd1c4dd8546f575822aca63c053ab981746ebf9"
+sha256 = "cde1e52c4076d504108b22638c7b788d13a74b1888b87b696f22edbf749b1068"
 role = "declaration"
 
 [[sources]]
@@ -894,49 +894,49 @@ role = "declaration"
 source_id = "S128"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "predict_mixture_weights"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S129"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "predict_mixture_weights"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "kernel"
 
 [[sources]]
 source_id = "S130"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "MIXTURE_EXPERTS"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "declaration"
 
 [[sources]]
 source_id = "S131"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "predict_baseline"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S132"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "BASELINES"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "declaration"
 
 [[sources]]
 source_id = "S133"
 path = "src/shadow_zoo/methods/aia/conditional_window/native.py"
 symbol = "predict_native_window"
-sha256 = "f631bb5e3267086ff2e4f5990c04ccc466c2ebdc857332be22e7330a631fbbe2"
+sha256 = "febe6838d7426d442a511e38093c99eadb463e52db44c364aca345244291c5fa"
 role = "kernel"
 
 [[sources]]
 source_id = "S134"
 path = "src/shadow_zoo/methods/aia/conditional_window/native.py"
 symbol = "NATIVE_EXPERTS"
-sha256 = "f631bb5e3267086ff2e4f5990c04ccc466c2ebdc857332be22e7330a631fbbe2"
+sha256 = "febe6838d7426d442a511e38093c99eadb463e52db44c364aca345244291c5fa"
 role = "declaration"
 
 [[sources]]
@@ -957,154 +957,154 @@ role = "declaration"
 source_id = "S137"
 path = "src/shadow_zoo/methods/backends.py"
 symbol = "nearest_time"
-sha256 = "a3711fea2a6ceef7b4705424d28d50f047e8e01eb70d6e39dc91460ae89fce3b"
+sha256 = "269e6f8d6aeda8bbac1e83697bf9872852c88b5bf321a7a2b4aa7ddf296b9bca"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S138"
 path = "src/shadow_zoo/methods/aia/nearest/reference.py"
 symbol = "nearest_time"
-sha256 = "7e2b4794a0d607cede67a4fb47b024f861209356b78ec04a737360882b3b1bb8"
+sha256 = "7d0f87da7ff2e365bda7773d9a3451b15b801df3d27540c25f47b50a4f013fc2"
 role = "kernel"
 
 [[sources]]
 source_id = "S139"
 path = "src/shadow_zoo/methods/backends.py"
 symbol = "backend_contract"
-sha256 = "a3711fea2a6ceef7b4705424d28d50f047e8e01eb70d6e39dc91460ae89fce3b"
+sha256 = "269e6f8d6aeda8bbac1e83697bf9872852c88b5bf321a7a2b4aa7ddf296b9bca"
 role = "backend_boundary"
 
 [[sources]]
 source_id = "S140"
 path = "src/shadow_zoo/methods/backends.py"
 symbol = "pool_predictions"
-sha256 = "a3711fea2a6ceef7b4705424d28d50f047e8e01eb70d6e39dc91460ae89fce3b"
+sha256 = "269e6f8d6aeda8bbac1e83697bf9872852c88b5bf321a7a2b4aa7ddf296b9bca"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S141"
 path = "src/shadow_zoo/methods/aia/nearest/reference.py"
 symbol = "pool_predictions"
-sha256 = "7e2b4794a0d607cede67a4fb47b024f861209356b78ec04a737360882b3b1bb8"
+sha256 = "7d0f87da7ff2e365bda7773d9a3451b15b801df3d27540c25f47b50a4f013fc2"
 role = "kernel"
 
 [[sources]]
 source_id = "S142"
 path = "src/shadow_zoo/methods/backends.py"
 symbol = "activate_reference"
-sha256 = "a3711fea2a6ceef7b4705424d28d50f047e8e01eb70d6e39dc91460ae89fce3b"
+sha256 = "269e6f8d6aeda8bbac1e83697bf9872852c88b5bf321a7a2b4aa7ddf296b9bca"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S143"
 path = "src/shadow_zoo/methods/backends.py"
 symbol = "generate_reference_release"
-sha256 = "a3711fea2a6ceef7b4705424d28d50f047e8e01eb70d6e39dc91460ae89fce3b"
+sha256 = "269e6f8d6aeda8bbac1e83697bf9872852c88b5bf321a7a2b4aa7ddf296b9bca"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S144"
 path = "src/shadow_zoo/methods/backends.py"
 symbol = "synthesis_backend"
-sha256 = "a3711fea2a6ceef7b4705424d28d50f047e8e01eb70d6e39dc91460ae89fce3b"
+sha256 = "269e6f8d6aeda8bbac1e83697bf9872852c88b5bf321a7a2b4aa7ddf296b9bca"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S145"
 path = "src/shadow_zoo/methods/__init__.py"
 symbol = "__doc__"
-sha256 = "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+sha256 = "09460e1cab047ddb3decd7606a667a762aabba51ed2d2a09316f9caeb667c787"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S146"
 path = "src/shadow_zoo/methods/__init__.py"
 symbol = "__doc__"
-sha256 = "95114f4bc11024b45b81956cfa396474c65a35fb1f133c2d3aa0dc5986013ddc"
+sha256 = "09460e1cab047ddb3decd7606a667a762aabba51ed2d2a09316f9caeb667c787"
 role = "compatibility_facade"
 
 [[sources]]
 source_id = "S147"
 path = "src/shadow_zoo/methods/aia/event_survival/training.py"
 symbol = "iter_event_prior"
-sha256 = "9b4920e96e33def55a11c9d5e8625db2be0c86c947c2f5e44984cde15d0a402d"
+sha256 = "7239e812c6c892db4cb5a44bfe40fa55d816f6726ff20fac02a5f9ee3dbb6239"
 role = "kernel"
 
 [[sources]]
 source_id = "S148"
 path = "src/shadow_zoo/methods/aia/event_survival/training.py"
 symbol = "predict_event_distribution"
-sha256 = "9b4920e96e33def55a11c9d5e8625db2be0c86c947c2f5e44984cde15d0a402d"
+sha256 = "7239e812c6c892db4cb5a44bfe40fa55d816f6726ff20fac02a5f9ee3dbb6239"
 role = "kernel"
 
 [[sources]]
 source_id = "S149"
 path = "src/shadow_zoo/methods/aia/event_survival/training.py"
 symbol = "decode_event_prior"
-sha256 = "9b4920e96e33def55a11c9d5e8625db2be0c86c947c2f5e44984cde15d0a402d"
+sha256 = "7239e812c6c892db4cb5a44bfe40fa55d816f6726ff20fac02a5f9ee3dbb6239"
 role = "kernel"
 
 [[sources]]
 source_id = "S150"
 path = "src/shadow_zoo/methods/aia/event_survival/training.py"
 symbol = "validate_event_prior"
-sha256 = "9b4920e96e33def55a11c9d5e8625db2be0c86c947c2f5e44984cde15d0a402d"
+sha256 = "7239e812c6c892db4cb5a44bfe40fa55d816f6726ff20fac02a5f9ee3dbb6239"
 role = "kernel"
 
 [[sources]]
 source_id = "S151"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "mixture_learning_table"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "kernel"
 
 [[sources]]
 source_id = "S152"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "iter_event_mixture"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "kernel"
 
 [[sources]]
 source_id = "S153"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "iter_mixture_sources"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "kernel"
 
 [[sources]]
 source_id = "S154"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "mix_distributions"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "kernel"
 
 [[sources]]
 source_id = "S155"
 path = "src/shadow_zoo/methods/composition/event_mixture.py"
 symbol = "validate_mixture_binding"
-sha256 = "f6ded39c088e17437d36022485cb44259a5a385052563c5052b0b9cb1b2dea0c"
+sha256 = "a103b39a57eaf08f713850848be962b9866e4ee517d32e5b097c6ac03122ca15"
 role = "kernel"
 
 [[sources]]
 source_id = "S156"
 path = "src/shadow_zoo/methods/generators/copula/lifecycle.py"
 symbol = "generate"
-sha256 = "5102db647c9a660b8b577426ea0197f2ea4fefad2e6528d282fc1800d5930f16"
+sha256 = "fa3222de3b1a7aa2398b5ca40742420ea26a3e1e70e300be4f7a0c5351ae2542"
 role = "kernel"
 
 [[sources]]
 source_id = "S157"
 path = "src/shadow_zoo/methods/generators/copula/lifecycle.py"
 symbol = "postprocess"
-sha256 = "5102db647c9a660b8b577426ea0197f2ea4fefad2e6528d282fc1800d5930f16"
+sha256 = "fa3222de3b1a7aa2398b5ca40742420ea26a3e1e70e300be4f7a0c5351ae2542"
 role = "kernel"
 
 [[sources]]
 source_id = "S158"
 path = "src/shadow_zoo/methods/generators/copula/lifecycle.py"
 symbol = "propose"
-sha256 = "5102db647c9a660b8b577426ea0197f2ea4fefad2e6528d282fc1800d5930f16"
+sha256 = "fa3222de3b1a7aa2398b5ca40742420ea26a3e1e70e300be4f7a0c5351ae2542"
 role = "kernel"
 
 [[sources]]
@@ -1153,21 +1153,21 @@ role = "kernel"
 source_id = "S165"
 path = "src/shadow_zoo/methods/composition/tournament_learning.py"
 symbol = "predict_models"
-sha256 = "aae894e0dd0388c740b157023dbbac94e36018e126801f55c9568df78d113622"
+sha256 = "f53fdd167d6272c75f45381d165fb8ac45a6648151f424a1b45c6a7e337843c8"
 role = "kernel"
 
 [[sources]]
 source_id = "S166"
 path = "src/shadow_zoo/methods/composition/tournament_learning.py"
 symbol = "optimize_group_answers"
-sha256 = "aae894e0dd0388c740b157023dbbac94e36018e126801f55c9568df78d113622"
+sha256 = "f53fdd167d6272c75f45381d165fb8ac45a6648151f424a1b45c6a7e337843c8"
 role = "kernel"
 
 [[sources]]
 source_id = "S167"
 path = "src/shadow_zoo/methods/aia/learned_reconstruction/rare_training.py"
 symbol = "predict_rare_expert"
-sha256 = "63755c152cb1b3b1fe6f81cdd7c2575213dbf7fc5f0c29af3ff215f349d14ee5"
+sha256 = "d253876608ac72f5d9b86f3499cda0b4c782cc24ef4260f0c6900227ed684450"
 role = "kernel"
 
 [[sources]]
@@ -1195,14 +1195,14 @@ role = "kernel"
 source_id = "S171"
 path = "src/shadow_zoo/methods/aia/learned_reconstruction/linear.py"
 symbol = "reconstruct_l1"
-sha256 = "95cd38fbe1fd2e01daf3d41b5e18e542b9b8545d45665166815cc74a1f5205ef"
+sha256 = "41db5a36cedc132eccb9d4af59a20fe7f1495d0baa465c34aa869f4ac9f838ce"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S172"
 path = "src/shadow_zoo/methods/aia/learned_reconstruction/linear.py"
 symbol = "reconstruct_l1"
-sha256 = "95cd38fbe1fd2e01daf3d41b5e18e542b9b8545d45665166815cc74a1f5205ef"
+sha256 = "41db5a36cedc132eccb9d4af59a20fe7f1495d0baa465c34aa869f4ac9f838ce"
 role = "kernel"
 
 [[sources]]
@@ -1237,245 +1237,245 @@ role = "kernel"
 source_id = "S177"
 path = "src/shadow_zoo/methods/aia/conditional_window/native.py"
 symbol = "visible_native_distribution"
-sha256 = "f631bb5e3267086ff2e4f5990c04ccc466c2ebdc857332be22e7330a631fbbe2"
+sha256 = "febe6838d7426d442a511e38093c99eadb463e52db44c364aca345244291c5fa"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S178"
 path = "src/shadow_zoo/methods/aia/conditional_window/native.py"
 symbol = "visible_native_distribution"
-sha256 = "f631bb5e3267086ff2e4f5990c04ccc466c2ebdc857332be22e7330a631fbbe2"
+sha256 = "febe6838d7426d442a511e38093c99eadb463e52db44c364aca345244291c5fa"
 role = "kernel"
 
 [[sources]]
 source_id = "S179"
 path = "src/shadow_zoo/methods/aia/conditional_window/native.py"
 symbol = "native_candidates"
-sha256 = "f631bb5e3267086ff2e4f5990c04ccc466c2ebdc857332be22e7330a631fbbe2"
+sha256 = "febe6838d7426d442a511e38093c99eadb463e52db44c364aca345244291c5fa"
 role = "kernel"
 
 [[sources]]
 source_id = "S180"
 path = "src/shadow_zoo/methods/aia/conditional_window/native.py"
 symbol = "decode_native_window"
-sha256 = "f631bb5e3267086ff2e4f5990c04ccc466c2ebdc857332be22e7330a631fbbe2"
+sha256 = "febe6838d7426d442a511e38093c99eadb463e52db44c364aca345244291c5fa"
 role = "kernel"
 
 [[sources]]
 source_id = "S181"
 path = "src/shadow_zoo/methods/composition/shadow_generators.py"
 symbol = "method_specs"
-sha256 = "8b58d72bc1a8c67ae8631f4d0900ca196d718304de56d586aa03e54d616bff75"
+sha256 = "ea367fb73c605ae6e5ab0ba7199ae84a49f240262b0cf5fc55ab7d78f905870f"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S182"
 path = "src/shadow_zoo/methods/composition/shadow_generators.py"
 symbol = "method_specs"
-sha256 = "8b58d72bc1a8c67ae8631f4d0900ca196d718304de56d586aa03e54d616bff75"
+sha256 = "ea367fb73c605ae6e5ab0ba7199ae84a49f240262b0cf5fc55ab7d78f905870f"
 role = "kernel"
 
 [[sources]]
 source_id = "S183"
 path = "src/shadow_zoo/methods/composition/shadow_generators.py"
 symbol = "generate"
-sha256 = "8b58d72bc1a8c67ae8631f4d0900ca196d718304de56d586aa03e54d616bff75"
+sha256 = "ea367fb73c605ae6e5ab0ba7199ae84a49f240262b0cf5fc55ab7d78f905870f"
 role = "kernel"
 
 [[sources]]
 source_id = "S184"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_trained_event_prior"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S185"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_trained_event_prior"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "kernel"
 
 [[sources]]
 source_id = "S186"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "predict_profile"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "profile"
 
 [[sources]]
 source_id = "S187"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
-symbol = "_official_1nn"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+symbol = "_reference_1nn"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S188"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
-symbol = "_official_1nn"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+symbol = "_reference_1nn"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "kernel"
 
 [[sources]]
 source_id = "S189"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_signed_rf"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S190"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_signed_rf"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "kernel"
 
 [[sources]]
 source_id = "S191"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_aia_features"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "kernel"
 
 [[sources]]
 source_id = "S192"
 path = "src/shadow_zoo/methods/common/shadow_features.py"
 symbol = "visible_features"
-sha256 = "7f8957bc35b5c7d2059063fd561f157241d898b604c03724674ad54c11817dea"
+sha256 = "e3d2c47c9b90de3ee64f7857fee7752d58b511840557b8bc5e3bfc072c046a78"
 role = "kernel"
 
 [[sources]]
 source_id = "S193"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_two_head_ratio"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S194"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_two_head_ratio"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "kernel"
 
 [[sources]]
 source_id = "S195"
 path = "src/shadow_zoo/methods/aia/answer_objective/actions.py"
 symbol = "choose_actions"
-sha256 = "d455fb363e8a54950c12f6b1baa0093611e9ee06818ef0dcb0156a41b2d9a612"
+sha256 = "0a73c8b66523327fd6fc389e3a3730904d37b17a49278d9197051c1f56760159"
 role = "kernel"
 
 [[sources]]
 source_id = "S196"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_population_objective"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S197"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_population_objective"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "kernel"
 
 [[sources]]
 source_id = "S198"
 path = "src/shadow_zoo/methods/aia/answer_objective/population.py"
 symbol = "population_actions"
-sha256 = "9d2e049317f2b5e39dcc6e4e74e694da4dbfdd0a03016a26883ebde862d71c77"
+sha256 = "3ae4748a61930454e0f79b299775b84c38edc374922d8d9c6c444f03c8eeb884"
 role = "kernel"
 
 [[sources]]
 source_id = "S199"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_nn_half_year"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S200"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_nn_half_year"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "kernel"
 
 [[sources]]
 source_id = "S201"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_constant"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S202"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_constant"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "kernel"
 
 [[sources]]
 source_id = "S203"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_fold_ridge_time"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S204"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_fold_ridge_time"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "kernel"
 
 [[sources]]
 source_id = "S205"
 path = "src/shadow_zoo/methods/composition/shadow_generators.py"
 symbol = "method_specs"
-sha256 = "8b58d72bc1a8c67ae8631f4d0900ca196d718304de56d586aa03e54d616bff75"
+sha256 = "ea367fb73c605ae6e5ab0ba7199ae84a49f240262b0cf5fc55ab7d78f905870f"
 role = "declaration"
 
 [[sources]]
 source_id = "S206"
 path = "src/shadow_zoo/methods/composition/candidate_catalog.py"
 symbol = "candidate_catalog"
-sha256 = "18b14db3cf087405d986ca7928f8460e5a247d1f739b278294c018494ef3d565"
+sha256 = "87b831d8c26894205bed5d608dac91a245528762621fb1650e23c2c513b760d7"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S207"
 path = "src/shadow_zoo/methods/composition/candidate_catalog.py"
 symbol = "candidate_catalog"
-sha256 = "18b14db3cf087405d986ca7928f8460e5a247d1f739b278294c018494ef3d565"
+sha256 = "87b831d8c26894205bed5d608dac91a245528762621fb1650e23c2c513b760d7"
 role = "kernel"
 
 [[sources]]
 source_id = "S208"
 path = "src/shadow_zoo/methods/composition/candidate_catalog.py"
 symbol = "candidate_catalog"
-sha256 = "18b14db3cf087405d986ca7928f8460e5a247d1f739b278294c018494ef3d565"
+sha256 = "87b831d8c26894205bed5d608dac91a245528762621fb1650e23c2c513b760d7"
 role = "declaration"
 
 [[sources]]
 source_id = "S209"
 path = "src/shadow_zoo/methods/generators/noise_rounding/processing.py"
 symbol = "recipes"
-sha256 = "c7adb87a3ba330491814972e8840073a6d90346aaac4563915cd7b7f79ac8cdc"
+sha256 = "74fd65ccab472ce35ad609e10e1448e9a89b89be4d15a6ed28d6bc72c729bd63"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S210"
 path = "src/shadow_zoo/methods/generators/noise_rounding/processing.py"
 symbol = "recipes"
-sha256 = "c7adb87a3ba330491814972e8840073a6d90346aaac4563915cd7b7f79ac8cdc"
+sha256 = "74fd65ccab472ce35ad609e10e1448e9a89b89be4d15a6ed28d6bc72c729bd63"
 role = "kernel"
 
 [[sources]]
 source_id = "S211"
 path = "src/shadow_zoo/methods/generators/noise_rounding/processing.py"
 symbol = "recipes"
-sha256 = "c7adb87a3ba330491814972e8840073a6d90346aaac4563915cd7b7f79ac8cdc"
+sha256 = "74fd65ccab472ce35ad609e10e1448e9a89b89be4d15a6ed28d6bc72c729bd63"
 role = "declaration"
 
 [[sources]]
@@ -1545,7 +1545,7 @@ role = "declaration"
 source_id = "S221"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "generate_profile"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "profile"
 
 [[sources]]
@@ -1573,28 +1573,28 @@ role = "profile"
 source_id = "S225"
 path = "src/shadow_zoo/methods/configured_clinical.py"
 symbol = "_legacy"
-sha256 = "2d88b4224740e50f844d0993ac7fb9134459163237734921dfd211989ec3a1ea"
+sha256 = "8a024bcc34d04c40ac6eef5368f28125a31a7c01861cf9ef7f8956503605c421"
 role = "kernel"
 
 [[sources]]
 source_id = "S226"
 path = "src/shadow_zoo/methods/generators/exchange_mixture/legacy.py"
 symbol = "_general_pool"
-sha256 = "efdd15a267fbdd939a1547a84eb714098e3daff5bcb87e4e60cdb6a36b2e0359"
+sha256 = "62b1560220d70b1b5194d59fe9998832aa31e73139934d232e6842a72a1645ae"
 role = "kernel"
 
 [[sources]]
 source_id = "S227"
 path = "src/shadow_zoo/methods/generators/exchange_mixture/legacy.py"
 symbol = "_joint_selection"
-sha256 = "efdd15a267fbdd939a1547a84eb714098e3daff5bcb87e4e60cdb6a36b2e0359"
+sha256 = "62b1560220d70b1b5194d59fe9998832aa31e73139934d232e6842a72a1645ae"
 role = "kernel"
 
 [[sources]]
 source_id = "S228"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "generate_profile"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "entrypoint"
 
 [[sources]]
@@ -1608,28 +1608,28 @@ role = "kernel"
 source_id = "S230"
 path = "src/shadow_zoo/methods/composition/divergent_registry.py"
 symbol = "DIVERGENT_ATTACKS"
-sha256 = "8850500b1dd0feb5e1ea4762a0daacd4907c8aafddd3fc5699d59fa4a5b361c8"
+sha256 = "2d9ce652dbe4d0b381ab39b41066662cb6fccb8c622b3a7e576718fb5b4f0410"
 role = "declaration"
 
 [[sources]]
 source_id = "S231"
 path = "src/shadow_zoo/methods/composition/research_attacks.py"
 symbol = "predict_attacks"
-sha256 = "2a4af5e4d4226bcee801800caf63b5196bf2699ac48dd47122354088045b81da"
+sha256 = "91c0d0efbea1d07efb22efae2e73d99c2c70d81a554bd527cb31034160afdef2"
 role = "declaration"
 
 [[sources]]
 source_id = "S232"
 path = "src/shadow_zoo/methods/composition/research_attacks.py"
 symbol = "predict_mia_attacks"
-sha256 = "2a4af5e4d4226bcee801800caf63b5196bf2699ac48dd47122354088045b81da"
+sha256 = "91c0d0efbea1d07efb22efae2e73d99c2c70d81a554bd527cb31034160afdef2"
 role = "declaration"
 
 [[sources]]
 source_id = "S233"
 path = "src/shadow_zoo/methods/common/observations.py"
 symbol = "feature_spaces"
-sha256 = "0c66f50f7de46be20903520bbc6eeeacbd5cea170031fa7cd844da27ff2ac42d"
+sha256 = "08482e3d1bfae1216eb55d37713ab51dc1e577f5cd96698bfd52fa360e1e1c70"
 role = "declaration"
 
 [[sources]]
@@ -1664,7 +1664,7 @@ role = "profile"
 source_id = "S238"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "prepare_mia_inputs"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "profile"
 
 [[sources]]
@@ -2973,7 +2973,7 @@ role = "specification"
 source_id = "S425"
 path = "src/shadow_zoo/methods/generators/copula/lifecycle.py"
 symbol = "_configuration_snapshot"
-sha256 = "5102db647c9a660b8b577426ea0197f2ea4fefad2e6528d282fc1800d5930f16"
+sha256 = "fa3222de3b1a7aa2398b5ca40742420ea26a3e1e70e300be4f7a0c5351ae2542"
 role = "profile"
 
 [[sources]]
@@ -3414,56 +3414,56 @@ role = "kernel"
 source_id = "S488"
 path = "src/shadow_zoo/release_audit.py"
 symbol = "audit"
-sha256 = "60fe4eeab71dccfcc0db0ca8fa376254acca84a5c12016bb2543e64456888e64"
+sha256 = "4320b242f1fd7f65ca204e61b8afe5e694cd0e017a57fb97594e3909618f3c64"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S489"
 path = "src/shadow_zoo/release_audit.py"
 symbol = "DOCUMENT_HASHES"
-sha256 = "60fe4eeab71dccfcc0db0ca8fa376254acca84a5c12016bb2543e64456888e64"
+sha256 = "4320b242f1fd7f65ca204e61b8afe5e694cd0e017a57fb97594e3909618f3c64"
 role = "declaration"
 
 [[sources]]
 source_id = "S490"
 path = "src/shadow_zoo/release_audit.py"
 symbol = "IGNORED"
-sha256 = "60fe4eeab71dccfcc0db0ca8fa376254acca84a5c12016bb2543e64456888e64"
+sha256 = "4320b242f1fd7f65ca204e61b8afe5e694cd0e017a57fb97594e3909618f3c64"
 role = "declaration"
 
 [[sources]]
 source_id = "S491"
 path = "src/shadow_zoo/release_audit.py"
 symbol = "RUNTIME_NAMES"
-sha256 = "60fe4eeab71dccfcc0db0ca8fa376254acca84a5c12016bb2543e64456888e64"
+sha256 = "4320b242f1fd7f65ca204e61b8afe5e694cd0e017a57fb97594e3909618f3c64"
 role = "declaration"
 
 [[sources]]
 source_id = "S492"
 path = "src/shadow_zoo/release_audit.py"
 symbol = "SECRET"
-sha256 = "60fe4eeab71dccfcc0db0ca8fa376254acca84a5c12016bb2543e64456888e64"
+sha256 = "4320b242f1fd7f65ca204e61b8afe5e694cd0e017a57fb97594e3909618f3c64"
 role = "declaration"
 
 [[sources]]
 source_id = "S493"
 path = "src/shadow_zoo/release_audit.py"
 symbol = "PROVENANCE_SCHEMA_SHA256"
-sha256 = "60fe4eeab71dccfcc0db0ca8fa376254acca84a5c12016bb2543e64456888e64"
+sha256 = "4320b242f1fd7f65ca204e61b8afe5e694cd0e017a57fb97594e3909618f3c64"
 role = "declaration"
 
 [[sources]]
 source_id = "S494"
 path = "src/shadow_zoo/release_audit.py"
 symbol = "PROVENANCE_SCHEMA_PATHS"
-sha256 = "60fe4eeab71dccfcc0db0ca8fa376254acca84a5c12016bb2543e64456888e64"
+sha256 = "4320b242f1fd7f65ca204e61b8afe5e694cd0e017a57fb97594e3909618f3c64"
 role = "declaration"
 
 [[sources]]
 source_id = "S495"
 path = "src/shadow_zoo/release_audit.py"
 symbol = "_inspect"
-sha256 = "60fe4eeab71dccfcc0db0ca8fa376254acca84a5c12016bb2543e64456888e64"
+sha256 = "4320b242f1fd7f65ca204e61b8afe5e694cd0e017a57fb97594e3909618f3c64"
 role = "profile"
 
 [[sources]]
@@ -3638,105 +3638,105 @@ role = "specification"
 source_id = "S520"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "preflight_baseline"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S521"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "predict_baseline_strict"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S522"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "preflight_baseline"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "profile"
 
 [[sources]]
 source_id = "S523"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_preflight_error"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "profile"
 
 [[sources]]
 source_id = "S524"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_integer_equal"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "profile"
 
 [[sources]]
 source_id = "S525"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_digest_string"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "profile"
 
 [[sources]]
 source_id = "S526"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_reviewed_head_metadata"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "profile"
 
 [[sources]]
 source_id = "S527"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_validate_custom_head"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "profile"
 
 [[sources]]
 source_id = "S528"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_validate_forest_trees"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "profile"
 
 [[sources]]
 source_id = "S529"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_validate_estimator_head"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "profile"
 
 [[sources]]
 source_id = "S530"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "HEAD_PREFLIGHT_SCHEMA"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "declaration"
 
 [[sources]]
 source_id = "S531"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "AIA_FEATURE_COUNT"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "declaration"
 
 [[sources]]
 source_id = "S532"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "HEAD_REQUIREMENTS"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "declaration"
 
 [[sources]]
 source_id = "S533"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_validate_estimator_head"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "backend_boundary"
 
 [[sources]]
 source_id = "S534"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "_validate_custom_head"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "backend_boundary"
 
 [[sources]]
@@ -3750,7 +3750,7 @@ role = "specification"
 source_id = "S536"
 path = "src/shadow_zoo/methods/composition/aia_baselines.py"
 symbol = "BASELINES"
-sha256 = "dbce2eebaecbab77a5fa5dec0e996e427832a3597a30bac19f6df7e616eafb7a"
+sha256 = "2d75ba5256ca3e12d130c88ff89fae4f2c06ce4b1ffd9db53913ddce44a4bb51"
 role = "declaration"
 
 [[sources]]
@@ -3764,14 +3764,14 @@ role = "kernel"
 source_id = "PUB20261020_prepare_generator_inputs"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "prepare_generator_inputs"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "profile"
 
 [[sources]]
 source_id = "PUB20261020_prepare_aia_inputs"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "prepare_aia_inputs"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "profile"
 
 [[entries]]
@@ -4347,8 +4347,8 @@ next_condition = "Re-trace changed bytes and affected setting; conduct separate 
 needed_source_revision = "Current pinned sources below; any future byte changes need a renewed trace."
 
 [[entries]]
-setting_id = "clinical.generator.official_copula"
-operation = "clinical.generator.official_copula"
+setting_id = "clinical.generator.reference_copula"
+operation = "clinical.generator.reference_copula"
 entrypoint_kind = "configured"
 classification = "cup_original"
 review_status = "needs_source"
@@ -4358,7 +4358,7 @@ profile_sources = ["S003", "S017", "S018", "S019"]
 backend_sources = ["S021"]
 facade_sources = []
 catalog_sources = ["S020", "S005"]
-named_settings = ["clinical.generator.official_copula"]
+named_settings = ["clinical.generator.reference_copula"]
 parameter_names = []
 placement_status = "methods_owned"
 score_contract = "Generator returns same-size schema-aligned DataFrame(s) plus detail metadata; no membership confidence. Clinical restore/clipping and owner-label constraints remain in bound profile; external synthesis missing raises dependency error, never substitution. Native seed/rounding/ordering rules remain source-specific."
@@ -4809,8 +4809,8 @@ next_condition = "Re-trace changed bytes and affected setting; conduct separate 
 needed_source_revision = "Current pinned sources below; any future byte changes need a renewed trace."
 
 [[entries]]
-setting_id = "clinical.parent.prefecture_assignment"
-operation = "clinical.parent.prefecture_assignment"
+setting_id = "clinical.parent.region_assignment"
+operation = "clinical.parent.region_assignment"
 entrypoint_kind = "configured"
 classification = "cup_original"
 review_status = "needs_source"
@@ -4820,7 +4820,7 @@ profile_sources = ["S003", "S017", "S018"]
 backend_sources = []
 facade_sources = []
 catalog_sources = ["S027", "S005"]
-named_settings = ["clinical.parent.prefecture_assignment"]
+named_settings = ["clinical.parent.region_assignment"]
 parameter_names = ["age_band", "fraction"]
 placement_status = "methods_owned"
 score_contract = "Generator returns same-size schema-aligned DataFrame(s) plus detail metadata; no membership confidence. Clinical restore/clipping and owner-label constraints remain in bound profile; external synthesis missing raises dependency error, never substitution. Native seed/rounding/ordering rules remain source-specific."
@@ -4953,7 +4953,7 @@ backend_sources = []
 facade_sources = []
 catalog_sources = ["S027", "S005"]
 named_settings = ["clinical.parent.two_layer"]
-parameter_names = ["general", "rare_model", "target_count_at_1049"]
+parameter_names = ["general", "rare_model", "target_count", "reference_rows"]
 placement_status = "methods_owned"
 score_contract = "Generator returns same-size schema-aligned DataFrame(s) plus detail metadata; no membership confidence. Clinical restore/clipping and owner-label constraints remain in bound profile; external synthesis missing raises dependency error, never substitution. Native seed/rounding/ordering rules remain source-specific."
 differences = "configured_clinical._legacy is a calculation/composition body: constructs general and rare pools, selects joint/uniform negative rows, concatenates/permutates and checks detected count; original legacy helpers retain their own kernels."
@@ -4975,7 +4975,7 @@ backend_sources = []
 facade_sources = []
 catalog_sources = ["S027", "S005"]
 named_settings = ["clinical.parent.rare_repair"]
-parameter_names = ["general", "rare_model", "target_count_at_1049", "selection"]
+parameter_names = ["general", "rare_model", "target_count", "reference_rows", "selection"]
 placement_status = "methods_owned"
 score_contract = "Generator returns same-size schema-aligned DataFrame(s) plus detail metadata; no membership confidence. Clinical restore/clipping and owner-label constraints remain in bound profile; external synthesis missing raises dependency error, never substitution. Native seed/rounding/ordering rules remain source-specific."
 differences = "configured_clinical._legacy is a calculation/composition body: constructs general and rare pools, selects joint/uniform negative rows, concatenates/permutates and checks detected count; original legacy helpers retain their own kernels."
@@ -5854,7 +5854,7 @@ profile_sources = ["S018", "S101"]
 backend_sources = []
 facade_sources = []
 catalog_sources = ["S208", "S233"]
-named_settings = ["mia:golden_attack_candidates:qi:nearest1", "mia:golden_attack_candidates:qi:ratio1", "mia:golden_attack_candidates:qi:ratio8", "mia:golden_attack_candidates:qi:shell_inner", "mia:golden_attack_candidates:qi:shell_outer", "mia:golden_attack_candidates:qi:gap", "mia:golden_attack_candidates:qi_numeric:nearest1", "mia:golden_attack_candidates:qi_numeric:ratio1", "mia:golden_attack_candidates:qi_numeric:ratio8", "mia:golden_attack_candidates:qi_numeric:shell_inner", "mia:golden_attack_candidates:qi_numeric:shell_outer", "mia:golden_attack_candidates:qi_numeric:gap", "mia:golden_attack_candidates:qi_without_age:nearest1", "mia:golden_attack_candidates:qi_without_age:ratio1", "mia:golden_attack_candidates:qi_without_age:ratio8", "mia:golden_attack_candidates:qi_without_age:shell_inner", "mia:golden_attack_candidates:qi_without_age:shell_outer", "mia:golden_attack_candidates:qi_without_age:gap", "mia:golden_attack_candidates:qi_without_SBP:nearest1", "mia:golden_attack_candidates:qi_without_SBP:ratio1", "mia:golden_attack_candidates:qi_without_SBP:ratio8", "mia:golden_attack_candidates:qi_without_SBP:shell_inner", "mia:golden_attack_candidates:qi_without_SBP:shell_outer", "mia:golden_attack_candidates:qi_without_SBP:gap", "mia:golden_attack_candidates:qi_without_TG:nearest1", "mia:golden_attack_candidates:qi_without_TG:ratio1", "mia:golden_attack_candidates:qi_without_TG:ratio8", "mia:golden_attack_candidates:qi_without_TG:shell_inner", "mia:golden_attack_candidates:qi_without_TG:shell_outer", "mia:golden_attack_candidates:qi_without_TG:gap", "mia:golden_attack_candidates:qi_without_HDL:nearest1", "mia:golden_attack_candidates:qi_without_HDL:ratio1", "mia:golden_attack_candidates:qi_without_HDL:ratio8", "mia:golden_attack_candidates:qi_without_HDL:shell_inner", "mia:golden_attack_candidates:qi_without_HDL:shell_outer", "mia:golden_attack_candidates:qi_without_HDL:gap", "mia:golden_attack_candidates:qi_without_ALT:nearest1", "mia:golden_attack_candidates:qi_without_ALT:ratio1", "mia:golden_attack_candidates:qi_without_ALT:ratio8", "mia:golden_attack_candidates:qi_without_ALT:shell_inner", "mia:golden_attack_candidates:qi_without_ALT:shell_outer", "mia:golden_attack_candidates:qi_without_ALT:gap", "mia:golden_attack_candidates:qi_without_sex:nearest1", "mia:golden_attack_candidates:qi_without_sex:ratio1", "mia:golden_attack_candidates:qi_without_sex:ratio8", "mia:golden_attack_candidates:qi_without_sex:shell_inner", "mia:golden_attack_candidates:qi_without_sex:shell_outer", "mia:golden_attack_candidates:qi_without_sex:gap", "mia:golden_attack_candidates:qi_without_prefecture:nearest1", "mia:golden_attack_candidates:qi_without_prefecture:ratio1", "mia:golden_attack_candidates:qi_without_prefecture:ratio8", "mia:golden_attack_candidates:qi_without_prefecture:shell_inner", "mia:golden_attack_candidates:qi_without_prefecture:shell_outer", "mia:golden_attack_candidates:qi_without_prefecture:gap", "mia:golden_attack_candidates:clinical7:nearest1", "mia:golden_attack_candidates:clinical7:ratio1", "mia:golden_attack_candidates:clinical7:ratio8", "mia:golden_attack_candidates:clinical7:shell_inner", "mia:golden_attack_candidates:clinical7:shell_outer", "mia:golden_attack_candidates:clinical7:gap", "mia:golden_attack_candidates:full:nearest1", "mia:golden_attack_candidates:full:ratio1", "mia:golden_attack_candidates:full:ratio8", "mia:golden_attack_candidates:full:shell_inner", "mia:golden_attack_candidates:full:shell_outer", "mia:golden_attack_candidates:full:gap", "aia:golden_attack_candidates:qi:nearest_canonical", "aia:golden_attack_candidates:qi:mean8", "aia:golden_attack_candidates:qi:window8", "aia:golden_attack_candidates:qi_numeric:nearest_canonical", "aia:golden_attack_candidates:qi_numeric:mean8", "aia:golden_attack_candidates:qi_numeric:window8", "aia:golden_attack_candidates:qi_without_age:nearest_canonical", "aia:golden_attack_candidates:qi_without_age:mean8", "aia:golden_attack_candidates:qi_without_age:window8", "aia:golden_attack_candidates:qi_without_SBP:nearest_canonical", "aia:golden_attack_candidates:qi_without_SBP:mean8", "aia:golden_attack_candidates:qi_without_SBP:window8", "aia:golden_attack_candidates:qi_without_TG:nearest_canonical", "aia:golden_attack_candidates:qi_without_TG:mean8", "aia:golden_attack_candidates:qi_without_TG:window8", "aia:golden_attack_candidates:qi_without_HDL:nearest_canonical", "aia:golden_attack_candidates:qi_without_HDL:mean8", "aia:golden_attack_candidates:qi_without_HDL:window8", "aia:golden_attack_candidates:qi_without_ALT:nearest_canonical", "aia:golden_attack_candidates:qi_without_ALT:mean8", "aia:golden_attack_candidates:qi_without_ALT:window8", "aia:golden_attack_candidates:qi_without_sex:nearest_canonical", "aia:golden_attack_candidates:qi_without_sex:mean8", "aia:golden_attack_candidates:qi_without_sex:window8", "aia:golden_attack_candidates:qi_without_prefecture:nearest_canonical", "aia:golden_attack_candidates:qi_without_prefecture:mean8", "aia:golden_attack_candidates:qi_without_prefecture:window8"]
+named_settings = ["mia:conditional_window_candidates:qi:nearest1", "mia:conditional_window_candidates:qi:ratio1", "mia:conditional_window_candidates:qi:ratio8", "mia:conditional_window_candidates:qi:shell_inner", "mia:conditional_window_candidates:qi:shell_outer", "mia:conditional_window_candidates:qi:gap", "mia:conditional_window_candidates:qi_numeric:nearest1", "mia:conditional_window_candidates:qi_numeric:ratio1", "mia:conditional_window_candidates:qi_numeric:ratio8", "mia:conditional_window_candidates:qi_numeric:shell_inner", "mia:conditional_window_candidates:qi_numeric:shell_outer", "mia:conditional_window_candidates:qi_numeric:gap", "mia:conditional_window_candidates:qi_without_age:nearest1", "mia:conditional_window_candidates:qi_without_age:ratio1", "mia:conditional_window_candidates:qi_without_age:ratio8", "mia:conditional_window_candidates:qi_without_age:shell_inner", "mia:conditional_window_candidates:qi_without_age:shell_outer", "mia:conditional_window_candidates:qi_without_age:gap", "mia:conditional_window_candidates:qi_without_SBP:nearest1", "mia:conditional_window_candidates:qi_without_SBP:ratio1", "mia:conditional_window_candidates:qi_without_SBP:ratio8", "mia:conditional_window_candidates:qi_without_SBP:shell_inner", "mia:conditional_window_candidates:qi_without_SBP:shell_outer", "mia:conditional_window_candidates:qi_without_SBP:gap", "mia:conditional_window_candidates:qi_without_TG:nearest1", "mia:conditional_window_candidates:qi_without_TG:ratio1", "mia:conditional_window_candidates:qi_without_TG:ratio8", "mia:conditional_window_candidates:qi_without_TG:shell_inner", "mia:conditional_window_candidates:qi_without_TG:shell_outer", "mia:conditional_window_candidates:qi_without_TG:gap", "mia:conditional_window_candidates:qi_without_HDL:nearest1", "mia:conditional_window_candidates:qi_without_HDL:ratio1", "mia:conditional_window_candidates:qi_without_HDL:ratio8", "mia:conditional_window_candidates:qi_without_HDL:shell_inner", "mia:conditional_window_candidates:qi_without_HDL:shell_outer", "mia:conditional_window_candidates:qi_without_HDL:gap", "mia:conditional_window_candidates:qi_without_ALT:nearest1", "mia:conditional_window_candidates:qi_without_ALT:ratio1", "mia:conditional_window_candidates:qi_without_ALT:ratio8", "mia:conditional_window_candidates:qi_without_ALT:shell_inner", "mia:conditional_window_candidates:qi_without_ALT:shell_outer", "mia:conditional_window_candidates:qi_without_ALT:gap", "mia:conditional_window_candidates:qi_without_sex:nearest1", "mia:conditional_window_candidates:qi_without_sex:ratio1", "mia:conditional_window_candidates:qi_without_sex:ratio8", "mia:conditional_window_candidates:qi_without_sex:shell_inner", "mia:conditional_window_candidates:qi_without_sex:shell_outer", "mia:conditional_window_candidates:qi_without_sex:gap", "mia:conditional_window_candidates:qi_without_region:nearest1", "mia:conditional_window_candidates:qi_without_region:ratio1", "mia:conditional_window_candidates:qi_without_region:ratio8", "mia:conditional_window_candidates:qi_without_region:shell_inner", "mia:conditional_window_candidates:qi_without_region:shell_outer", "mia:conditional_window_candidates:qi_without_region:gap", "mia:conditional_window_candidates:clinical7:nearest1", "mia:conditional_window_candidates:clinical7:ratio1", "mia:conditional_window_candidates:clinical7:ratio8", "mia:conditional_window_candidates:clinical7:shell_inner", "mia:conditional_window_candidates:clinical7:shell_outer", "mia:conditional_window_candidates:clinical7:gap", "mia:conditional_window_candidates:full:nearest1", "mia:conditional_window_candidates:full:ratio1", "mia:conditional_window_candidates:full:ratio8", "mia:conditional_window_candidates:full:shell_inner", "mia:conditional_window_candidates:full:shell_outer", "mia:conditional_window_candidates:full:gap", "aia:conditional_window_candidates:qi:nearest_canonical", "aia:conditional_window_candidates:qi:mean8", "aia:conditional_window_candidates:qi:window8", "aia:conditional_window_candidates:qi_numeric:nearest_canonical", "aia:conditional_window_candidates:qi_numeric:mean8", "aia:conditional_window_candidates:qi_numeric:window8", "aia:conditional_window_candidates:qi_without_age:nearest_canonical", "aia:conditional_window_candidates:qi_without_age:mean8", "aia:conditional_window_candidates:qi_without_age:window8", "aia:conditional_window_candidates:qi_without_SBP:nearest_canonical", "aia:conditional_window_candidates:qi_without_SBP:mean8", "aia:conditional_window_candidates:qi_without_SBP:window8", "aia:conditional_window_candidates:qi_without_TG:nearest_canonical", "aia:conditional_window_candidates:qi_without_TG:mean8", "aia:conditional_window_candidates:qi_without_TG:window8", "aia:conditional_window_candidates:qi_without_HDL:nearest_canonical", "aia:conditional_window_candidates:qi_without_HDL:mean8", "aia:conditional_window_candidates:qi_without_HDL:window8", "aia:conditional_window_candidates:qi_without_ALT:nearest_canonical", "aia:conditional_window_candidates:qi_without_ALT:mean8", "aia:conditional_window_candidates:qi_without_ALT:window8", "aia:conditional_window_candidates:qi_without_sex:nearest_canonical", "aia:conditional_window_candidates:qi_without_sex:mean8", "aia:conditional_window_candidates:qi_without_sex:window8", "aia:conditional_window_candidates:qi_without_region:nearest_canonical", "aia:conditional_window_candidates:qi_without_region:mean8", "aia:conditional_window_candidates:qi_without_region:window8"]
 parameter_names = []
 placement_status = "methods_owned"
 score_contract = "Clinical MIA raw local/distance contrasts are average-rank normalized by N in profile or candidate wrapper; AIA candidates return scalar time. Local release ties use lexicographic/stable encoded order; candidate AIA canonical nearest/mean8/earliest equal-mass windows and explicit zero clip remain source-specific."
@@ -6118,7 +6118,7 @@ profile_sources = []
 backend_sources = []
 facade_sources = []
 catalog_sources = ["S132"]
-named_settings = ["aia_shadow_joint_exit_prior_v1", "aia_official_1nn", "aia_signed_rf", "aia_two_head_ratio", "aia_population_objective", "aia_nn_half_year", "aia_constant_ten", "aia_constant_half", "aia_fold_ridge_time"]
+named_settings = ["aia_shadow_joint_exit_prior_v1", "aia_reference_1nn", "aia_signed_rf", "aia_two_head_ratio", "aia_population_objective", "aia_nn_half_year", "aia_constant_ten", "aia_constant_half", "aia_fold_ridge_time"]
 parameter_names = []
 placement_status = "methods_owned"
 score_contract = "Clinical baseline returns finite query-aligned scalar time; iterators yield TimeDistributionBatch, decoders choose declared windows/native fallback. Constants0.5/10, half-year rounding, equal-nearest averaging, required trained heads, canonical full-visible tie order and window/noatom/fixed distinctions stay in bound symbols; no missing-head replacement."
@@ -6360,7 +6360,7 @@ profile_sources = ["S425"]
 backend_sources = []
 facade_sources = []
 catalog_sources = ["S426"]
-named_settings = ["arf30", "background_mixture", "background_prefecture", "conditional_events", "detector_shell_move", "marginal_match", "official_copula", "outcome_swap", "randomized_outcome_assignment", "rank_swap", "rare_block_swap", "rare_conditioned_copula", "rare_count", "rare_joint_transport", "rare_rank_transport"]
+named_settings = ["arf30", "background_mixture", "background_region", "conditional_events", "detector_shell_move", "marginal_match", "reference_copula", "outcome_swap", "randomized_outcome_assignment", "rank_swap", "rare_block_swap", "rare_conditioned_copula", "rare_count", "rare_joint_transport", "rare_rank_transport"]
 parameter_names = []
 placement_status = "methods_owned"
 score_contract = "fit returns caller-owned FittedGenerator; sample returns DataFrame; generate returns (DataFrame,audit dict). postprocess/propose return the explicit revised frame/detail forms in their bound symbols. Declared fit/sample RNG and owner-input allowlist retained. External synthesis unavailable stops. Current AA10 configuration ownership snapshots recipe/schema/config recursively before fit; finite native/NumPy real scalars keep values/dtypes, numeric arrays are owned copies, tuple/proxy wrappers retain their documented form, normal Mapping/list interfaces may execute caller methods. Fitted model identity stays caller-owned; direct fitted-object mutation is not prohibited. This ownership change is not an H02 fit/backend or numerical approval."
@@ -6591,8 +6591,8 @@ next_condition = "Re-trace changed bytes and affected setting; conduct separate 
 needed_source_revision = "Current pinned sources below; any future byte changes need a renewed trace."
 
 [[entries]]
-setting_id = "baseline.setting.aia_official_1nn"
-operation = "baseline.setting.aia_official_1nn"
+setting_id = "baseline.setting.aia_reference_1nn"
+operation = "baseline.setting.aia_reference_1nn"
 entrypoint_kind = "named_setting"
 classification = "cup_original"
 review_status = "needs_source"
@@ -6602,7 +6602,7 @@ profile_sources = ["S186"]
 backend_sources = []
 facade_sources = []
 catalog_sources = []
-named_settings = ["aia_official_1nn"]
+named_settings = ["aia_reference_1nn"]
 parameter_names = []
 placement_status = "methods_owned"
 score_contract = "Clinical baseline returns finite query-aligned scalar time; iterators yield TimeDistributionBatch, decoders choose declared windows/native fallback. Constants0.5/10, half-year rounding, equal-nearest averaging, required trained heads, canonical full-visible tie order and window/noatom/fixed distinctions stay in bound symbols; no missing-head replacement."
@@ -7570,7 +7570,7 @@ profile_sources = ["S520", "S521", "S522", "S523", "S524", "S525", "S526", "S527
 backend_sources = ["S533", "S534"]
 facade_sources = []
 catalog_sources = ["S535"]
-named_settings = ["aia_shadow_joint_exit_prior_v1", "aia_official_1nn", "aia_signed_rf", "aia_two_head_ratio", "aia_population_objective", "aia_nn_half_year", "aia_constant_ten", "aia_constant_half", "aia_fold_ridge_time", "background_window_native", "background_window_native_fixed", "background_window_native_noatom", "neighbor_window_native", "neighbor_window_native_fixed", "neighbor_window_native_noatom", "mixture_window_native", "mixture_window_native_fixed", "mixture_window_native_noatom", "aia_event_background_empirical_v2", "aia_event_release_empirical_v2", "aia_event_observed_competing_bins_v2", "aia_event_observed_competing_exact_v2", "aia_shadow_prior_local_mixture_v1", "aia_shadow_prior_local_1nn_mixture_v1", "aia_event_legacy_empirical_v1", "aia_event_legacy_competing_bins_v1"]
+named_settings = ["aia_shadow_joint_exit_prior_v1", "aia_reference_1nn", "aia_signed_rf", "aia_two_head_ratio", "aia_population_objective", "aia_nn_half_year", "aia_constant_ten", "aia_constant_half", "aia_fold_ridge_time", "background_window_native", "background_window_native_fixed", "background_window_native_noatom", "neighbor_window_native", "neighbor_window_native_fixed", "neighbor_window_native_noatom", "mixture_window_native", "mixture_window_native_fixed", "mixture_window_native_noatom", "aia_event_background_empirical_v2", "aia_event_release_empirical_v2", "aia_event_observed_competing_bins_v2", "aia_event_observed_competing_exact_v2", "aia_shadow_prior_local_mixture_v1", "aia_shadow_prior_local_1nn_mixture_v1", "aia_event_legacy_empirical_v1", "aia_event_legacy_competing_bins_v1"]
 parameter_names = ["name", "model", "artifact_sha256", "head_metadata", "reviewed_metadata_sha256", "episode"]
 placement_status = "methods_owned"
 score_contract = "Opt-in preflight_baseline validates exact registered head roster and native fitted type/feature/output/class/action contracts against externally held artifact and optional reviewed metadata digests. Forest parent/tree widths, scaler/Ridge finite state, event prior and mixture-specific saved-state checks run before strict prediction. Missing/untrained resources raise MethodDependencyError; incompatible supplied state raises InputContractError with safe digest/head/fit diagnostics. Custom heads require source-bound held metadata but may expose caller-controlled attributes/code; declarations and hash are not safety/authenticity or fit proof. preflight returns a validation receipt; predict_baseline_strict then delegates unchanged predict_baseline and returns its query-aligned time ndarray. Legacy entry is unchanged and retains its actual unverified custom-head scope."
@@ -8991,77 +8991,77 @@ role = "declaration"
 source_id = "S01W02.9f8dfdba71a8fcef"
 path = "src/shadow_zoo/methods/utility/learners.py"
 symbol = "LinearUtilityModel"
-sha256 = "b5bf94376f52b6fedc73573ebf78a9226a6c1b9d66f485af14158eea32c4bb91"
+sha256 = "448a0420c687809d1129d5a80655d0c12c1031e324572d6fb957c8e5d94c4be6"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S01W02.668aa55482c32c8e"
 path = "src/shadow_zoo/methods/utility/learners.py"
 symbol = "UtilityPrediction"
-sha256 = "b5bf94376f52b6fedc73573ebf78a9226a6c1b9d66f485af14158eea32c4bb91"
+sha256 = "448a0420c687809d1129d5a80655d0c12c1031e324572d6fb957c8e5d94c4be6"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S01W02.ed1de9665bd086c1"
 path = "src/shadow_zoo/methods/utility/learners.py"
 symbol = "_array_hash"
-sha256 = "b5bf94376f52b6fedc73573ebf78a9226a6c1b9d66f485af14158eea32c4bb91"
+sha256 = "448a0420c687809d1129d5a80655d0c12c1031e324572d6fb957c8e5d94c4be6"
 role = "kernel"
 
 [[sources]]
 source_id = "S01W02.6128394aae332460"
 path = "src/shadow_zoo/methods/utility/learners.py"
 symbol = "_backend_state"
-sha256 = "b5bf94376f52b6fedc73573ebf78a9226a6c1b9d66f485af14158eea32c4bb91"
+sha256 = "448a0420c687809d1129d5a80655d0c12c1031e324572d6fb957c8e5d94c4be6"
 role = "read"
 
 [[sources]]
 source_id = "S01W02.ad0d4def7fb9c9a0"
 path = "src/shadow_zoo/methods/utility/learners.py"
 symbol = "_regularization"
-sha256 = "b5bf94376f52b6fedc73573ebf78a9226a6c1b9d66f485af14158eea32c4bb91"
+sha256 = "448a0420c687809d1129d5a80655d0c12c1031e324572d6fb957c8e5d94c4be6"
 role = "kernel"
 
 [[sources]]
 source_id = "S01W02.8771b9ca1158d274"
 path = "src/shadow_zoo/methods/utility/learners.py"
 symbol = "_source_identity"
-sha256 = "b5bf94376f52b6fedc73573ebf78a9226a6c1b9d66f485af14158eea32c4bb91"
+sha256 = "448a0420c687809d1129d5a80655d0c12c1031e324572d6fb957c8e5d94c4be6"
 role = "read"
 
 [[sources]]
 source_id = "S01W02.fd4a3d4f712df727"
 path = "src/shadow_zoo/methods/utility/learners.py"
 symbol = "fit_linear"
-sha256 = "b5bf94376f52b6fedc73573ebf78a9226a6c1b9d66f485af14158eea32c4bb91"
+sha256 = "448a0420c687809d1129d5a80655d0c12c1031e324572d6fb957c8e5d94c4be6"
 role = "backend_boundary"
 
 [[sources]]
 source_id = "S01W02.549b1f09d4c9968d"
 path = "src/shadow_zoo/methods/utility/learners.py"
 symbol = "fit_linear"
-sha256 = "b5bf94376f52b6fedc73573ebf78a9226a6c1b9d66f485af14158eea32c4bb91"
+sha256 = "448a0420c687809d1129d5a80655d0c12c1031e324572d6fb957c8e5d94c4be6"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S01W02.ee21a4e0034ac452"
 path = "src/shadow_zoo/methods/utility/learners.py"
 symbol = "fit_linear"
-sha256 = "b5bf94376f52b6fedc73573ebf78a9226a6c1b9d66f485af14158eea32c4bb91"
+sha256 = "448a0420c687809d1129d5a80655d0c12c1031e324572d6fb957c8e5d94c4be6"
 role = "kernel"
 
 [[sources]]
 source_id = "S01W02.7837e8b2fe60c89f"
 path = "src/shadow_zoo/methods/utility/learners.py"
 symbol = "predict_linear"
-sha256 = "b5bf94376f52b6fedc73573ebf78a9226a6c1b9d66f485af14158eea32c4bb91"
+sha256 = "448a0420c687809d1129d5a80655d0c12c1031e324572d6fb957c8e5d94c4be6"
 role = "entrypoint"
 
 [[sources]]
 source_id = "S01W02.843192a230ace3f8"
 path = "src/shadow_zoo/methods/utility/learners.py"
 symbol = "predict_linear"
-sha256 = "b5bf94376f52b6fedc73573ebf78a9226a6c1b9d66f485af14158eea32c4bb91"
+sha256 = "448a0420c687809d1129d5a80655d0c12c1031e324572d6fb957c8e5d94c4be6"
 role = "kernel"
 
 [[sources]]
@@ -10264,49 +10264,49 @@ role = "profile"
 source_id = "G01R17S003"
 path = "src/shadow_zoo/methods/backends.py"
 symbol = "describe_backend"
-sha256 = "a3711fea2a6ceef7b4705424d28d50f047e8e01eb70d6e39dc91460ae89fce3b"
+sha256 = "269e6f8d6aeda8bbac1e83697bf9872852c88b5bf321a7a2b4aa7ddf296b9bca"
 role = "backend_boundary"
 
 [[sources]]
 source_id = "G01R17S004"
 path = "src/shadow_zoo/methods/backends.py"
 symbol = "backend_contract"
-sha256 = "a3711fea2a6ceef7b4705424d28d50f047e8e01eb70d6e39dc91460ae89fce3b"
+sha256 = "269e6f8d6aeda8bbac1e83697bf9872852c88b5bf321a7a2b4aa7ddf296b9bca"
 role = "backend_boundary"
 
 [[sources]]
 source_id = "G01R17S005"
 path = "src/shadow_zoo/methods/backends.py"
 symbol = "audited_backends"
-sha256 = "a3711fea2a6ceef7b4705424d28d50f047e8e01eb70d6e39dc91460ae89fce3b"
+sha256 = "269e6f8d6aeda8bbac1e83697bf9872852c88b5bf321a7a2b4aa7ddf296b9bca"
 role = "backend_boundary"
 
 [[sources]]
 source_id = "G01R17S006"
 path = "src/shadow_zoo/methods/backends.py"
 symbol = "using_audited_runtime"
-sha256 = "a3711fea2a6ceef7b4705424d28d50f047e8e01eb70d6e39dc91460ae89fce3b"
+sha256 = "269e6f8d6aeda8bbac1e83697bf9872852c88b5bf321a7a2b4aa7ddf296b9bca"
 role = "backend_boundary"
 
 [[sources]]
 source_id = "G01R17S007"
 path = "src/shadow_zoo/methods/backends.py"
 symbol = "_dispatch"
-sha256 = "a3711fea2a6ceef7b4705424d28d50f047e8e01eb70d6e39dc91460ae89fce3b"
+sha256 = "269e6f8d6aeda8bbac1e83697bf9872852c88b5bf321a7a2b4aa7ddf296b9bca"
 role = "backend_boundary"
 
 [[sources]]
 source_id = "G01R17S008"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "request_contract"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "profile"
 
 [[sources]]
 source_id = "G01R17S009"
 path = "src/shadow_zoo/methods/api.py"
 symbol = "authorize"
-sha256 = "8d1a31b8e9200a4898822dbd7fa172cfe5e87f6b8b9c6c2a9608ccfd50e2dc20"
+sha256 = "eb882bf4efe1ae0dc62fccb389c11f65abf5fa78c31fbb00a6ea19a5d6b54381"
 role = "profile"
 
 [[sources]]

@@ -13,7 +13,7 @@ SOURCE_PATH = "src/shadow_zoo/schemas/report_v2.json"
 WHEEL_PATH = "shadow_zoo/schemas/report_v2.json"
 PROVENANCE_SHA256 = "d3264b870300d7ae5f0fcd39d956d382acb6f74989bb4be42b6e59849a7974b2"
 # Exact bibliographic revision reviewed in docs/fixture_review_20261020.md.
-CATALOG_SHA256 = "5ebc7aec9411843fc1583ee6ed1f1c450c7c72fc6cf4f76543007fb60f99c8a8"
+CATALOG_SHA256 = "30f2f54ef651433224619d8cc0897fe8e4712bffc37392ee26c59b7396e02a03"
 
 
 @pytest.fixture

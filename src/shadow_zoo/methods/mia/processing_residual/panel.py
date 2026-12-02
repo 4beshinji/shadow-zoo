@@ -18,7 +18,7 @@ FPG_CONDITION_CATEGORICAL = ("sex", "smoking")
 CLINICAL_CONDITION_NUMERIC = ("age", "time")
 
 
-CLINICAL_CONDITION_CATEGORICAL = ("sex", "prefecture", "smoking", "onset", "death")
+CLINICAL_CONDITION_CATEGORICAL = ("sex", "region", "smoking", "onset", "death")
 
 
 CLINICAL_RESIDUAL_NUMERIC = ("BMI", "SBP", "TG", "HDL", "ALT", "FPG")
@@ -33,7 +33,7 @@ RISK_TIME_CONDITION_CATEGORICAL = ("sex", "smoking")
 FULL_NUMERIC = ("age", "BMI", "SBP", "TG", "HDL", "ALT", "FPG", "time")
 
 
-FULL_CATEGORICAL = ("sex", "prefecture", "smoking", "onset", "death")
+FULL_CATEGORICAL = ("sex", "region", "smoking", "onset", "death")
 
 
 METHODS = (

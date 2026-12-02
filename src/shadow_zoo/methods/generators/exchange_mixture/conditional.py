@@ -1,4 +1,4 @@
-"""Conditional block exchange for Golden and SC population releases.
+"""Conditional block exchange for population releases.
 
 Only caller-owned generation inputs enter this module. Numeric covariates move
 as a block within detected-rare and outcome strata, preserving their multiset."""
@@ -15,8 +15,8 @@ from shadow_zoo.methods.generators.forest.submission import NUMERIC, detected_ra
 
 def method_specs() -> dict[str, dict]:
     return {
-        "golden_conditional_exchange_k04": {"kind": "conditional_exchange", "window": 4},
-        "golden_conditional_exchange_k08": {"kind": "conditional_exchange", "window": 8},
+        "conditional_exchange_k04": {"kind": "conditional_exchange", "window": 4},
+        "conditional_exchange_k08": {"kind": "conditional_exchange", "window": 8},
     }
 
 

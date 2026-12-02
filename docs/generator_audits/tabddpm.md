@@ -10,7 +10,7 @@ O06-W03 の原 work canonical SHA-256 は `725ef8cc9bc755ae11586549aac69d5e12916
 
 著者公開 [yandex-research/tab-ddpm の固定 commit](https://github.com/yandex-research/tab-ddpm/tree/b476257dd460b778ba09eb97f7a51d6490fa17f8) の全 archive bytes を取得し、GitHub tree API の 618 blob ID と一致させた。commit は 2023-03-09 の LICENSE 追加 merge。first parent `41f2415a378f1e8e8f4f5c3b8736521c0d47cf22` との実 bytes 差は LICENSE.md 追加のみ。2023-07-29 cutoff の公開履歴はこの commit を最新として返す。ただし著者の実験 checkpoint がこの版で作られたという attestation ではない。2022-09-30 cutoff の履歴は空で、preprint 公開時の実験 source は未確定のまま残す。
 
-以前の計画にある著者 config の cache miss は履歴である。今回は固定版の実 config を取得したため、幅・層・target 条件を推測せず下記へ束縛できる。取得 receipt、版比較、元 work 全文と全項 mapping は durable `.local/.../o06w03-work/` に置く。公開監査 JSON は個々の source URL / SHA / reviewed symbol / line / AST hash を持つ。
+以前の計画にある著者 config の cache miss は履歴である。今回は固定版の実 config を取得したため、幅・層・target 条件を推測せず下記へ束縛できる。取得 receipt、版比較、元 work 全文と全項 mapping は 非公開の保管先に置く。公開監査 JSON は個々の source URL / SHA / reviewed symbol / line / AST hash を持つ。
 
 ## 原式から現行 symbol への対応
 

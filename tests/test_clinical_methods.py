@@ -55,7 +55,7 @@ def frame(rows, seed):
     data["time"] = rng.uniform(0.1, 10, rows)
     for c in ("sex", "smoking"):
         data[c] = rng.integers(0, 2, rows)
-    data["prefecture"] = rng.choice(["a", "b"], rows)
+    data["region"] = rng.choice(["a", "b"], rows)
     event = rng.integers(0, 3, rows)
     data["onset"] = (event == 1).astype(int)
     data["death"] = (event == 2).astype(int)
@@ -142,7 +142,7 @@ def test_independent_registry_runs_renamed_generator_and_mia_aia(tmp_path):
     )
     task = AttributeTask(ROLES.roles["time"], tuple(ROLES.roles[c] for c in QI))
     req = [
-        {"id": "nearest", "mechanism": "baseline", "parameters": {"setting": "aia_official_1nn"}}
+        {"id": "nearest", "mechanism": "baseline", "parameters": {"setting": "aia_reference_1nn"}}
     ]
     values, _ = registry.get("attack", "clinical_aia").function(
         c, b, q.loc[:, task.known_columns], SCHEMA, task, params(req, "aia")

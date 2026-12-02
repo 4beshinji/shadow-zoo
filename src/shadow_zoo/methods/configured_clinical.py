@@ -1,7 +1,7 @@
 """Parameter-driven clinical operations; old rosters are never consulted to execute.
 
 All clinical role and owner-input requirements are preserved. This is a caller
-configuration interface to Cup-original calculations, not a paper reproduction.
+configuration interface to Zoo-original calculations, not a paper reproduction.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ RECIPE_FIELDS = {
     "quantization": ("width", "scope"),
     "background_replacement": ("fraction",),
     "smoothed_bootstrap": ("scale",),
-    "official_copula": (),
+    "reference_copula": (),
     "outcome_copula": ("time_bin_width", "shrinkage"),
     "clinical_scale": ("column", "factor", "fraction"),
     "independent_marginals": ("fraction",),
@@ -54,14 +54,14 @@ PARENT_FIELDS = {
     "nonrare_mixup": ("neighbors", "strength", "columns"),
     "risk_time_exchange": ("risk_bins", "fraction"),
     "cox_nullspace_repulsion": ("strength", "fraction"),
-    "prefecture_assignment": ("age_band", "fraction"),
+    "region_assignment": ("age_band", "fraction"),
     "rare_covariance_bootstrap": ("strength",),
     "graph_subsample": ("neighbors", "strength"),
     "covariance_bootstrap": ("strength",),
     "optimal_transport": ("strength",),
     "partial_copy_time": ("time_noise",),
-    "two_layer": ("general", "rare_model", "target_count_at_1049"),
-    "rare_repair": ("general", "rare_model", "target_count_at_1049", "selection"),
+    "two_layer": ("general", "rare_model", "target_count", "reference_rows"),
+    "rare_repair": ("general", "rare_model", "target_count", "reference_rows", "selection"),
 }
 
 
@@ -72,7 +72,7 @@ def validate_parameters(method: str, parameters: dict) -> None:
 
         validate_recipe({"mechanism": kind, **parameters, "seed": 0})
         return
-    for name in ("window", "neighbors", "risk_bins", "age_band", "target_count_at_1049"):
+    for name in ("window", "neighbors", "risk_bins", "age_band", "target_count", "reference_rows"):
         if name in parameters:
             minimum = 0 if name == "age_band" else 1
             if type(parameters[name]) is not int or parameters[name] < minimum:
@@ -98,7 +98,7 @@ def validate_parameters(method: str, parameters: dict) -> None:
     if "risk_bins" in parameters and not 2 <= parameters["risk_bins"] <= 64:
         raise ValueError("The native risk-time operation requires 2 <= risk_bins <= 64")
     if "age_band" in parameters and parameters["age_band"] not in {0, 10}:
-        raise ValueError("The current native prefecture operation supports age_band 0 or 10")
+        raise ValueError("The current native region operation supports age_band 0 or 10")
     if "columns" in parameters:
         from .generators.forest.submission import NUMERIC
 
@@ -133,7 +133,7 @@ def _legacy(parent, inputs, kind: str, p: dict, seed: int):
         return original._partial_copy(
             member, schema, config, rows=rows, seed=seed, noise=p["time_noise"]
         )
-    count = original._count(p["target_count_at_1049"], rows)
+    count = original._count(p["target_count"], p["reference_rows"], rows)
     pool = original._general_pool(
         member,
         background,
@@ -209,7 +209,7 @@ def generate(context: GenerationContext, roles: dict, method: str, parameters: d
             "nonrare_mixup": native.mixup_transform,
             "risk_time_exchange": native.risk_time_transform,
             "cox_nullspace_repulsion": native.nullspace_transform,
-            "prefecture_assignment": native.prefecture_transform,
+            "region_assignment": native.region_transform,
             "graph_subsample": native.seeded_transform,
             "covariance_bootstrap": native.seeded_transform,
             "optimal_transport": native.seeded_transform,

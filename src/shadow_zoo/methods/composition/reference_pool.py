@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 ATTACKS = {
-    "mia_official_kde": {
+    "mia_reference_kde": {
         "track": "MIA",
-        "mechanism": "official KDE density ratio",
+        "mechanism": "reference KDE density ratio",
         "role": "reference; team18 shared-pool output agreement",
     },
     "mia_kde_four_levels": {
@@ -15,9 +15,9 @@ ATTACKS = {
         "mechanism": "four quantiles of KDE confidence",
         "role": "alternative for discretized outputs; team20 has four levels",
     },
-    "aia_official_1nn": {
+    "aia_reference_1nn": {
         "track": "AIA",
-        "mechanism": "official blocked 1NN, ties averaged",
+        "mechanism": "reference blocked 1NN, ties averaged",
         "role": "reference; saved A0 matches teams10/18",
     },
     "aia_nn_half_year": {
@@ -40,7 +40,7 @@ ATTACKS = {
 
 AIA_PARAMS = {
     "qi_continuous": ["age", "SBP", "TG", "HDL", "ALT"],
-    "block_keys": ["sex", "prefecture"],
+    "block_keys": ["sex", "region"],
     "k_nn_onset": 5,
 }
 

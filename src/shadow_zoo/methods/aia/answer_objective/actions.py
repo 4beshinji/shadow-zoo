@@ -1,7 +1,6 @@
 """Explore membership-selective answers and hard-negative MIA on frozen episodes.
 
-Original Cup adapters, not reproductions of participant algorithms or papers.
-Public targets are retrospective development evidence. Synthetic worlds use PV15."""
+Original Zoo adapters, not reproductions of published algorithms."""
 
 from __future__ import annotations
 
@@ -9,8 +8,7 @@ import numpy as np
 from scipy.spatial.distance import cdist
 
 from shadow_zoo.methods.common.tabular import COLUMNS, QI, encode_reference, validate_visible
-
-ACTIONS = np.arange(0, 11.01, 0.5)
+from shadow_zoo.methods.common.time_grid import ACTIONS, WINDOW
 
 
 def choose_actions(member: np.ndarray, control: np.ndarray, mode: str) -> np.ndarray:
@@ -48,6 +46,6 @@ def local_window_mass(release, background, query, neighbors: int = 32):
         weights = np.exp(-0.5 * (nearest / scale) ** 2)
         weights /= weights.sum(axis=1, keepdims=True)
         times = frame.time.to_numpy()[indices]
-        hits = abs(times[:, :, None] - ACTIONS) <= 0.5
+        hits = abs(times[:, :, None] - ACTIONS) <= WINDOW
         result.append(np.einsum("nk,nka->na", weights, hits).clip(0, 1))
     return result

@@ -324,7 +324,7 @@ def _native_binding(service):
     output, ties, fallback = "none", "not_applicable", "no_operation"
     if service in {"nearest_time", "pool"}:
         config.update(numeric=["age", "SBP", "TG", "HDL", "ALT"],
-                      block_keys=["sex", "prefecture"], target="time",
+                      block_keys=["sex", "region"], target="time",
                       reference_scale="background_sample_std_ddof1", constant_scale=1.0)
         roles, columns = ("release", "background", "query"), COLUMNS
         output = "absolute_time_in_native_time_units"

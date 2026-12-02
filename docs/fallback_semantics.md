@@ -157,7 +157,7 @@
 - 方向: nondecreasing but ties merge; same-batch AUC need not equal raw when new ties form
 - query 依存: depends on full MIA query batch and m
 - ties: average rank then floor merges ties; all equal .5 -> 2/3
-- 既存 metadata: mia_official_kde keeps raw confidence; mia_kde_four_levels separate output; legacy dict has no parent branch detail
+- 既存 metadata: mia_reference_kde keeps raw confidence; mia_kde_four_levels separate output; legacy dict has no parent branch detail
 
 ### blocked_nearest_tiers
 
@@ -255,7 +255,7 @@ AIA の blocked-nearest、half-year rounding（np.round(aia*2)/2）、constant10
 した際の代用品ではない。blocked-nearest の空 block への first-key/all 候補拡張は当該
 nearest estimator の宣言済み手順であり、任意の欠落 trained method を選び直す規則ではない。
 
-backends.pool_predictions -> composition.official_pool.predict_pool_attacks は旧 dict を返す。
+backends.pool_predictions -> composition.reference_pool.predict_pool_attacks は旧 dict を返す。
 custom pool があればその返値を一回だけ使い、失敗時に reference を再計算して埋めない。
 custom がなければ明示 reference service を選ぶ。これは required synthesis resource の欠落とは
 別であり、generate_reference_release/synthesis_backend は backend 未提供で dependency_unavailable

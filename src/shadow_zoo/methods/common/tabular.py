@@ -10,13 +10,13 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-QI = ("age", "SBP", "TG", "HDL", "ALT", "sex", "prefecture")
+QI = ("age", "SBP", "TG", "HDL", "ALT", "sex", "region")
 
 
 COLUMNS = (
     "age",
     "sex",
-    "prefecture",
+    "region",
     "BMI",
     "SBP",
     "TG",
@@ -30,11 +30,11 @@ COLUMNS = (
 )
 
 
-CATEGORICAL = {"sex", "prefecture", "smoking", "onset", "death"}
+CATEGORICAL = {"sex", "region", "smoking", "onset", "death"}
 
 
 BLOCKS = (
-    ("age", "sex", "prefecture", "smoking"),
+    ("age", "sex", "region", "smoking"),
     ("BMI", "SBP", "TG", "HDL", "ALT", "FPG"),
     ("time", "onset", "death"),
 )

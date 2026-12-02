@@ -1,8 +1,8 @@
-"""Portable SC defense bank for Golden structural generators.
+"""Portable SC defense bank for structural generators.
 
-Registration is independent of the Golden development winner. A caller supplies
+Registration is independent of any development winner. A caller supplies
 the target population's own member data, background, rare labels, and parent C;
-no saved Golden C or evaluation query is used to generate a new SC release."""
+no saved release or evaluation query is used to generate a new SC release."""
 
 from __future__ import annotations
 
@@ -44,11 +44,11 @@ from shadow_zoo.methods.generators.structure_transport.cox_nullspace import (
 from shadow_zoo.methods.generators.structure_transport.divergent import (
     recipes as structural_recipes,
 )
-from shadow_zoo.methods.generators.structure_transport.prefecture import (
-    method_specs as prefecture_method_specs,
+from shadow_zoo.methods.generators.structure_transport.region import (
+    method_specs as region_method_specs,
 )
-from shadow_zoo.methods.generators.structure_transport.prefecture import (
-    transform as prefecture_transform,
+from shadow_zoo.methods.generators.structure_transport.region import (
+    transform as region_transform,
 )
 from shadow_zoo.methods.generators.structure_transport.seeded import seeded_transform
 
@@ -62,19 +62,19 @@ def method_specs() -> dict[str, dict[str, Any]]:
             "optimal_transport": "optimal_transport",
             "covariance_transport": "covariance_bootstrap",
         }[recipe["kind"]]
-        name = f"golden_{recipe['candidate_id']}"
+        name = f"{recipe['candidate_id']}"
         result[name] = {
             key: value for key, value in recipe.items() if key not in {"candidate_id", "seed"}
         }
         result[name]["kind"] = kind
     for recipe in rare_recipes():
-        name = f"golden_rare_cov_a{int(recipe['strength'] * 100):02d}"
+        name = f"rare_cov_a{int(recipe['strength'] * 100):02d}"
         result[name] = {"kind": "rare_covariance_bootstrap", "strength": recipe["strength"]}
     result.update(exchange_method_specs())
     result.update(mixup_method_specs())
     result.update(risk_time_method_specs())
     result.update(nullspace_method_specs())
-    result.update(prefecture_method_specs())
+    result.update(region_method_specs())
     result.update(legacy_method_specs())
     return result
 
@@ -115,8 +115,8 @@ def generate(
         release, audit = risk_time_transform(parent, own_inputs, recipe)
     elif recipe["kind"] == "cox_nullspace_repulsion":
         release, audit = nullspace_transform(parent, own_inputs, recipe)
-    elif recipe["kind"] == "prefecture_assignment":
-        release, audit = prefecture_transform(parent, own_inputs, recipe)
+    elif recipe["kind"] == "region_assignment":
+        release, audit = region_transform(parent, own_inputs, recipe)
     else:
         release, audit = seeded_transform(parent, own_inputs, recipe)
     validate_visible(release, COLUMNS)

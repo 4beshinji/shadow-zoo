@@ -1,4 +1,4 @@
-"""Interpolate nonrare profiles within outcome strata of a Golden or SC release.
+"""Interpolate nonrare profiles within outcome strata of a release.
 
 This adapts mixup to synthetic-release postprocessing. It does not claim the
 learning or privacy guarantees of mixup; the effect is measured empirically."""
@@ -16,25 +16,25 @@ from shadow_zoo.methods.generators.forest.submission import NUMERIC, detected_ra
 
 def method_specs() -> dict[str, dict]:
     return {
-        "golden_nonrare_mixup_all_a02": {
+        "nonrare_mixup_all_a02": {
             "kind": "nonrare_mixup",
             "neighbors": 12,
             "strength": 0.02,
             "columns": list(NUMERIC),
         },
-        "golden_nonrare_mixup_agefixed_a10": {
+        "nonrare_mixup_agefixed_a10": {
             "kind": "nonrare_mixup",
             "neighbors": 12,
             "strength": 0.10,
             "columns": [column for column in NUMERIC if column != "age"],
         },
-        "golden_nonrare_mixup_sparse_a30": {
+        "nonrare_mixup_sparse_a30": {
             "kind": "nonrare_mixup",
             "neighbors": 12,
             "strength": 0.30,
             "columns": ["SBP", "TG", "HDL"],
         },
-        "golden_nonrare_mixup_all_a15": {
+        "nonrare_mixup_all_a15": {
             "kind": "nonrare_mixup",
             "neighbors": 12,
             "strength": 0.15,

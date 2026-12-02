@@ -1,7 +1,7 @@
-"""SC adapters for retained preliminary defense mechanisms.
+"""SC adapters for retained defense mechanisms.
 
-These adapters reproduce the mechanism structure on a caller-owned final-round
-population. They do not import frozen preliminary code or claim byte-identical
+These adapters reproduce the mechanism structure on a caller-owned
+population. They do not import frozen code or claim byte-identical
 replay of its older schema and generator dependencies."""
 
 from __future__ import annotations
@@ -25,14 +25,14 @@ from shadow_zoo.methods.generators.forest.submission import (
     detected_rare,
 )
 
-REFERENCE_ROWS = 1049
+REFERENCE_ROWS = 1000
 
 
 NUMERIC_COLUMNS = tuple(NUMERIC)
 
 
 def method_specs() -> dict[str, dict[str, Any]]:
-    """Declare concrete configurations separately from submission selection."""
+    """Declare concrete configurations separately from release selection."""
     specs: dict[str, dict[str, Any]] = {
         f"legacy_partial_copy_time_noise_{label}": {
             "family": "legacy_partial_copy_time",
@@ -41,29 +41,32 @@ def method_specs() -> dict[str, dict[str, Any]]:
         }
         for label, noise in (("010", 0.10), ("035", 0.35))
     }
-    for general, counts in (("survival", (44, 50, 58)), ("arf", (50,))):
+    for general, counts in (("survival", (42, 48, 55)), ("arf", (48,))):
         for count in counts:
             specs[f"legacy_two_layer_{general}_shrinkage_{count}"] = {
                 "family": "legacy_independent_two_layer",
                 "kind": "two_layer",
                 "general": general,
                 "rare_model": "shrinkage_gaussian",
-                "target_count_at_1049": count,
+                "target_count": count,
+                "reference_rows": REFERENCE_ROWS,
             }
-    specs["legacy_two_layer_survival_neighbor_residual_50"] = {
+    specs["legacy_two_layer_survival_neighbor_residual_48"] = {
         "family": "legacy_independent_two_layer",
         "kind": "two_layer",
         "general": "survival",
         "rare_model": "neighbor_residual",
-        "target_count_at_1049": 50,
+        "target_count": 48,
+        "reference_rows": REFERENCE_ROWS,
     }
-    for count in (44, 50):
+    for count in (42, 48):
         specs[f"legacy_rare_conditional_empirical_{count}"] = {
             "family": "legacy_rare_count",
             "kind": "rare_repair",
             "general": "jitter_003",
             "rare_model": "neighbor_residual",
-            "target_count_at_1049": count,
+            "target_count": count,
+                "reference_rows": REFERENCE_ROWS,
             "selection": "random",
         }
     specs["legacy_joint_preserving_negative_selection"] = {
@@ -71,7 +74,8 @@ def method_specs() -> dict[str, dict[str, Any]]:
         "kind": "rare_repair",
         "general": "jitter_003",
         "rare_model": "neighbor_residual",
-        "target_count_at_1049": 58,
+        "target_count": 55,
+        "reference_rows": REFERENCE_ROWS,
         "selection": "joint_moments",
     }
     return specs
@@ -81,9 +85,9 @@ def _seed(seed: int, role: int) -> int:
     return int(np.random.SeedSequence([seed, role]).generate_state(1)[0])
 
 
-def _count(reference_count: int, rows: int) -> int:
-    """Keep the original count at 1049 rows and its rate in other SC worlds."""
-    count = round(reference_count * rows / REFERENCE_ROWS)
+def _count(target_count: int, reference_rows: int, rows: int) -> int:
+    """Scale a count declared at reference_rows to the generated row count."""
+    count = round(target_count * rows / reference_rows)
     if count < 4 or count >= rows:
         raise ValueError("SC population cannot support this rare-count configuration")
     return count
@@ -149,11 +153,11 @@ def _jitter_pool(
 def _forest_pool(
     majority: pd.DataFrame, schema: dict, config: dict, rows: int, seed: int
 ) -> pd.DataFrame:
-    """Native adversarial-forest leaf sampler for the final-round column set."""
+    """Native adversarial-forest leaf sampler for the clinical column set."""
     source = majority.sort_values(list(COLUMNS), kind="stable").reset_index(drop=True)
-    encoded = source.loc[:, [*NUMERIC_COLUMNS, "sex", "smoking", "prefecture"]].copy()
-    levels = sorted(encoded.prefecture.astype(str).unique())
-    encoded["prefecture"] = encoded.prefecture.map({level: i for i, level in enumerate(levels)})
+    encoded = source.loc[:, [*NUMERIC_COLUMNS, "sex", "smoking", "region"]].copy()
+    levels = sorted(encoded.region.astype(str).unique())
+    encoded["region"] = encoded.region.map({level: i for i, level in enumerate(levels)})
     real = encoded.to_numpy(float)
     rng = np.random.default_rng(seed)
     shuffled = np.column_stack([rng.permutation(real[:, j]) for j in range(real.shape[1])])
@@ -370,7 +374,7 @@ def generate(
             member, schema, config, rows=rows, seed=seed, noise=spec["time_noise"]
         )
     else:
-        count = _count(spec["target_count_at_1049"], rows)
+        count = _count(spec["target_count"], spec["reference_rows"], rows)
         pool = _general_pool(
             member,
             background,

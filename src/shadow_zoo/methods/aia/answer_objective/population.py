@@ -1,6 +1,6 @@
 """Visible-input mechanisms for the capability-gap follow-through experiment.
 
-These are Cup adapters. Paper identities and solver parity are audited separately."""
+These are Zoo adapters. Paper identities and solver parity are audited separately."""
 
 from __future__ import annotations
 

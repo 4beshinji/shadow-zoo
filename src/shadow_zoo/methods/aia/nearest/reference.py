@@ -71,7 +71,7 @@ def nearest_time(episode) -> np.ndarray:
         episode.background,
         episode.query,
         numeric=("age", "SBP", "TG", "HDL", "ALT"),
-        block_keys=("sex", "prefecture"),
+        block_keys=("sex", "region"),
         target="time",
     )
 
@@ -90,14 +90,14 @@ def pool_predictions(release, background, mia_query, aia_query) -> dict:
         background,
         aia_query,
         numeric=("age", "SBP", "TG", "HDL", "ALT"),
-        block_keys=("sex", "prefecture"),
+        block_keys=("sex", "region"),
         target="time",
     )
     quantile = (rankdata(mia, method="average") - 0.5) / len(mia)
     return {
-        "mia_official_kde": mia,
+        "mia_reference_kde": mia,
         "mia_kde_four_levels": np.minimum(3, np.floor(quantile * 4)) / 3,
-        "aia_official_1nn": aia,
+        "aia_reference_1nn": aia,
         "aia_nn_half_year": np.round(aia * 2) / 2,
         "aia_constant_ten": np.full(len(aia_query), 10.0),
         "aia_constant_half": np.full(len(aia_query), 0.5),

@@ -27,22 +27,22 @@ ENTRIES = ("canonical", "facade")
 EMPIRICAL_RECORDS = [{"x": 0.0, "y": 0.0}, {"x": 1.0, "y": 1.0}]
 EMPIRICAL_SCHEMA = {"columns": ["x", "y"], "numeric": ["x", "y"], "categorical": []}
 NATIVE_RECORDS = [
-    {"age": 40, "sex": 0, "prefecture": "a", "BMI": 20.0, "SBP": 110.0,
+    {"age": 40, "sex": 0, "region": "a", "BMI": 20.0, "SBP": 110.0,
      "TG": 100.0, "HDL": 40.0, "ALT": 15.0, "smoking": 0, "FPG": 80.0,
      "time": 1.0, "onset": 0, "death": 0},
-    {"age": 45, "sex": 1, "prefecture": "b", "BMI": 21.0, "SBP": 115.0,
+    {"age": 45, "sex": 1, "region": "b", "BMI": 21.0, "SBP": 115.0,
      "TG": 110.0, "HDL": 42.0, "ALT": 20.0, "smoking": 1, "FPG": 85.0,
      "time": 2.0, "onset": 1, "death": 0},
-    {"age": 50, "sex": 0, "prefecture": "a", "BMI": 22.0, "SBP": 120.0,
+    {"age": 50, "sex": 0, "region": "a", "BMI": 22.0, "SBP": 120.0,
      "TG": 120.0, "HDL": 44.0, "ALT": 25.0, "smoking": 0, "FPG": 90.0,
      "time": 3.0, "onset": 0, "death": 1},
-    {"age": 55, "sex": 1, "prefecture": "b", "BMI": 23.0, "SBP": 125.0,
+    {"age": 55, "sex": 1, "region": "b", "BMI": 23.0, "SBP": 125.0,
      "TG": 130.0, "HDL": 46.0, "ALT": 30.0, "smoking": 1, "FPG": 95.0,
      "time": 4.0, "onset": 0, "death": 0},
-    {"age": 60, "sex": 0, "prefecture": "a", "BMI": 24.0, "SBP": 130.0,
+    {"age": 60, "sex": 0, "region": "a", "BMI": 24.0, "SBP": 130.0,
      "TG": 140.0, "HDL": 48.0, "ALT": 35.0, "smoking": 0, "FPG": 100.0,
      "time": 5.0, "onset": 1, "death": 0},
-    {"age": 65, "sex": 1, "prefecture": "b", "BMI": 25.0, "SBP": 135.0,
+    {"age": 65, "sex": 1, "region": "b", "BMI": 25.0, "SBP": 135.0,
      "TG": 150.0, "HDL": 50.0, "ALT": 40.0, "smoking": 1, "FPG": 105.0,
      "time": 6.0, "onset": 0, "death": 1},
 ]
@@ -246,14 +246,14 @@ def test_native_invalid_configuration_rejects_before_fit_or_copy_hooks(monkeypat
     if fault == "cycle":
         bad.append(bad)
     inputs = _native_inputs()
-    inputs["recipe"]["mechanism"] = "official_copula"
+    inputs["recipe"]["mechanism"] = "reference_copula"
     inputs[role]["invalid"] = {"nested": [bad]}
 
     def unexpected_fit(*args):
         calls.append("fit")
         raise AssertionError("invalid configuration must precede backend fit")
 
-    monkeypatch.setattr(native, "_fit_official_copula", unexpected_fit)
+    monkeypatch.setattr(native, "_fit_reference_copula", unexpected_fit)
     with pytest.raises(ValueError, match=role):
         native.fit_generator(**inputs)
     assert calls == []
@@ -265,9 +265,9 @@ def test_native_configuration_copy_does_not_copy_trained_model(monkeypatch):
             raise AssertionError("trained model ownership belongs to AA10-W02")
 
     head = Head()
-    monkeypatch.setattr(native, "_fit_official_copula", lambda member: head)
+    monkeypatch.setattr(native, "_fit_reference_copula", lambda member: head)
     inputs = _native_inputs()
-    inputs["recipe"]["mechanism"] = "official_copula"
+    inputs["recipe"]["mechanism"] = "reference_copula"
     fitted = native.fit_generator(**inputs)
     assert fitted.model is head
     assert fitted.audit["fit_deterministic"]

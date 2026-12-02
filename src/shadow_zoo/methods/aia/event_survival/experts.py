@@ -92,7 +92,7 @@ def _weights(
         - reference[columns].to_numpy(dtype=float)[None, :, :]
     ) / scale
     distance = np.square(numeric).sum(axis=2)
-    for column in ("sex", "prefecture"):
+    for column in ("sex", "region"):
         distance += penalty * (
             query[column].astype(str).to_numpy()[:, None]
             != reference[column].astype(str).to_numpy()[None, :]

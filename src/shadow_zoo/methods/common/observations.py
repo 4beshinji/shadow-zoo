@@ -18,6 +18,7 @@ from scipy.spatial.distance import cdist
 from scipy.stats import spearmanr
 
 from shadow_zoo.methods.common.tabular import CATEGORICAL, COLUMNS, QI, validate_visible
+from shadow_zoo.methods.common.time_grid import HORIZON, TIME_ATOMS, WINDOW
 
 QUANTILES = (0.0, 0.1, 0.5, 0.9, 0.99, 1.0)
 
@@ -102,7 +103,9 @@ def value_profile(frame: pd.DataFrame) -> dict:
         "columns": columns,
         "numeric_correlation": frame[numeric].corr().fillna(0).to_numpy().tolist(),
         "numeric_correlation_columns": numeric,
-        "time_atoms": {str(t): int(frame.time.eq(t).sum()) for t in (0, 0.5, 9.5, 10, 10.5)},
+        "time_atoms": {
+            f"{t:g}": int(frame.time.eq(t).sum()) for t in (*TIME_ATOMS, HORIZON + WINDOW)
+        },
     }
 
 
@@ -187,7 +190,7 @@ def query_observations(
         output[f"{space}:log_ratio8"] = np.log((db[:, -1] + 0.01) / (dc[:, -1] + 0.01))
         output[f"{space}:inner_outer_ratio"] = dc[:, 0] / np.maximum(dc[:, -1], 1e-12)
         output[f"{space}:nearest_time"] = reference.time.to_numpy()[ic[:, 0]]
-        for category in ("sex", "prefecture"):
+        for category in ("sex", "region"):
             output[f"{space}:{category}_mismatch"] = np.mean(
                 query[category].to_numpy()[:, None] != reference[category].to_numpy()[ic], axis=1
             )

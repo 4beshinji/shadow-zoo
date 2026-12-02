@@ -133,7 +133,7 @@ def clinical_profile(columns: ClinicalColumns, schema: TableSchema, track: str,
 def recipe_services(recipe: dict) -> tuple[str, ...]:
     """Conservative reachable services for the explicit native recipe tree."""
     found = set()
-    if recipe.get("mechanism") in {"official_copula", "outcome_copula"}:
+    if recipe.get("mechanism") in {"reference_copula", "outcome_copula"}:
         found.update(("activate", "generate_release"))
     for step in recipe.get("steps", []):
         if isinstance(step, dict):

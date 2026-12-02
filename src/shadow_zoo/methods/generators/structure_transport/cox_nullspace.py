@@ -22,37 +22,37 @@ COX_COLUMNS = ("age", "sex", *FEATURES, "smoking")
 
 def method_specs() -> dict[str, dict]:
     return {
-        "golden_cox_nullspace_a02_f25": {
+        "cox_nullspace_a02_f25": {
             "kind": "cox_nullspace_repulsion",
             "strength": 0.02,
             "fraction": 0.25,
         },
-        "golden_cox_nullspace_a02_f50": {
+        "cox_nullspace_a02_f50": {
             "kind": "cox_nullspace_repulsion",
             "strength": 0.02,
             "fraction": 0.50,
         },
-        "golden_cox_nullspace_a05_f10": {
+        "cox_nullspace_a05_f10": {
             "kind": "cox_nullspace_repulsion",
             "strength": 0.05,
             "fraction": 0.10,
         },
-        "golden_cox_nullspace_a05_f25": {
+        "cox_nullspace_a05_f25": {
             "kind": "cox_nullspace_repulsion",
             "strength": 0.05,
             "fraction": 0.25,
         },
-        "golden_cox_nullspace_a05_f50": {
+        "cox_nullspace_a05_f50": {
             "kind": "cox_nullspace_repulsion",
             "strength": 0.05,
             "fraction": 0.50,
         },
-        "golden_cox_nullspace_a10_f25": {
+        "cox_nullspace_a10_f25": {
             "kind": "cox_nullspace_repulsion",
             "strength": 0.10,
             "fraction": 0.25,
         },
-        "golden_cox_nullspace_a10_f10": {
+        "cox_nullspace_a10_f10": {
             "kind": "cox_nullspace_repulsion",
             "strength": 0.10,
             "fraction": 0.10,

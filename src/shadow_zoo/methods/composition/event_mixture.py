@@ -29,6 +29,7 @@ from shadow_zoo.methods.aia.event_survival.registered import (
 )
 from shadow_zoo.methods.aia.event_survival.training import FittedEventPrior, iter_event_prior
 from shadow_zoo.methods.common.aia_contracts import VisibleAIAEpisode
+from shadow_zoo.methods.common.time_grid import HORIZON, STEP
 
 MIXTURE_EXPERTS = {
     "aia_shadow_prior_local_mixture_v1": ("prior", "local"),
@@ -48,7 +49,7 @@ FEATURES = (
 )
 
 
-CDF_THRESHOLDS = np.r_[np.arange(0.25, 10, 0.5), 10.0]
+CDF_THRESHOLDS = np.r_[np.arange(STEP / 2, HORIZON, STEP), HORIZON]
 
 
 SCHEMA = "aia-event-mixture-gate-v1"
@@ -474,7 +475,7 @@ def mixture_learning_table(
             or (truth < 0).any()
         ):
             raise ValueError("Invalid role time truth")
-        baseline = predict_baseline("aia_official_1nn", episode)
+        baseline = predict_baseline("aia_reference_1nn", episode)
         for first, _, features, cdfs, _ in iter_mixture_sources(
             prior,
             episode,

@@ -1,6 +1,6 @@
 """Versioned declared column meanings for csv_v2, without inferred authenticity.
 
-This is a Cup/Zoo-original contract. Storage and dictionary consistency can be
+This is a Zoo-original contract. Storage and dictionary consistency can be
 checked; CSV tokens, names and file hashes cannot authenticate measurement,
 clinical meaning, observation timing, person identity or source scalar intent.
 Unknown semantic fields remain unknown even when concrete storage is required.

@@ -19,11 +19,15 @@ from shadow_zoo.methods.common.tabular import (
     encode_reference,
     validate_visible,
 )
+from shadow_zoo.methods.common.time_grid import HORIZON, STEP, WINDOW
 
-EDGES = np.r_[np.arange(0, 10.001, 0.5), 10.000002]
+EDGES = np.r_[np.arange(0, HORIZON + 0.001, STEP), HORIZON + 2e-6]
 
 
-WINDOWS = [(float(x - 0.5), float(x + 0.500001)) for x in np.arange(0, 10.001, 0.25)]
+WINDOWS = [
+    (float(x - WINDOW), float(x + (WINDOW + 1e-6)))
+    for x in np.arange(0, HORIZON + 0.001, STEP / 2)
+]
 
 
 MIDPOINTS = (EDGES[:-1] + EDGES[1:]) / 2
@@ -56,7 +60,7 @@ def candidate_combinations(
     """
     if degree not in (1, 2, 3):
         raise ValueError("Supported registered degrees are 1, 2, 3")
-    cols = ("age", "sex", "prefecture", "SBP", "TG")
+    cols = ("age", "sex", "region", "SBP", "TG")
     c, bg, q = [binned(f, background, cols) for f in (release, background, query)]
     if null_seed is not None:
         rng = np.random.default_rng(null_seed)
@@ -105,9 +109,9 @@ def nearest_event_distribution(
     survival = np.maximum(1 - np.cumsum(pmf, axis=1) + pmf, 0)
     hazard = np.divide(pmf, survival, out=np.zeros_like(pmf), where=survival > 1e-12)
     hazard = np.clip(hazard, 0, 1)
-    answer, mass, tail = decode_event_windows(hazard, EDGES, WINDOWS, fallback=10)
+    answer, mass, tail = decode_event_windows(hazard, EDGES, WINDOWS, fallback=HORIZON)
     # The final tiny bin represents administrative censoring at exactly ten years.
-    answer = answer.clip(0, 10)
+    answer = answer.clip(0, HORIZON)
     return {
         "pmf": pmf,
         "hazard": hazard,
@@ -156,7 +160,7 @@ def predict_attacks(
     def decode(pmf):
         risk = np.maximum(1 - np.cumsum(pmf, axis=1) + pmf, 0)
         h = np.divide(pmf, risk, out=np.zeros_like(pmf), where=risk > 1e-12).clip(0, 1)
-        return decode_event_windows(h, EDGES, WINDOWS, fallback=10)[0].clip(0, 10)
+        return decode_event_windows(h, EDGES, WINDOWS, fallback=HORIZON)[0].clip(0, HORIZON)
 
     aia = {
         "nearest": a["nearest"],
@@ -205,13 +209,13 @@ def predict_mia_attacks(
     mia["combination_null"] = candidate_combinations(
         release, background, mia_query, degree=3, null_seed=seed
     )
-    # O-M05 correction uses visible prefecture frequency ratios, not latent population labels.
-    cf = release.prefecture.value_counts(normalize=True)
-    bf = background.prefecture.value_counts(normalize=True)
+    # O-M05 correction uses visible region frequency ratios, not latent population labels.
+    cf = release.region.value_counts(normalize=True)
+    bf = background.region.value_counts(normalize=True)
     ratio = np.array(
         [
             (bf.get(p, 0) + 1 / len(background)) / (cf.get(p, 0) + 1 / len(release))
-            for p in mia_query.prefecture
+            for p in mia_query.region
         ]
     )
     odds = np.maximum(mia["distance"], 1e-12) / np.maximum(1 - mia["distance"], 1e-12)

@@ -1,6 +1,6 @@
 """Learn public F outputs from visible releases and queries, separately from capability.
 
-These decision-tree/GBDT adapters are original Cup implementations. They do not
+These decision-tree/GBDT adapters are original Zoo implementations. They do not
 identify a team's mechanism or certify transfer from public data to new releases."""
 
 from __future__ import annotations

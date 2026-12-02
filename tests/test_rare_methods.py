@@ -32,7 +32,7 @@ def example(seed=5):
     frame = pd.DataFrame({column: rng.uniform(1, 3, 64) for column in COLUMNS})
     for column in ("sex", "smoking", "onset", "death"):
         frame[column] = rng.integers(2, size=len(frame))
-    frame["prefecture"] = rng.integers(1, 4, size=len(frame))
+    frame["region"] = rng.integers(1, 4, size=len(frame))
     frame["time"] = rng.choice([1., 3., 5., 10.], size=len(frame))
     background = frame.copy()
     background.insert(0, "record_id", [f"b{i}" for i in range(len(frame))])

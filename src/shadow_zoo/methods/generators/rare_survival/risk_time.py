@@ -17,22 +17,22 @@ COX_COLUMNS = ("age", "sex", "BMI", "SBP", "log_TG", "HDL", "log_ALT", "FPG", "s
 
 def method_specs() -> dict[str, dict]:
     return {
-        "golden_risk_time_exchange_b08_p05": {
+        "risk_time_exchange_b08_p05": {
             "kind": "risk_time_exchange",
             "risk_bins": 8,
             "fraction": 0.05,
         },
-        "golden_risk_time_exchange_b08_p15": {
+        "risk_time_exchange_b08_p15": {
             "kind": "risk_time_exchange",
             "risk_bins": 8,
             "fraction": 0.15,
         },
-        "golden_risk_time_exchange_b16_p15": {
+        "risk_time_exchange_b16_p15": {
             "kind": "risk_time_exchange",
             "risk_bins": 16,
             "fraction": 0.15,
         },
-        "golden_risk_time_exchange_b08_p30": {
+        "risk_time_exchange_b08_p30": {
             "kind": "risk_time_exchange",
             "risk_bins": 8,
             "fraction": 0.30,

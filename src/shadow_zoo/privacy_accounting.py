@@ -1,6 +1,6 @@
 """Versioned privacy-event declarations and evidence-gated elementary accounting.
 
-This Cup/Zoo-original integration implements the sums of DR2014 Theorem3.16
+This Zoo-original integration implements the sums of DR2014 Theorem3.16
 and the parent-only condition of Proposition2.1. AppendixB.1 requires DP for
 every fixed prior output; individual marginal guarantees do not establish this.
 Trusted owner callbacks must review the actual mechanism, source and randomness

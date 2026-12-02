@@ -1,4 +1,4 @@
-"""Visible-input kernels for the PV15 resource pilot, distinct from paper reproduction."""
+"""Visible-input kernels distinct from paper reproduction."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def blocked_distance(
         query[continuous].to_numpy() / scale, release[continuous].to_numpy() / scale
     ) / np.sqrt(5)
     same_sex = query.sex.to_numpy()[:, None] == release.sex.to_numpy()[None, :]
-    same_pref = query.prefecture.to_numpy()[:, None] == release.prefecture.to_numpy()[None, :]
+    same_pref = query.region.to_numpy()[:, None] == release.region.to_numpy()[None, :]
     if leave_self_out:
         np.fill_diagonal(same_sex, False)
     full = same_sex & same_pref

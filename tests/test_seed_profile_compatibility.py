@@ -87,7 +87,7 @@ HISTORICAL_SOURCE_HASHES = {
 SOURCE_HASHES = {
     "methods/configured.py": "2baa29e1301c106447d3b7b1caae0dc9d3c05ad5aac488313e3b97d47e30a5bd",
     "methods/configured_clinical.py": (
-        "2d88b4224740e50f844d0993ac7fb9134459163237734921dfd211989ec3a1ea"
+        "8a024bcc34d04c40ac6eef5368f28125a31a7c01861cf9ef7f8956503605c421"
     ),
     "method_audit.py": "059397e7314197158eb9855f8fd7d01e59acd68142aa3981554b7fbd0e2f2535",
     "input_contracts.py": "7029f15f2a00c097ed7e9cc7ba167748520c1488fab5fee008ad8bd5694afcbd",

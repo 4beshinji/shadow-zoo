@@ -1,4 +1,4 @@
-"""Visible-only processing-trace MIA probes for the opened Golden comparison."""
+"""Visible-only processing-trace MIA probes for release comparison."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import pandas as pd
 from scipy.stats import rankdata
 
 from shadow_zoo.methods.mia.distance_matching.panel import _distances
-from shadow_zoo.methods.mia.processing_residual.prefecture import prefecture_mismatch_difference
+from shadow_zoo.methods.mia.processing_residual.region import region_mismatch_difference
 
 NUMERIC_QI = ("age", "SBP", "TG", "HDL", "ALT")
 
@@ -52,8 +52,8 @@ def predict_panel(
         raise ValueError("Invalid visible MIA inputs")
     numeric_c = _distances(query, release, background, NUMERIC_QI, ())
     numeric_b = _distances(query, background, background, NUMERIC_QI, ())
-    full_c = _distances(query, release, background, NUMERIC_QI, ("sex", "prefecture"))
-    full_b = _distances(query, background, background, NUMERIC_QI, ("sex", "prefecture"))
+    full_c = _distances(query, release, background, NUMERIC_QI, ("sex", "region"))
+    full_b = _distances(query, background, background, NUMERIC_QI, ("sex", "region"))
     clinical_c = _distances(query, release, background, NUMERIC_CLINICAL, ())
     clinical_b = _distances(query, background, background, NUMERIC_CLINICAL, ())
     cn, ci = _nearest(numeric_c, 10)
@@ -74,10 +74,10 @@ def predict_panel(
         "qi_gap_excess": gap_c - gap_b,
         "qi_gap_advantage": bn[:, 0] - cn[:, 0] + gap_c - gap_b,
         **{
-            f"qi_pref_mismatch{count}": prefecture_mismatch_difference(
-                query.prefecture.to_numpy(),
-                release.prefecture.to_numpy(),
-                background.prefecture.to_numpy(),
+            f"qi_pref_mismatch{count}": region_mismatch_difference(
+                query.region.to_numpy(),
+                release.region.to_numpy(),
+                background.region.to_numpy(),
                 ci,
                 bi,
                 neighbors=count,

@@ -13,6 +13,7 @@ from shadow_zoo.methods.aia.answer_objective.actions import ACTIONS, choose_acti
 from shadow_zoo.methods.aia.answer_objective.finalize import finalize_aia_answers
 from shadow_zoo.methods.aia.answer_objective.optimize import optimize_policy
 from shadow_zoo.methods.common.aia_contracts import CandidateBatch
+from shadow_zoo.methods.common.time_grid import HORIZON, WINDOW
 
 MIA_METHODS = ("learned_mia_hgb", "learned_mia_tail", "learned_mia_imitation")
 
@@ -79,7 +80,7 @@ def fit_capability(
                 sample_weight=weight,
             )
         else:
-            hits = (abs(t["time"][:, None] - ACTIONS) <= 0.5).astype(float)
+            hits = (abs(t["time"][:, None] - ACTIONS) <= WINDOW).astype(float)
             sign = np.where(y == 1, 1 / y.mean(), -1 / (1 - y.mean()))
             models["signed"] = _forest(seed).fit(x, hits * sign[:, None])
             groups = 2 * t["rare"].astype(int) + (1 - y)
@@ -146,7 +147,7 @@ def optimize_group_answers(p, g, signed, ratio) -> tuple[np.ndarray, dict]:
     starts = [
         signed_index,
         np.argmin(abs(np.asarray(ratio)[:, None] - ACTIONS), axis=1),
-        np.full(n, int(np.argmin(abs(ACTIONS - 10)))),
+        np.full(n, int(np.argmin(abs(ACTIONS - HORIZON)))),
     ]
     indices, audit = optimize_policy(p, g, candidates, starts)
     for _ in range(2):

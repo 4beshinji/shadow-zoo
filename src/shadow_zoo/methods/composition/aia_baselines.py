@@ -46,10 +46,10 @@ BASELINES: dict[str, dict[str, Any]] = {
         "requires_model": True,
         "model_keys": ("event_prior",),
     },
-    "aia_official_1nn": {
-        "mechanism": "official blocked 1NN, ties averaged",
+    "aia_reference_1nn": {
+        "mechanism": "reference blocked 1NN, ties averaged",
         "inputs": "visible",
-        "source": "pwscup2026.attack.aia.aia_predict (pinned final kit)",
+        "source": "PWS Cup 2026 reference attack aia_predict",
         "requires_model": False,
         "model_keys": (),
     },
@@ -75,7 +75,7 @@ BASELINES: dict[str, dict[str, Any]] = {
         "model_keys": ("groups", "hit0", "hit1", "hit2", "hit3"),
     },
     "aia_nn_half_year": {
-        "mechanism": "official 1NN time rounded to half years",
+        "mechanism": "reference 1NN time rounded to half years",
         "inputs": "visible",
         "source": "shadow_method_pool aia_nn_half_year",
         "requires_model": False,
@@ -155,7 +155,7 @@ def _aia_features(episode: VisibleAIAEpisode) -> np.ndarray:
     )[0]
 
 
-def _official_1nn(episode: VisibleAIAEpisode) -> np.ndarray:
+def _reference_1nn(episode: VisibleAIAEpisode) -> np.ndarray:
     from shadow_zoo.methods.backends import nearest_time
 
     return nearest_time(episode)
@@ -189,7 +189,7 @@ def _population_objective(model: dict, episode: VisibleAIAEpisode) -> np.ndarray
 
 
 def _nn_half_year(episode: VisibleAIAEpisode) -> np.ndarray:
-    return np.round(_official_1nn(episode) * 2) / 2
+    return np.round(_reference_1nn(episode) * 2) / 2
 
 
 def _constant(episode: VisibleAIAEpisode, value: float) -> np.ndarray:
@@ -209,7 +209,7 @@ def _trained_event_prior(model: dict, episode: VisibleAIAEpisode) -> np.ndarray:
         iter_event_prior,
     )
 
-    baseline = _official_1nn(episode)
+    baseline = _reference_1nn(episode)
     result = np.empty(len(episode.query))
     for first, batch, _ in iter_event_prior(model["event_prior"], episode):
         last = first + len(batch.query_ids)
@@ -219,7 +219,7 @@ def _trained_event_prior(model: dict, episode: VisibleAIAEpisode) -> np.ndarray:
 
 _PREDICTORS = {
     TRAINED_EVENT_ID: _trained_event_prior,
-    "aia_official_1nn": _official_1nn,
+    "aia_reference_1nn": _reference_1nn,
     "aia_signed_rf": _signed_rf,
     "aia_two_head_ratio": _two_head_ratio,
     "aia_population_objective": _population_objective,
@@ -256,7 +256,7 @@ def _mixture_prediction(model: dict, episode: VisibleAIAEpisode, name: str) -> n
     )
 
     validate_mixture_binding(name, model[name])
-    baseline = _official_1nn(episode)
+    baseline = _reference_1nn(episode)
     result = np.empty(len(episode.query))
     for first, batch, _, _ in iter_event_mixture(
         model["event_prior"], model[name], episode, baseline

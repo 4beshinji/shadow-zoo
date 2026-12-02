@@ -40,7 +40,7 @@ SCHEMA = "aia-shadow-joint-exit-prior-v1"
 NUMERIC = ("age", "SBP", "TG", "HDL", "ALT")
 
 
-CATEGORICAL = ("sex", "prefecture")
+CATEGORICAL = ("sex", "region")
 
 
 TRAIN_COLUMNS = (*QI, "time", "onset", "death")

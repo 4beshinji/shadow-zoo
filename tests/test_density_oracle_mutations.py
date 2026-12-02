@@ -91,10 +91,10 @@ _HISTORICAL_BASE_PINS = {
 _BASE_PINS = {
     "methods/configured.py": "2baa29e1301c106447d3b7b1caae0dc9d3c05ad5aac488313e3b97d47e30a5bd",
     "methods/mia/density_ratio/gaussian.py": (
-        "2dd4b1d5223aa895722a600c24486da081fdb52a6c6cbcf259326c309228e5d2"
+        "5ad5e69374d0d54029370a261dde27b7b7061091dbc142e4ce2b3e84b340a15f"
     ),
     "methods/mia/local_influence/kde.py": (
-        "8d3d69a86148aa8e35118769baed28684632882468991a28193e085547c488cc"
+        "35fc64bc3b3ee2e62a910676d186be8e9ef1c93805e17d1f76f40a4b3dbd8694"
     ),
     "tabular.py": "6e3afcb2caca867d6efa90a979d426d031b5785b3e22b06b555b96283beab33a",
 }
@@ -131,40 +131,40 @@ _MUTANT_PINS = {
     "bandwidth_power": {
         "methods/configured.py": "2baa29e1301c106447d3b7b1caae0dc9d3c05ad5aac488313e3b97d47e30a5bd",
         "methods/mia/density_ratio/gaussian.py": (
-            "bad4e8cc281a30dd00ea2ed4edff6d968b1429d3cb95a2335e79fcfbfc4bf628"
+            "9d323bb275334c7a768cfaffe978eed88b68a39b23701ed0580cad745c86997c"
         ),
         "methods/mia/local_influence/kde.py": (
-            "1aa55d6a119882ee072f2a9b7992046f56a38d2986b58a5c49d62733b6fcf481"
+            "b41807e1d33b0f18af8cd46ed4b6d80bdcc6bed6ed8af30f06edcc92ffb0fb3b"
         ),
         "tabular.py": "8a9679eb26875332d925d8262f1df21c3f420a458a0eb85cf64ddb4240aa977e",
     },
     "missing_log_n": {
         "methods/configured.py": "2baa29e1301c106447d3b7b1caae0dc9d3c05ad5aac488313e3b97d47e30a5bd",
         "methods/mia/density_ratio/gaussian.py": (
-            "1454dea69e180a1b55029ee0c3df6b4e225baee6a44167b9821d51a5558196c8"
+            "3cd168fadd632a48cb697e5be394578c6d58a549497d3bb5d044a09efebba0fd"
         ),
         "methods/mia/local_influence/kde.py": (
-            "8d3d69a86148aa8e35118769baed28684632882468991a28193e085547c488cc"
+            "35fc64bc3b3ee2e62a910676d186be8e9ef1c93805e17d1f76f40a4b3dbd8694"
         ),
         "tabular.py": "d087ddb8556adfffccbc1c3eb661f0c4215016c21919aac2c607d123c8c86c37",
     },
     "local_mean": {
         "methods/configured.py": "2baa29e1301c106447d3b7b1caae0dc9d3c05ad5aac488313e3b97d47e30a5bd",
         "methods/mia/density_ratio/gaussian.py": (
-            "2dd4b1d5223aa895722a600c24486da081fdb52a6c6cbcf259326c309228e5d2"
+            "5ad5e69374d0d54029370a261dde27b7b7061091dbc142e4ce2b3e84b340a15f"
         ),
         "methods/mia/local_influence/kde.py": (
-            "783c59fe967cff95c3ff3c07cd6c61ddea02de7d0cf5d188d1ba26f6a711b52b"
+            "548cef9a0a13461b7cbb561844a55dca3e5e358f0a691ca3b1740780882a87a8"
         ),
         "tabular.py": "140d431ed8f5e14fbc189ee4a6a3d6d4566d689b764f96798528269f4cee6ac3",
     },
     "query_fit": {
         "methods/configured.py": "680d08396ab22ada10013fbbac704db07131a6adaea721b5818acb7b48c81cbc",
         "methods/mia/density_ratio/gaussian.py": (
-            "2dd4b1d5223aa895722a600c24486da081fdb52a6c6cbcf259326c309228e5d2"
+            "5ad5e69374d0d54029370a261dde27b7b7061091dbc142e4ce2b3e84b340a15f"
         ),
         "methods/mia/local_influence/kde.py": (
-            "8d3d69a86148aa8e35118769baed28684632882468991a28193e085547c488cc"
+            "35fc64bc3b3ee2e62a910676d186be8e9ef1c93805e17d1f76f40a4b3dbd8694"
         ),
         "tabular.py": "126765094293643399fa3c1efddaac90b13746c602e221fce8c89188b22b70c4",
     },
@@ -539,7 +539,7 @@ def mutation_matrix(tmp_path_factory):
         hashlib.sha256(
             json.dumps(before, sort_keys=True, separators=(",", ":")).encode()
         ).hexdigest()
-        == "5ee5f8660f5144c2d30217c1d8314506c2ab9b6be05b3e2852da78c4a9a14338"
+        == "beef8d066de112bdab3d23b7ada0c0e1d980a7a27be57ead40883dceca4f64d5"
     )
     data = {}
     for mutation in ("baseline", *MUTATIONS):

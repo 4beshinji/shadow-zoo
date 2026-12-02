@@ -534,9 +534,9 @@ def predict_native_window(
     if expert_id not in NATIVE_EXPERTS:
         raise ValueError("Unknown native window expert")
     if baseline is None:
-        from shadow_zoo.methods.composition.aia_baselines import _official_1nn
+        from shadow_zoo.methods.composition.aia_baselines import _reference_1nn
 
-        baseline = _official_1nn(episode)
+        baseline = _reference_1nn(episode)
     source, atoms, version = NATIVE_EXPERTS[expert_id]
     distribution, metadata, support = (
         prepared

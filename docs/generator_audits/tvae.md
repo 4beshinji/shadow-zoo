@@ -27,7 +27,7 @@ O06-W02 / audit revision `20261019-r2`。本票は資料・固定ソース・設
 
 原著は DAI-Lab の CTGAN/SDGym URL を示すが、実験 commit/lock を指定しない。historical comparator は defaultbranch history の `until=2019-12-15T23:59:59Z` による直近取得版であり、当該論文の厳密な実験 revision は **unknown**。次条件は著者由来の実験 commit/config/environment 証拠、又は差分を明示した再現定義の固定である。単に日付が近い版を原著実験版へ昇格しない。
 
-実 bytes の durable receipt は `.local/pwscup2026/artifacts/zoo-work-execution-20261018/` 配下に置く。shared `o06w01-work/shared-primary-acquisition.json` SHA-256 `62682df6a1dd39e1c8817699a4cd8a3c27d7fd82058a5e5ea61021b558826c3e`、自票 `o06w02-work/historical-primary-verification-v1.json` SHA-256 `d3d0e9fcda3b427e2a8e64df543bbecc4278237efcfcd62eb1182519665a6bf0`。public card には主 source の URL/revision/hash、private evidence には取得日時・transport・raw acquisition・全取得 bytes の別 hash 保存先がある。sandbox DNS 失敗後の公開 URL read-only 取得は保存し、upstream code を実行していない。GitHub connector metadata の JSON は返却された content 文字列の保存であり、raw HTTP packet と称さない。
+実 bytes の durable receipt は 非公開の保管先に置く。shared `o06w01-work/shared-primary-acquisition.json` SHA-256 `62682df6a1dd39e1c8817699a4cd8a3c27d7fd82058a5e5ea61021b558826c3e`、自票 `o06w02-work/historical-primary-verification-v1.json` SHA-256 `d3d0e9fcda3b427e2a8e64df543bbecc4278237efcfcd62eb1182519665a6bf0`。public card には主 source の URL/revision/hash、private evidence には取得日時・transport・raw acquisition・全取得 bytes の別 hash 保存先がある。sandbox DNS 失敗後の公開 URL read-only 取得は保存し、upstream code を実行していない。GitHub connector metadata の JSON は返却された content 文字列の保存であり、raw HTTP packet と称さない。
 
 主要 source SHA-256（全 symbol の行範囲と AST hash は機械票 `reviewed_symbols`）：
 

@@ -1,1 +1,1 @@
-"""Mechanism implementations; legacy Cup entrypoints remain supported."""
+"""Mechanism implementations; legacy entrypoints remain supported."""

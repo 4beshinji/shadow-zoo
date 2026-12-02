@@ -30,13 +30,13 @@ def candidate_catalog() -> list[dict]:
             for transform in transforms:
                 rows.append(
                     {
-                        "id": f"{track}:golden_attack_candidates:{space}:{transform}",
+                        "id": f"{track}:conditional_window_candidates:{space}:{transform}",
                         "track": track,
                         "space": space,
                         "transform": transform,
                         "columns": list(columns),
                         "identity_kind": "source_qualified_setting",
-                        "implementation_module": "pwscup.cup2026.golden_attack_candidates",
+                        "implementation_module": "shadow_zoo.methods.composition.candidate_catalog",
                         "mechanism_hypothesis": (
                             "local_shell_direction"
                             if transform.startswith("shell_")

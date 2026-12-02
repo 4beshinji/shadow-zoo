@@ -1,7 +1,7 @@
-"""Shared numerical-QI versus prefecture processing traces, without labels.
+"""Shared numerical-QI versus region processing traces, without labels.
 
 The raw mismatch difference is shared by the existing MIA probe and AIA's
-visible fingerprint. This module reads only age/SBP/TG/HDL/ALT and prefecture;
+visible fingerprint. This module reads only age/SBP/TG/HDL/ALT and region;
 sex is an observable reference-content tie key. BMI/FPG are never accessed."""
 
 from __future__ import annotations
@@ -26,10 +26,10 @@ QI_PREF_TRACES = (
 )
 
 
-def prefecture_mismatch_difference(
-    query_prefecture: np.ndarray,
-    release_prefecture: np.ndarray,
-    background_prefecture: np.ndarray,
+def region_mismatch_difference(
+    query_region: np.ndarray,
+    release_region: np.ndarray,
+    background_region: np.ndarray,
     release_order: np.ndarray,
     background_order: np.ndarray,
     *,
@@ -38,7 +38,7 @@ def prefecture_mismatch_difference(
     """Difference of mismatching fractions in each observed nearest-QI prefix."""
     query, release, background = (
         np.asarray(values)
-        for values in (query_prefecture, release_prefecture, background_prefecture)
+        for values in (query_region, release_region, background_region)
     )
     orders = (np.asarray(release_order), np.asarray(background_order))
     if (
@@ -62,7 +62,7 @@ def prefecture_mismatch_difference(
             for order, reference in zip(orders, (release, background), strict=True)
         )
     ):
-        raise ValueError("Invalid prefecture mismatch neighborhood")
+        raise ValueError("Invalid region mismatch neighborhood")
     mismatch = [
         (query[:, None] != reference[order[:, :neighbors]]).mean(axis=1)
         for order, reference in zip(orders, (release, background), strict=True)
@@ -70,7 +70,7 @@ def prefecture_mismatch_difference(
     return mismatch[0] - mismatch[1]
 
 
-def numeric_qi_prefecture_traces(
+def numeric_qi_region_traces(
     release: pd.DataFrame,
     background: pd.DataFrame,
     query: pd.DataFrame,
@@ -84,7 +84,7 @@ def numeric_qi_prefecture_traces(
     observable reference content, excluding IDs and hidden query attributes.
     Prefix means use all available rows up to k, with separate shortage flags.
     """
-    required = [*NUMERIC_QI, "sex", "prefecture"]
+    required = [*NUMERIC_QI, "sex", "region"]
     if (
         type(chunk_size) is not int
         or chunk_size < 1
@@ -94,8 +94,8 @@ def numeric_qi_prefecture_traces(
         )
         or any(
             not np.isfinite(frame[list(NUMERIC_QI)].to_numpy(float)).all()
-            or frame[["sex", "prefecture"]].isna().any().any()
-            or frame[["sex", "prefecture"]].astype(str).eq("").any().any()
+            or frame[["sex", "region"]].isna().any().any()
+            or frame[["sex", "region"]].astype(str).eq("").any().any()
             for frame in (release, background, query)
         )
     ):
@@ -119,10 +119,10 @@ def numeric_qi_prefecture_traces(
             for values in (c_numeric, b_numeric)
         ]
         raw = [
-            prefecture_mismatch_difference(
-                current.prefecture.to_numpy(),
-                c.prefecture.to_numpy(),
-                b.prefecture.to_numpy(),
+            region_mismatch_difference(
+                current.region.to_numpy(),
+                c.region.to_numpy(),
+                b.region.to_numpy(),
                 *orders,
                 neighbors=count,
             )

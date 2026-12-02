@@ -49,7 +49,7 @@ PROPOSALS = frozenset({"rank_swap", "rare_block_swap", "outcome_swap"})
 MECHANISMS = frozenset(
     {
         "arf30",
-        "official_copula",
+        "reference_copula",
         "background_mixture",
         "rare_conditioned_copula",
     }
@@ -67,7 +67,7 @@ OPERATIONS = frozenset(
         "outcome_swap",
         "randomized_outcome_assignment",
         "conditional_events",
-        "background_prefecture",
+        "background_region",
     }
 )
 
@@ -213,11 +213,11 @@ def _sample_empirical_copula(
     model: dict,
     rows: int,
     rng: np.random.Generator,
-    prefecture_rng: np.random.Generator,
+    region_rng: np.random.Generator,
 ) -> pd.DataFrame:
-    # Sample the Gaussian conditional for prefecture last. This preserves the
+    # Sample the Gaussian conditional for region last. This preserves the
     # learned joint covariance while giving its residual a separate RNG stream.
-    pref = _COVARIATES.index("prefecture")
+    pref = _COVARIATES.index("region")
     others = np.array([j for j in range(len(_COVARIATES)) if j != pref])
     covariance, mean = model["covariance"], model["mean"]
     cov_other = covariance[np.ix_(others, others)]
@@ -226,7 +226,7 @@ def _sample_empirical_copula(
     latent[:, others] = rng.multivariate_normal(mean[others], cov_other, rows)
     conditional_mean = mean[pref] + (latent[:, others] - mean[others]) @ beta
     variance = max(float(covariance[pref, pref] - covariance[pref, others] @ beta), 1e-12)
-    latent[:, pref] = conditional_mean + np.sqrt(variance) * prefecture_rng.normal(size=rows)
+    latent[:, pref] = conditional_mean + np.sqrt(variance) * region_rng.normal(size=rows)
     uniforms = ndtr(latent)
     values = {}
     for j, column in enumerate(_COVARIATES):
@@ -239,7 +239,7 @@ def _sample_empirical_copula(
     return pd.DataFrame(values)
 
 
-def _fit_official_copula(member: pd.DataFrame) -> dict:
+def _fit_reference_copula(member: pd.DataFrame) -> dict:
     from shadow_zoo.methods.backends import synthesis_backend
 
     synth = synthesis_backend()
@@ -298,17 +298,17 @@ def fit_generator(
         if version("arfpy") != "0.1.1":
             raise ValueError("Expected arfpy 0.1.1")
         source = member.loc[:, COLUMNS].copy()
-        levels = sorted(source.prefecture.astype(str).unique())
-        source["prefecture"] = source.prefecture.map(dict(zip(levels, range(len(levels))))).astype(
+        levels = sorted(source.region.astype(str).unique())
+        source["region"] = source.region.map(dict(zip(levels, range(len(levels))))).astype(
             float
         )
         with _legacy_rng(fit_seed):
             model = arf(source, num_trees=30, random_state=fit_seed, verbose=False, n_jobs=1)
             model.forde()
-        model = {"arf": model, "prefecture_levels": np.asarray(levels)}
+        model = {"arf": model, "region_levels": np.asarray(levels)}
         audit.update(arfpy_version="0.1.1", draws_per_requested_row=2)
-    elif mechanism == "official_copula":
-        model = _fit_official_copula(member)
+    elif mechanism == "reference_copula":
+        model = _fit_reference_copula(member)
         audit.update(
             fit_deterministic=True,
             fit_seed_used=False,
@@ -348,13 +348,13 @@ def fit_generator(
         "sample": "joint raw generator sampling",
         "rare": "unused by raw generator; explicit rare interventions only",
         "outcome": "unused by raw generator; explicit outcome interventions only",
-        "prefecture": "unused by raw generator; explicit prefecture interventions only",
+        "region": "unused by raw generator; explicit region interventions only",
     }
     if mechanism == "rare_conditioned_copula":
         audit["seed_usage"].update(
-            sample="non-prefecture covariates and final row order",
+            sample="non-region covariates and final row order",
             outcome="independent outcome_seed; SeedSequence(sample_seed,701) if omitted",
-            prefecture="independent prefecture_seed; SeedSequence(sample_seed,709) if omitted",
+            region="independent region_seed; SeedSequence(sample_seed,709) if omitted",
         )
     return FittedGenerator(mechanism, recipe, schema, config, model, audit)
 
@@ -365,9 +365,9 @@ def sample_generator(
     sample_seed: int,
     *,
     outcome_seed: int | None = None,
-    prefecture_seed: int | None = None,
+    region_seed: int | None = None,
 ) -> pd.DataFrame:
-    """Draw from a cached fit, with independent new-copula outcome/prefecture streams.
+    """Draw from a cached fit, with independent new-copula outcome/region streams.
 
     The optional streams affect only rare_conditioned_copula. Existing joint
     samplers retain their original random contract; their audit names this fact.
@@ -382,12 +382,12 @@ def sample_generator(
     if kind == "arf30":
         with _legacy_rng(sample_seed):
             result = model["arf"].forge(2 * rows)
-        levels = model["prefecture_levels"]
-        codes = result.prefecture.to_numpy(float).round().astype(int).clip(0, len(levels) - 1)
-        result["prefecture"] = levels[codes]
+        levels = model["region_levels"]
+        codes = result.region.to_numpy(float).round().astype(int).clip(0, len(levels) - 1)
+        result["region"] = levels[codes]
         result["time"] = result.time.clip(0.01, 10)
         result = historical_csv(_finalize(result.iloc[:rows], fitted.schema, fitted.config))
-    elif kind == "official_copula":
+    elif kind == "reference_copula":
         from shadow_zoo.methods.backends import synthesis_backend
 
         synth = synthesis_backend()
@@ -402,7 +402,7 @@ def sample_generator(
             }
         )
         # Preserve the official random draw order, including category order.
-        for column in ("sex", "smoking", "prefecture"):
+        for column in ("sex", "smoking", "region"):
             values, counts = model["categories"][column]
             result[column] = rng.choice(values, rows, p=counts / counts.sum())
         result["age"] = np.floor(result.age.clip(*fitted.schema["age_range"])).astype(int)
@@ -437,16 +437,16 @@ def sample_generator(
     elif kind == "rare_conditioned_copula":
         if outcome_seed is None:
             outcome_seed = int(np.random.SeedSequence([sample_seed, 701]).generate_state(1)[0])
-        if prefecture_seed is None:
-            prefecture_seed = int(np.random.SeedSequence([sample_seed, 709]).generate_state(1)[0])
+        if region_seed is None:
+            region_seed = int(np.random.SeedSequence([sample_seed, 709]).generate_state(1)[0])
         outcome_rng = np.random.default_rng(_seed({"outcome": outcome_seed}, "outcome"))
-        prefecture_rng = np.random.default_rng(_seed({"prefecture": prefecture_seed}, "prefecture"))
+        region_rng = np.random.default_rng(_seed({"region": region_seed}, "region"))
         rare_rows = round(rows * model["rare_fraction"])
         pieces = []
         for name, count in (("rare", rare_rows), ("ordinary", rows - rare_rows)):
             if not count:
                 continue
-            frame = _sample_empirical_copula(model[name]["copula"], count, rng, prefecture_rng)
+            frame = _sample_empirical_copula(model[name]["copula"], count, rng, region_rng)
             # assign() does not read pre-existing outcome fields.
             frame = model[name]["events"].assign(frame, int(outcome_rng.integers(0, 2**32 - 1)))
             pieces.append(frame)
@@ -467,7 +467,7 @@ def generate(
     member, background, rare, config, schema = _inputs(inputs)
     fitted = fit_generator(member, background, rare, config, schema, recipe, _seed(seeds, "fit"))
     extra_seeds = (
-        {role + "_seed": _seed(seeds, role) for role in ("outcome", "prefecture")}
+        {role + "_seed": _seed(seeds, role) for role in ("outcome", "region")}
         if fitted.mechanism == "rare_conditioned_copula"
         else {}
     )
@@ -682,8 +682,8 @@ def postprocess(
     role = (
         "outcome"
         if kind in {"outcome_swap", "randomized_outcome_assignment", "conditional_events"}
-        else "prefecture"
-        if kind == "background_prefecture"
+        else "region"
+        if kind == "background_region"
         else "rare"
     )
     rng = np.random.default_rng(_seed(seeds, role))
@@ -765,11 +765,11 @@ def postprocess(
             )
             out.loc[out.index[selected], list(OUTCOMES)] = assigned.loc[:, OUTCOMES].to_numpy()
         detail.update(selected_rows=selected.tolist(), training_rows=len(training))
-    elif kind == "background_prefecture":
+    elif kind == "background_region":
         selected = np.sort(rng.choice(len(release), round(strength * len(release)), replace=False))
         out = release.copy()
-        out.loc[out.index[selected], "prefecture"] = rng.choice(
-            background.prefecture.to_numpy(), len(selected)
+        out.loc[out.index[selected], "region"] = rng.choice(
+            background.region.to_numpy(), len(selected)
         )
         detail.update(selected_rows=selected.tolist())
     out = _finalize(out, schema, config)

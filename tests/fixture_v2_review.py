@@ -10,7 +10,7 @@ HISTORICAL_PACKAGE_SOURCES_SHA256 = (
     "de658cb38b221f828e91712c7bfd788936e110e71f0b6e01c6c4ab446dec6e2b"
 )
 # Renewed source review: docs/fixture_review_20261203.md.
-PACKAGE_SOURCES_SHA256 = "5ee5f8660f5144c2d30217c1d8314506c2ab9b6be05b3e2852da78c4a9a14338"
+PACKAGE_SOURCES_SHA256 = "beef8d066de112bdab3d23b7ada0c0e1d980a7a27be57ead40883dceca4f64d5"
 
 
 def source_inventory(package):

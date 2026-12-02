@@ -1,4 +1,4 @@
-"""Seed sweep for structural Golden mechanisms and each nested rare-utility term."""
+"""Seed sweep for structural mechanisms and each nested rare-utility term."""
 
 from __future__ import annotations
 
