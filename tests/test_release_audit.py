@@ -28,12 +28,12 @@ def public_copy(tmp_path):
     return target
 
 
-def test_public_tree_has_no_known_artifacts_and_retains_license_hold(public_copy):
+def test_public_tree_has_no_known_artifacts_and_declares_license(public_copy):
     result = audit(public_copy)
     assert result["technical_tree_check_passed"]
-    assert not result["publication_ready"]
-    assert result["owner_license_status"] == "pending_owner_decision"
-    assert result["publication_hold"] == ["owner_license_decision_and_LICENSE_required"]
+    assert result["publication_ready"]
+    assert result["owner_license_status"] == "approved" and result["license_file_present"]
+    assert result["publication_hold"] == []
 
 
 def test_document_permission_is_bound_to_reviewed_bytes(public_copy):
@@ -333,9 +333,9 @@ def test_method_metadata_tables_preserve_technical_pass_and_owner_hold(public_co
     read_metadata(demand, public_copy)
     result = audit(public_copy)
     assert result["technical_tree_check_passed"]
-    assert not result["publication_ready"]
-    assert result["owner_license_status"] == "pending_owner_decision"
-    assert result["publication_hold"] == ["owner_license_decision_and_LICENSE_required"]
+    assert result["publication_ready"]
+    assert result["owner_license_status"] == "approved" and result["license_file_present"]
+    assert result["publication_hold"] == []
 
 
 def test_method_metadata_does_not_create_json_format_exception(public_copy):
@@ -683,7 +683,7 @@ def test_ab04_valid_owner_license_and_readable_tree_preserve_existing_success_co
     assert result["publication_hold"] == [] and result["owner_license_status"] == "approved"
 
 
-def test_actual_input_demands_coexist_with_ownership_and_retain_publication_hold(public_copy):
+def test_actual_input_demands_coexist_with_ownership_and_pass_release_audit(public_copy):
     from .test_method_metadata import read_metadata
 
     owner = read_metadata(public_copy / "docs/method_ownership.toml", public_copy)
@@ -693,9 +693,9 @@ def test_actual_input_demands_coexist_with_ownership_and_retain_publication_hold
     }
     result = audit(public_copy)
     assert result["technical_tree_check_passed"]
-    assert not result["publication_ready"]
-    assert result["owner_license_status"] == "pending_owner_decision"
-    assert result["publication_hold"] == ["owner_license_decision_and_LICENSE_required"]
+    assert result["publication_ready"]
+    assert result["owner_license_status"] == "approved" and result["license_file_present"]
+    assert result["publication_hold"] == []
 
 
 def test_input_demands_add_no_json_or_private_payload_permission(public_copy):

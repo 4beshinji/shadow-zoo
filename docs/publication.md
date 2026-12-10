@@ -1,5 +1,8 @@
 # 現在のリポジトリ公開方針
 
+2026-12-10 に所有者がライセンスを [PolyForm Noncommercial License 1.0.0](../LICENSE) に決定しました（[ライセンス決定の記録](repository_publication.md#ライセンス決定--2026-12-10)）。
+以下の 2026-10-20 時点の記述と、ライセンス未設定・pending の記述は履歴として保持します。
+
 2026-10-20 に所有者から Zoo の切り出し・公開とライセンス未設定の指定を受けました。
 公開対象は `4beshinji/shadow-zoo` です。[リポジトリ公開記録](repository_publication.md)が
 この指定の記録です。以下は切り出し前の配布・権利確認の設計記録で、当時の pending や

@@ -163,5 +163,5 @@ uv run shadow-zoo run --help
 wheelには計算モジュールとCLIを収録し、`examples/`・`docs/`・`tests/`はソース側で提供します。
 配布内容は[公開準備と収録範囲](docs/publication.md)を参照してください。
 
-現在、ライセンスは未設定です。公開の経緯は[リポジトリ公開記録](docs/repository_publication.md)、
+本ソフトウェアは[PolyForm Noncommercial License 1.0.0](LICENSE)で提供します（非商用の利用・改変・再配布を許可）。公開の経緯は[リポジトリ公開記録](docs/repository_publication.md)、
 ソースや依存関係の来歴は[来歴票](docs/provenance.toml)に記載しています。

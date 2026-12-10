@@ -1,6 +1,6 @@
 schema_version = "zoo-distribution-manifest-v1"
-owner_license_status = "pending_owner_decision"
-license_text_status = "not_selected"
+owner_license_status = "approved"
+license_text_status = "PolyForm-Noncommercial-1.0.0"
 
 [wheel]
 namespaces = ["shadow_zoo"]

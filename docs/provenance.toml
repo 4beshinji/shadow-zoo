@@ -2,9 +2,11 @@ schema_version = "shadow-zoo-provenance-v1"
 
 [project]
 name = "Shadow Competition Zoo"
-owner_license_status = "pending_owner_decision"
-external_publication_authorized = false
-license_file_present = false
+owner_license_status = "approved"
+license = "PolyForm-Noncommercial-1.0.0"
+external_publication_authorized = true
+publication_consent = "Owner and PWS Cup 2026 teammates consented to public release under the selected license (2026-12-10)"
+license_file_present = true
 rights_scope = "Prepared inventory; ownership is not authenticated by source hashes"
 
 [[implementation]]

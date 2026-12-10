@@ -30,3 +30,18 @@
 この確認は配布と実行の検証であり、実データ上の攻撃性能の証拠ではありません。
 
 公開前に [単独 wheel 実験の実行確認](standalone_verification_20261020.md)を行いました。
+
+## ライセンス決定 — 2026-12-10
+
+所有者は Zoo のライセンスを PolyForm Noncommercial License 1.0.0 に決定しました。
+非商用の利用・改変・再配布を認めます。これは OSI の定義するオープンソースのライセンスではありません。
+Zoo のコミットはすべて所有者によるもので、サードパーティのコードは収録していません
+（SDNist・SDGym は比較のための参照で、コードは含みません）。
+
+この決定に伴い、`LICENSE`（公式全文と Required Notice）と `project.license` を追加し、
+`provenance.toml` と `distribution_manifest.toml` の `owner_license_status` を `approved` にしました。
+`release-audit` は `publication_ready=true` を返し、`owner_license_decision_and_LICENSE_required` は残りません。
+公開とライセンスの適用について、PWS Cup 2026 に参加したチームメイトからも許可を得ており、
+`provenance.toml` の `external_publication_authorized` を `true` にしました。
+上記の 2026-10-20 の記述は、当時の指定の記録として保持します。
+

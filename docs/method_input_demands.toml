@@ -3471,7 +3471,7 @@ role = "profile"
 source_id = "S496"
 path = "docs/publication.md"
 symbol = "公開準備と来歴"
-sha256 = "2c923717ee555fed938bda046a80c31c152bc57133afed1c93b19396d8be5339"
+sha256 = "e41b3caebb1530ce1737df0c73799c32c456f8d69e0b46ef430aed94dc7fa474"
 role = "specification"
 
 [[sources]]
@@ -19230,14 +19230,14 @@ role = "declaration"
 source_id = "AB05_publication_spec"
 path = "docs/publication.md"
 symbol = "来歴・引用・依存・所有者の独立 record（AB05-W01）"
-sha256 = "2c923717ee555fed938bda046a80c31c152bc57133afed1c93b19396d8be5339"
+sha256 = "e41b3caebb1530ce1737df0c73799c32c456f8d69e0b46ef430aed94dc7fa474"
 role = "specification"
 
 [[sources]]
 source_id = "AB05_provenance_pointer"
 path = "docs/provenance.toml"
 symbol = "[publication_records_v2]"
-sha256 = "37e98e9bb781898beb46b6b3df1209a161a6aad97eff2bb61f8216679ae65290"
+sha256 = "37b2006ba31ce3e8c42f0dc06735cf75f9d47e2ab135bdfd96a492829ef9cb44"
 role = "specification"
 
 [[sources]]
