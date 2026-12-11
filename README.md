@@ -158,6 +158,7 @@ uv run shadow-zoo run --help
 - [プライバシー評価の表記](docs/privacy_reporting.md)・[DP専用の研究契約](docs/differential_privacy.md)
 - [方式の接続監査](docs/method_audit.md)・[監査が示す範囲](docs/audit_assurance.md)
 - [単独配布・実行・テストの検証記録](docs/standalone_verification_20261020.md)
+- [SCIS 2027予稿の事前評価記録と検証方法](docs/scis2027_provenance.md)（論文の証跡。資料はリリースに添付）
 
 開発用のテストは`uv run pytest -q`で実行できます。
 wheelには計算モジュールとCLIを収録し、`examples/`・`docs/`・`tests/`はソース側で提供します。
